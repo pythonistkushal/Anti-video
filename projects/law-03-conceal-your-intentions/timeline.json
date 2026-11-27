@@ -1,0 +1,1364 @@
+{
+  "slug": "law-03-conceal-your-intentions",
+  "ttsEngine": "chatterbox",
+  "totalDuration": 52.85,
+  "audioPath": "assets/narration_mix.mp3",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          {
+            "id": "aarav_night",
+            "style": "hoodie",
+            "outfitRole": "primary",
+            "x": 334,
+            "y": 574,
+            "scale": 1.18,
+            "expression": "excited",
+            "pose": "typing"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ever told someone your biggest plan — and watched it fall apart before you even started?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            [
+              "Ever told someone your <hl>biggest plan</hl>",
+              "— and watched it fall apart"
+            ],
+            [
+              "before you even started?"
+            ]
+          ],
+          "index": 1,
+          "start": 0.15,
+          "speechEnd": 3.5,
+          "duration": 3.63,
+          "speechDuration": 3.35,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_01.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.16,
+              "Ever"
+            ],
+            [
+              0.16,
+              0.34,
+              "told"
+            ],
+            [
+              0.34,
+              0.6,
+              "someone"
+            ],
+            [
+              0.6,
+              0.76,
+              "your"
+            ],
+            [
+              0.76,
+              0.94,
+              "biggest"
+            ],
+            [
+              0.94,
+              1.2,
+              "plan"
+            ],
+            [
+              1.2,
+              1.56,
+              "and"
+            ],
+            [
+              1.56,
+              1.74,
+              "watched"
+            ],
+            [
+              1.74,
+              1.92,
+              "it"
+            ],
+            [
+              1.92,
+              2.06,
+              "fall"
+            ],
+            [
+              2.06,
+              2.24,
+              "apart"
+            ],
+            [
+              2.24,
+              2.54,
+              "before"
+            ],
+            [
+              2.54,
+              2.68,
+              "you"
+            ],
+            [
+              2.68,
+              2.84,
+              "even"
+            ],
+            [
+              2.84,
+              3.12,
+              "started?"
+            ]
+          ]
+        },
+        {
+          "tts": "Because every time you announce your move too early, you hand opponents a blueprint.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "Because every time you announce",
+              "your move too early,"
+            ],
+            [
+              "you hand opponents a <hl>blueprint</hl>."
+            ]
+          ],
+          "index": 2,
+          "start": 3.78,
+          "speechEnd": 7.95,
+          "duration": 4.39,
+          "speechDuration": 4.17,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_02.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.2,
+              "Because"
+            ],
+            [
+              0.2,
+              0.46,
+              "every"
+            ],
+            [
+              0.46,
+              0.82,
+              "time"
+            ],
+            [
+              0.82,
+              1.02,
+              "you"
+            ],
+            [
+              1.02,
+              1.14,
+              "announce"
+            ],
+            [
+              1.14,
+              1.48,
+              "you're"
+            ],
+            [
+              1.48,
+              1.62,
+              "moved"
+            ],
+            [
+              1.62,
+              1.8,
+              "too"
+            ],
+            [
+              1.8,
+              2.12,
+              "early,"
+            ],
+            [
+              2.8,
+              2.82,
+              "you"
+            ],
+            [
+              2.82,
+              2.98,
+              "hand"
+            ],
+            [
+              2.98,
+              3.32,
+              "opponents"
+            ],
+            [
+              3.32,
+              3.56,
+              "a"
+            ],
+            [
+              3.56,
+              3.68,
+              "blueprint."
+            ]
+          ]
+        }
+      ],
+      "start": 0.0,
+      "duration": 8.17
+    },
+    {
+      "id": "s2_overshare",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "characters": [
+          {
+            "id": "aarav_talk",
+            "style": "hoodie",
+            "outfitRole": "primary",
+            "x": 248,
+            "y": 546,
+            "scale": 1.08,
+            "expression": "excited",
+            "pose": "holding_tablet"
+          },
+          {
+            "id": "vikram_listen",
+            "style": "blazer_glasses",
+            "outfitRole": "secondary",
+            "x": 492,
+            "y": 546,
+            "scale": 1.08,
+            "facing": -1,
+            "expression": "happy",
+            "pose": "folded"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When Aarav cracked a breakthrough product idea, he shared his entire roadmap openly with Vikram, a rival.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "When Aarav cracked a breakthrough",
+              "product idea, he shared his entire"
+            ],
+            [
+              "roadmap openly with Vikram, a <hl>rival</hl>."
+            ]
+          ],
+          "index": 3,
+          "start": 8.17,
+          "speechEnd": 12.892,
+          "duration": 4.942,
+          "speechDuration": 4.722,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_03.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.12,
+              "When"
+            ],
+            [
+              0.12,
+              0.4,
+              "Aerof"
+            ],
+            [
+              0.4,
+              0.56,
+              "cracked"
+            ],
+            [
+              0.56,
+              0.74,
+              "a"
+            ],
+            [
+              0.74,
+              0.88,
+              "breakthrough"
+            ],
+            [
+              0.88,
+              1.26,
+              "product"
+            ],
+            [
+              1.26,
+              1.54,
+              "idea,"
+            ],
+            [
+              1.9,
+              1.96,
+              "he"
+            ],
+            [
+              1.96,
+              2.12,
+              "shared"
+            ],
+            [
+              2.12,
+              2.28,
+              "his"
+            ],
+            [
+              2.28,
+              2.52,
+              "entire"
+            ],
+            [
+              2.52,
+              2.86,
+              "roadmap"
+            ],
+            [
+              2.86,
+              3.34,
+              "openly"
+            ],
+            [
+              3.34,
+              3.64,
+              "with"
+            ],
+            [
+              3.64,
+              4.0,
+              "Vikram,"
+            ],
+            [
+              4.2,
+              4.26,
+              "a"
+            ],
+            [
+              4.26,
+              4.42,
+              "rival."
+            ]
+          ]
+        }
+      ],
+      "start": 8.17,
+      "duration": 4.942
+    },
+    {
+      "id": "s3_stolen_launch",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 150,
+        "clockMinDeg": 90,
+        "characters": [
+          {
+            "id": "aarav_shocked",
+            "style": "hoodie",
+            "outfitRole": "primary",
+            "x": 360,
+            "y": 496,
+            "scale": 1.82,
+            "expression": "worried",
+            "pose": "folded"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Vikram smiled politely, memorized every detail — and six weeks later launched the exact same feature first.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            [
+              "Vikram smiled politely, memorized",
+              "every detail — and six weeks later"
+            ],
+            [
+              "launched the <hl>exact same</hl> feature first."
+            ]
+          ],
+          "index": 4,
+          "start": 13.112,
+          "speechEnd": 18.631,
+          "duration": 5.839,
+          "speechDuration": 5.519,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_04.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.28,
+              "Vikram"
+            ],
+            [
+              0.28,
+              0.48,
+              "smiled"
+            ],
+            [
+              0.48,
+              0.82,
+              "politely,"
+            ],
+            [
+              1.5,
+              1.78,
+              "memorized"
+            ],
+            [
+              1.78,
+              1.94,
+              "every"
+            ],
+            [
+              1.94,
+              2.34,
+              "detail,"
+            ],
+            [
+              2.8,
+              2.88,
+              "and"
+            ],
+            [
+              2.88,
+              3.04,
+              "six"
+            ],
+            [
+              3.04,
+              3.24,
+              "weeks"
+            ],
+            [
+              3.24,
+              3.54,
+              "later"
+            ],
+            [
+              3.54,
+              3.76,
+              "launched"
+            ],
+            [
+              3.76,
+              4.0,
+              "the"
+            ],
+            [
+              4.0,
+              4.18,
+              "exact"
+            ],
+            [
+              4.18,
+              4.58,
+              "same"
+            ],
+            [
+              4.58,
+              4.9,
+              "feature"
+            ],
+            [
+              4.9,
+              5.2,
+              "first."
+            ]
+          ]
+        }
+      ],
+      "start": 13.112,
+      "duration": 5.839
+    },
+    {
+      "id": "s4_neha_quiet",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_chart",
+        "characters": [
+          {
+            "id": "neha_cu",
+            "style": "blazer_bun",
+            "outfitRole": "tertiary",
+            "x": 360,
+            "y": 484,
+            "scale": 1.88,
+            "expression": "neutral",
+            "pose": "holding_tablet"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "For their next launch, his co-founder Neha chose complete silence.",
+          "delivery": "whisper",
+          "musicDrop": true,
+          "clockTick": true,
+          "pauseAfter": 0.36,
+          "chunks": [
+            [
+              "For their next launch, his co-founder",
+              "Neha chose complete <hl>silence</hl>."
+            ]
+          ],
+          "index": 5,
+          "start": 18.951,
+          "speechEnd": 22.745,
+          "duration": 4.154,
+          "speechDuration": 3.794,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_05.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.1,
+              "For"
+            ],
+            [
+              0.1,
+              0.24,
+              "their"
+            ],
+            [
+              0.24,
+              0.44,
+              "next"
+            ],
+            [
+              0.44,
+              0.86,
+              "launch,"
+            ],
+            [
+              1.16,
+              1.22,
+              "his"
+            ],
+            [
+              1.22,
+              1.4,
+              "co"
+            ],
+            [
+              1.4,
+              1.7,
+              "-founder"
+            ],
+            [
+              1.7,
+              2.18,
+              "Neha"
+            ],
+            [
+              2.18,
+              2.6,
+              "chose"
+            ],
+            [
+              2.6,
+              2.98,
+              "complete"
+            ],
+            [
+              2.98,
+              3.28,
+              "silence."
+            ]
+          ]
+        }
+      ],
+      "start": 18.951,
+      "duration": 4.154
+    },
+    {
+      "id": "s5_split_open",
+      "archetype": "split",
+      "labelTop": "Aarav · Open Plans",
+      "labelBottom": "Neha · Silent Execution",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          {
+            "id": "sp_aarav",
+            "style": "hoodie",
+            "outfitRole": "primary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "worried",
+            "pose": "presenting"
+          }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          {
+            "id": "sp_neha",
+            "style": "blazer_bun",
+            "outfitRole": "tertiary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "neutral",
+            "pose": "holding_tablet"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Aarav announced his target and gave rivals time to block him.",
+          "delivery": "tense",
+          "pauseAfter": 0.2,
+          "chunks": [
+            [
+              "Aarav announced his target and",
+              "gave rivals time to block him."
+            ]
+          ],
+          "index": 6,
+          "start": 23.105,
+          "speechEnd": 25.927,
+          "duration": 3.022,
+          "speechDuration": 2.822,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_06.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.34,
+              "Arav"
+            ],
+            [
+              0.34,
+              0.58,
+              "announced"
+            ],
+            [
+              0.58,
+              0.88,
+              "his"
+            ],
+            [
+              0.88,
+              1.2,
+              "target"
+            ],
+            [
+              1.2,
+              1.4,
+              "and"
+            ],
+            [
+              1.4,
+              1.54,
+              "gave"
+            ],
+            [
+              1.54,
+              1.78,
+              "rivals"
+            ],
+            [
+              1.78,
+              2.08,
+              "time"
+            ],
+            [
+              2.08,
+              2.22,
+              "to"
+            ],
+            [
+              2.22,
+              2.36,
+              "block"
+            ],
+            [
+              2.36,
+              2.6,
+              "him."
+            ]
+          ]
+        }
+      ],
+      "start": 23.105,
+      "duration": 3.022
+    },
+    {
+      "id": "s6_split_silent",
+      "archetype": "split",
+      "labelTop": "Aarav · Open Plans",
+      "labelBottom": "Neha · Silent Execution",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          {
+            "id": "sp_aarav2",
+            "style": "hoodie",
+            "outfitRole": "primary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "worried",
+            "pose": "presenting"
+          }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          {
+            "id": "sp_neha2",
+            "style": "blazer_bun",
+            "outfitRole": "tertiary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "happy",
+            "pose": "holding_tablet"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Neha talked only about minor updates — and won the market before rivals noticed.",
+          "delivery": "reveal",
+          "pauseAfter": 0.24,
+          "chunks": [
+            [
+              "Neha talked only about minor updates",
+              "— and <hl>won the market</hl> before rivals noticed."
+            ]
+          ],
+          "index": 7,
+          "start": 26.127,
+          "speechEnd": 29.576,
+          "duration": 3.689,
+          "speechDuration": 3.449,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_07.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.28,
+              "Neha"
+            ],
+            [
+              0.28,
+              0.48,
+              "talked"
+            ],
+            [
+              0.48,
+              0.76,
+              "only"
+            ],
+            [
+              0.76,
+              0.96,
+              "about"
+            ],
+            [
+              0.96,
+              1.2,
+              "minor"
+            ],
+            [
+              1.2,
+              1.52,
+              "updates"
+            ],
+            [
+              1.52,
+              1.84,
+              "and"
+            ],
+            [
+              1.84,
+              1.98,
+              "won"
+            ],
+            [
+              1.98,
+              2.1,
+              "the"
+            ],
+            [
+              2.1,
+              2.28,
+              "market"
+            ],
+            [
+              2.28,
+              2.56,
+              "before"
+            ],
+            [
+              2.56,
+              2.82,
+              "rivals"
+            ],
+            [
+              2.82,
+              3.14,
+              "noticed."
+            ]
+          ]
+        }
+      ],
+      "start": 26.127,
+      "duration": 3.689
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 03",
+      "title": "CONCEAL YOUR INTENTIONS",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 3 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            [
+              "That is Law 3 of the",
+              "48 Laws of Power."
+            ]
+          ],
+          "index": 8,
+          "start": 29.816,
+          "speechEnd": 32.65,
+          "duration": 3.013,
+          "speechDuration": 2.833,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_08.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.14,
+              "that"
+            ],
+            [
+              0.14,
+              0.24,
+              "is"
+            ],
+            [
+              0.24,
+              0.46,
+              "Law"
+            ],
+            [
+              0.46,
+              0.8,
+              "3"
+            ],
+            [
+              0.8,
+              1.1,
+              "of"
+            ],
+            [
+              1.1,
+              1.22,
+              "the"
+            ],
+            [
+              1.22,
+              1.5,
+              "48"
+            ],
+            [
+              1.5,
+              2.06,
+              "Laws"
+            ],
+            [
+              2.06,
+              2.26,
+              "of"
+            ],
+            [
+              2.26,
+              2.46,
+              "Power."
+            ]
+          ]
+        },
+        {
+          "tts": "Conceal your intentions.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            [
+              "<hl>Conceal</hl> your intentions."
+            ]
+          ],
+          "index": 9,
+          "start": 32.83,
+          "speechEnd": 34.044,
+          "duration": 1.475,
+          "speechDuration": 1.215,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_09.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.3,
+              "Conceal"
+            ],
+            [
+              0.3,
+              0.38,
+              "your"
+            ],
+            [
+              0.38,
+              0.74,
+              "intentions."
+            ]
+          ]
+        }
+      ],
+      "start": 29.816,
+      "duration": 4.488
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 03 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Keep your real destination hidden until you arrive",
+        "Let small decoys keep competitors looking the wrong way"
+      ],
+      "beats": [
+        {
+          "tts": "Keep people off-balance and in the dark by never revealing the true purpose behind your actions.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "Keep people off-balance and in the",
+              "dark by never revealing the"
+            ],
+            [
+              "<hl>true purpose</hl> behind your actions."
+            ]
+          ],
+          "index": 10,
+          "start": 34.304,
+          "speechEnd": 38.688,
+          "duration": 4.603,
+          "speechDuration": 4.383,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_10.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.14,
+              "Keep"
+            ],
+            [
+              0.14,
+              0.42,
+              "people"
+            ],
+            [
+              0.42,
+              0.64,
+              "off"
+            ],
+            [
+              0.64,
+              0.96,
+              "-balance"
+            ],
+            [
+              0.96,
+              1.3,
+              "and"
+            ],
+            [
+              1.3,
+              1.42,
+              "in"
+            ],
+            [
+              1.42,
+              1.5,
+              "the"
+            ],
+            [
+              1.5,
+              1.68,
+              "dark"
+            ],
+            [
+              1.68,
+              1.92,
+              "by"
+            ],
+            [
+              1.92,
+              2.1,
+              "never"
+            ],
+            [
+              2.1,
+              2.42,
+              "revealing"
+            ],
+            [
+              2.42,
+              2.7,
+              "the"
+            ],
+            [
+              2.7,
+              2.82,
+              "true"
+            ],
+            [
+              2.82,
+              3.14,
+              "purpose"
+            ],
+            [
+              3.14,
+              3.46,
+              "behind"
+            ],
+            [
+              3.46,
+              3.64,
+              "your"
+            ],
+            [
+              3.64,
+              3.94,
+              "actions."
+            ]
+          ]
+        }
+      ],
+      "start": 34.304,
+      "duration": 4.604
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 03",
+      "followCta": "Follow for Law 4",
+      "beats": [
+        {
+          "tts": "Next time you plan a big move, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you plan a big move, remember three rules.",
+          "index": 11,
+          "start": 38.908,
+          "speechEnd": 41.808,
+          "duration": 3.061,
+          "speechDuration": 2.901,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_11.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.16,
+              "Next"
+            ],
+            [
+              0.16,
+              0.4,
+              "time"
+            ],
+            [
+              0.4,
+              0.54,
+              "you"
+            ],
+            [
+              0.54,
+              0.7,
+              "plan"
+            ],
+            [
+              0.7,
+              0.82,
+              "a"
+            ],
+            [
+              0.82,
+              0.94,
+              "big"
+            ],
+            [
+              0.94,
+              1.28,
+              "move,"
+            ],
+            [
+              1.6,
+              1.82,
+              "remember"
+            ],
+            [
+              1.82,
+              2.18,
+              "3"
+            ],
+            [
+              2.18,
+              2.54,
+              "rules."
+            ]
+          ]
+        },
+        {
+          "tts": "One: speak less about your next move.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: speak less about your next move.",
+          "index": 12,
+          "start": 41.968,
+          "speechEnd": 44.178,
+          "duration": 2.35,
+          "speechDuration": 2.21,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_12.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.24,
+              "1."
+            ],
+            [
+              0.48,
+              0.72,
+              "Speak"
+            ],
+            [
+              0.72,
+              1.0,
+              "less"
+            ],
+            [
+              1.0,
+              1.3,
+              "about"
+            ],
+            [
+              1.3,
+              1.48,
+              "your"
+            ],
+            [
+              1.48,
+              1.62,
+              "next"
+            ],
+            [
+              1.62,
+              1.94,
+              "move."
+            ]
+          ]
+        },
+        {
+          "tts": "Two: let results announce your plans.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: let results announce your plans.",
+          "index": 13,
+          "start": 44.318,
+          "speechEnd": 46.559,
+          "duration": 2.381,
+          "speechDuration": 2.241,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_13.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.2,
+              "2."
+            ],
+            [
+              0.54,
+              0.76,
+              "Let"
+            ],
+            [
+              0.76,
+              1.0,
+              "results"
+            ],
+            [
+              1.0,
+              1.32,
+              "announce"
+            ],
+            [
+              1.32,
+              1.6,
+              "your"
+            ],
+            [
+              1.6,
+              1.8,
+              "plans."
+            ]
+          ]
+        },
+        {
+          "tts": "Three: protect leverage with silence.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: protect leverage with silence.",
+          "index": 14,
+          "start": 46.699,
+          "speechEnd": 48.887,
+          "duration": 2.428,
+          "speechDuration": 2.188,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_14.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.18,
+              "3."
+            ],
+            [
+              0.74,
+              0.74,
+              "Protect"
+            ],
+            [
+              0.74,
+              1.28,
+              "Leverage"
+            ],
+            [
+              1.28,
+              1.4,
+              "with"
+            ],
+            [
+              1.4,
+              1.64,
+              "Silence"
+            ]
+          ]
+        },
+        {
+          "tts": "When people can't predict your next move, they can't prepare a defense.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.9,
+          "text": "When people can't predict your next move, they can't prepare a defense.",
+          "index": 15,
+          "start": 49.127,
+          "speechEnd": 51.954,
+          "duration": 3.728,
+          "speechDuration": 2.828,
+          "wav": "d:\\viralreel\\projects\\law-03-conceal-your-intentions\\assets\\beats\\beat_15.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.1,
+              "When"
+            ],
+            [
+              0.1,
+              0.22,
+              "people"
+            ],
+            [
+              0.22,
+              0.56,
+              "can't"
+            ],
+            [
+              0.56,
+              0.68,
+              "predict"
+            ],
+            [
+              0.68,
+              0.88,
+              "their"
+            ],
+            [
+              0.88,
+              1.02,
+              "next"
+            ],
+            [
+              1.02,
+              1.34,
+              "move,"
+            ],
+            [
+              1.64,
+              1.68,
+              "they"
+            ],
+            [
+              1.68,
+              1.88,
+              "can't"
+            ],
+            [
+              1.88,
+              2.08,
+              "prepare"
+            ],
+            [
+              2.08,
+              2.24,
+              "a"
+            ],
+            [
+              2.24,
+              2.36,
+              "defense."
+            ]
+          ]
+        }
+      ],
+      "start": 38.908,
+      "duration": 13.947
+    }
+  ]
+}

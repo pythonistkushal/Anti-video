@@ -1,0 +1,19 @@
+{
+  "brand": "Pythonist",
+  "brandMark": "◆",
+  "theme": "pythonist_indigo",
+  "language": "en",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "ttsEngine": "chatterbox",
+  "voice": "en-US-AndrewNeural",
+  "voiceRate": "+0%",
+  "voicePitch": "+0Hz",
+  "voiceCloneRef": "",
+  "ambientMood": "tension",
+  "seedVcDir": "d:/viralreel/tools/seed-vc",
+  "episodesDir": "d:/viralreel/episodes",
+  "exportDir": "d:/viralreel/export",
+  "projectsDir": "d:/viralreel/projects"
+}

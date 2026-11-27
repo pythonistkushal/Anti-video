@@ -1,0 +1,276 @@
+{
+  "slug": "law-02-never-put-too-much-trust-in-friends",
+  "title": "Law 2: Never Put Too Much Trust in Friends",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 0,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "suman_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why is it always the friend you trusted most who hurts your business the hardest?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why is it always the <hl>friend</hl>", "you trusted most who hurts"],
+            ["your business the hardest?"]
+          ]
+        },
+        {
+          "tts": "Because familiarity breeds comfort, and comfort quietly turns into entitlement.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because familiarity breeds comfort,", "and comfort quietly turns"],
+            ["into <hl>entitlement</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_hire_friend",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 270,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "suman_hire", "style": "casual_sweater", "outfitRole": "primary", "x": 250, "y": 546, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "kabir_hire", "style": "hoodie", "outfitRole": "tertiary", "x": 494, "y": 552, "scale": 1.08, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When Suman landed his biggest contract, he skipped interviews and hired his best friend, Kabir.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["When Suman landed his biggest", "contract, he skipped interviews"],
+            ["and hired his best friend, Kabir."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_friend_slips",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "suman_worried", "style": "casual_sweater", "outfitRole": "primary", "x": 236, "y": 530, "scale": 1.66, "expression": "worried", "pose": "folded" },
+          { "id": "kabir_casual", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Within months, deadlines slipped, excuses grew louder, and Kabir turned bitter when Suman pushed back.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Within months, deadlines slipped,", "excuses grew louder, and Kabir"],
+            ["turned <hl>bitter</hl> when Suman pushed back."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_hire_rival",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_chart",
+        "characters": [
+          { "id": "riya_pitch", "style": "blazer_bun", "outfitRole": "secondary", "x": 360, "y": 484, "scale": 1.88, "expression": "neutral", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Out of options, Suman hired Riya — his sharpest former rival from a competing studio.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Out of options, Suman hired Riya —", "his sharpest former <hl>rival</hl>"],
+            ["from a competing studio."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_friend",
+      "archetype": "split",
+      "labelTop": "Kabir · Best Friend",
+      "labelBottom": "Riya · Former Rival",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_kabir", "style": "hoodie", "outfitRole": "tertiary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_riya", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Kabir expected old loyalty to excuse weak work.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Kabir expected old loyalty", "to excuse weak work."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_rival",
+      "archetype": "split",
+      "labelTop": "Kabir · Best Friend",
+      "labelBottom": "Riya · Former Rival",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_kabir2", "style": "hoodie", "outfitRole": "tertiary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_riya2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Riya knew she had something to prove — and delivered twice as fast.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.34,
+          "chunks": [
+            ["Riya knew she had something to <hl>prove</hl>", "— and delivered twice as fast."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 02",
+      "title": "NEVER PUT TOO MUCH TRUST IN FRIENDS",
+      "subtitle": "Learn how to use enemies",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 2 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 2 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Never put too much trust in friends. Learn how to use enemies.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Never put too much trust in friends.", "Learn how to use <hl>enemies</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 02 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Friends grow comfortable and feel entitled to favors",
+        "Former rivals stay sharp because they have more to prove"
+      ],
+      "beats": [
+        {
+          "tts": "Friends often turn envious when you rise above them, while a former rival works harder to earn your trust.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Friends often turn <hl>envious</hl>", "when you rise above them,"],
+            ["while a former rival works harder", "to <hl>earn</hl> your trust."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 02",
+      "followCta": "Follow for Law 3",
+      "beats": [
+        {
+          "tts": "Next time you build a team, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you build a team, remember three rules."
+        },
+        {
+          "tts": "One: keep friendship and power separate.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: keep friendship and power separate."
+        },
+        {
+          "tts": "Two: judge by actions, not history.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: judge by actions, not history."
+        },
+        {
+          "tts": "Three: turn sharp rivals into allies.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: turn sharp rivals into allies."
+        },
+        {
+          "tts": "Friendship thrives on affection. Great work thrives on skill and clear boundaries.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Friendship thrives on affection. Great work thrives on skill and clear boundaries."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Hiring Your Best Friend Backfires | Law 2",
+    "body": "Suman hired his best friend—and almost lost everything. Then he hired his rival.\n\nLaw 2: Never Put Too Much Trust in Friends, Learn How to Use Enemies (The 48 Laws of Power).\nFriendship thrives on affection; great work thrives on skill and clear boundaries.\n\nFollow ◆ Pythonist for Law 3.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Psychology #BusinessMindset #SelfImprovement #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Would you ever hire your best friend—or keep business strictly separate? Comment below 👇"
+  }
+}

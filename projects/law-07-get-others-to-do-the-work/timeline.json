@@ -1,0 +1,1458 @@
+{
+  "slug": "law-07-get-others-to-do-the-work",
+  "ttsEngine": "chatterbox",
+  "totalDuration": 55.26,
+  "audioPath": "assets/narration_mix.mp3",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          {
+            "id": "arjun_night",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 334,
+            "y": 574,
+            "scale": 1.18,
+            "expression": "worried",
+            "pose": "typing"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ever wondered why the hardest worker in the office almost never becomes the one in charge?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            [
+              "Ever wondered why the <hl>hardest worker</hl>",
+              "in the office almost never"
+            ],
+            [
+              "becomes the one in charge?"
+            ]
+          ],
+          "index": 1,
+          "start": 0.15,
+          "speechEnd": 3.833,
+          "duration": 3.963,
+          "speechDuration": 3.683,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_01.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.12,
+              "Ever"
+            ],
+            [
+              0.12,
+              0.38,
+              "wondered"
+            ],
+            [
+              0.38,
+              0.58,
+              "why"
+            ],
+            [
+              0.58,
+              0.68,
+              "the"
+            ],
+            [
+              0.68,
+              0.9,
+              "hardest"
+            ],
+            [
+              0.9,
+              1.2,
+              "worker"
+            ],
+            [
+              1.2,
+              1.4,
+              "in"
+            ],
+            [
+              1.4,
+              1.48,
+              "the"
+            ],
+            [
+              1.48,
+              1.74,
+              "office"
+            ],
+            [
+              1.74,
+              2.06,
+              "almost"
+            ],
+            [
+              2.06,
+              2.38,
+              "never"
+            ],
+            [
+              2.38,
+              2.7,
+              "becomes"
+            ],
+            [
+              2.7,
+              2.88,
+              "the"
+            ],
+            [
+              2.88,
+              3.0,
+              "one"
+            ],
+            [
+              3.0,
+              3.08,
+              "in"
+            ],
+            [
+              3.08,
+              3.34,
+              "charge?"
+            ]
+          ]
+        },
+        {
+          "tts": "Because doing everything yourself proves you are busy — not that you know how to lead.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "Because doing everything yourself",
+              "proves you are <hl>busy</hl> — not"
+            ],
+            [
+              "that you know how to lead."
+            ]
+          ],
+          "index": 2,
+          "start": 4.113,
+          "speechEnd": 8.371,
+          "duration": 4.478,
+          "speechDuration": 4.258,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_02.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.26,
+              "Because"
+            ],
+            [
+              0.26,
+              0.6,
+              "doing"
+            ],
+            [
+              0.6,
+              0.94,
+              "everything"
+            ],
+            [
+              0.94,
+              1.36,
+              "yourself"
+            ],
+            [
+              1.36,
+              1.82,
+              "proves"
+            ],
+            [
+              1.82,
+              2.04,
+              "you"
+            ],
+            [
+              2.04,
+              2.14,
+              "are"
+            ],
+            [
+              2.14,
+              2.46,
+              "busy,"
+            ],
+            [
+              2.84,
+              3.14,
+              "not"
+            ],
+            [
+              3.14,
+              3.32,
+              "that"
+            ],
+            [
+              3.32,
+              3.42,
+              "you"
+            ],
+            [
+              3.42,
+              3.56,
+              "know"
+            ],
+            [
+              3.56,
+              3.68,
+              "how"
+            ],
+            [
+              3.68,
+              3.78,
+              "to"
+            ],
+            [
+              3.78,
+              3.96,
+              "lead."
+            ]
+          ]
+        }
+      ],
+      "start": 0.0,
+      "duration": 8.591
+    },
+    {
+      "id": "s2_arjun_grinds",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          {
+            "id": "arjun_solo",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 244,
+            "y": 530,
+            "scale": 1.66,
+            "expression": "worried",
+            "pose": "holding_tablet"
+          },
+          {
+            "id": "omar_watch",
+            "style": "hoodie",
+            "outfitRole": "tertiary",
+            "x": 552,
+            "y": 552,
+            "scale": 1.54,
+            "facing": -1,
+            "expression": "neutral",
+            "pose": "rest"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Arjun refused to delegate a single task. He stayed past midnight building every chart from scratch.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "Arjun refused to <hl>delegate</hl> a single",
+              "task. He stayed past midnight"
+            ],
+            [
+              "building every chart from scratch."
+            ]
+          ],
+          "index": 3,
+          "start": 8.591,
+          "speechEnd": 13.086,
+          "duration": 4.714,
+          "speechDuration": 4.494,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_03.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.24,
+              "Arjun"
+            ],
+            [
+              0.24,
+              0.54,
+              "refused"
+            ],
+            [
+              0.54,
+              0.8,
+              "to"
+            ],
+            [
+              0.8,
+              0.98,
+              "delegate"
+            ],
+            [
+              0.98,
+              1.24,
+              "a"
+            ],
+            [
+              1.24,
+              1.38,
+              "single"
+            ],
+            [
+              1.38,
+              1.76,
+              "task."
+            ],
+            [
+              2.1,
+              2.14,
+              "He"
+            ],
+            [
+              2.14,
+              2.3,
+              "stayed"
+            ],
+            [
+              2.3,
+              2.52,
+              "past"
+            ],
+            [
+              2.52,
+              2.74,
+              "midnight"
+            ],
+            [
+              2.74,
+              3.12,
+              "building"
+            ],
+            [
+              3.12,
+              3.42,
+              "every"
+            ],
+            [
+              3.42,
+              3.64,
+              "chart"
+            ],
+            [
+              3.64,
+              3.82,
+              "from"
+            ],
+            [
+              3.82,
+              4.06,
+              "scratch."
+            ]
+          ]
+        }
+      ],
+      "start": 8.591,
+      "duration": 4.715
+    },
+    {
+      "id": "s3_arjun_burnout",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 165,
+        "clockMinDeg": 0,
+        "characters": [
+          {
+            "id": "arjun_tired",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 360,
+            "y": 496,
+            "scale": 1.82,
+            "expression": "tense",
+            "pose": "folded"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "He delivered one solid project a quarter — while exhausting every hour he had.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.3,
+          "chunks": [
+            [
+              "He delivered one solid project",
+              "a quarter — while <hl>exhausting</hl>"
+            ],
+            [
+              "every hour he had."
+            ]
+          ],
+          "index": 4,
+          "start": 13.306,
+          "speechEnd": 17.061,
+          "duration": 4.055,
+          "speechDuration": 3.755,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_04.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.08,
+              "He"
+            ],
+            [
+              0.08,
+              0.26,
+              "delivered"
+            ],
+            [
+              0.26,
+              0.6,
+              "one"
+            ],
+            [
+              0.6,
+              0.96,
+              "solid"
+            ],
+            [
+              0.96,
+              1.28,
+              "project"
+            ],
+            [
+              1.28,
+              1.42,
+              "a"
+            ],
+            [
+              1.42,
+              1.68,
+              "quarter"
+            ],
+            [
+              1.68,
+              1.98,
+              "while"
+            ],
+            [
+              1.98,
+              2.34,
+              "exhausting"
+            ],
+            [
+              2.34,
+              2.78,
+              "every"
+            ],
+            [
+              2.78,
+              3.06,
+              "hour"
+            ],
+            [
+              3.06,
+              3.28,
+              "he"
+            ],
+            [
+              3.28,
+              3.52,
+              "had."
+            ]
+          ]
+        }
+      ],
+      "start": 13.306,
+      "duration": 4.055
+    },
+    {
+      "id": "s4_claire_leverages",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 310,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          {
+            "id": "claire_lead",
+            "style": "blazer_bun",
+            "outfitRole": "secondary",
+            "x": 356,
+            "y": 540,
+            "scale": 1.1,
+            "expression": "happy",
+            "pose": "presenting"
+          },
+          {
+            "id": "omar_spec",
+            "style": "hoodie",
+            "outfitRole": "tertiary",
+            "x": 152,
+            "y": 564,
+            "scale": 1.02,
+            "expression": "happy",
+            "pose": "holding_tablet"
+          },
+          {
+            "id": "exec_spec",
+            "style": "blazer_glasses",
+            "outfitRole": "primary",
+            "x": 576,
+            "y": 556,
+            "scale": 1.04,
+            "facing": -1,
+            "expression": "happy",
+            "pose": "rest"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Meanwhile, Claire hired two sharp specialists, guided their best work, and owned the final vision.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            [
+              "Meanwhile, Claire hired two sharp",
+              "specialists, guided their best work,"
+            ],
+            [
+              "and owned the <hl>final vision</hl>."
+            ]
+          ],
+          "index": 5,
+          "start": 17.361,
+          "speechEnd": 22.623,
+          "duration": 5.502,
+          "speechDuration": 5.262,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_05.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.26,
+              "Meanwhile,"
+            ],
+            [
+              0.7,
+              0.84,
+              "Claire"
+            ],
+            [
+              0.84,
+              1.2,
+              "hired"
+            ],
+            [
+              1.2,
+              1.5,
+              "two"
+            ],
+            [
+              1.5,
+              1.74,
+              "sharp"
+            ],
+            [
+              1.74,
+              2.26,
+              "specialists,"
+            ],
+            [
+              2.78,
+              2.96,
+              "guided"
+            ],
+            [
+              2.96,
+              3.18,
+              "their"
+            ],
+            [
+              3.18,
+              3.38,
+              "best"
+            ],
+            [
+              3.38,
+              3.66,
+              "work,"
+            ],
+            [
+              3.92,
+              3.96,
+              "and"
+            ],
+            [
+              3.96,
+              4.18,
+              "owned"
+            ],
+            [
+              4.18,
+              4.38,
+              "the"
+            ],
+            [
+              4.38,
+              4.62,
+              "final"
+            ],
+            [
+              4.62,
+              4.94,
+              "vision."
+            ]
+          ]
+        }
+      ],
+      "start": 17.361,
+      "duration": 5.502
+    },
+    {
+      "id": "s5_split_arjun",
+      "archetype": "split",
+      "labelTop": "Arjun · Did Everything Solo",
+      "labelBottom": "Claire · Leveraged Experts",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          {
+            "id": "sp_arjun",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "worried",
+            "pose": "folded"
+          }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          {
+            "id": "sp_claire",
+            "style": "blazer_bun",
+            "outfitRole": "secondary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "happy",
+            "pose": "presenting"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Arjun traded his health for speed that only one person could sustain.",
+          "delivery": "tense",
+          "pauseAfter": 0.2,
+          "chunks": [
+            [
+              "Arjun traded his health for speed",
+              "that only one person could sustain."
+            ]
+          ],
+          "index": 6,
+          "start": 22.863,
+          "speechEnd": 25.743,
+          "duration": 3.079,
+          "speechDuration": 2.879,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_06.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.42,
+              "Argentrated"
+            ],
+            [
+              0.42,
+              0.62,
+              "his"
+            ],
+            [
+              0.62,
+              0.8,
+              "health"
+            ],
+            [
+              0.8,
+              0.96,
+              "for"
+            ],
+            [
+              0.96,
+              1.16,
+              "speed"
+            ],
+            [
+              1.16,
+              1.36,
+              "that"
+            ],
+            [
+              1.36,
+              1.52,
+              "only"
+            ],
+            [
+              1.52,
+              1.76,
+              "one"
+            ],
+            [
+              1.76,
+              2.04,
+              "person"
+            ],
+            [
+              2.04,
+              2.28,
+              "could"
+            ],
+            [
+              2.28,
+              2.56,
+              "sustain."
+            ]
+          ]
+        }
+      ],
+      "start": 22.863,
+      "duration": 3.08
+    },
+    {
+      "id": "s6_split_claire",
+      "archetype": "split",
+      "labelTop": "Arjun · Did Everything Solo",
+      "labelBottom": "Claire · Leveraged Experts",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          {
+            "id": "sp_arjun2",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "worried",
+            "pose": "folded"
+          }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          {
+            "id": "sp_claire2",
+            "style": "blazer_bun",
+            "outfitRole": "secondary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "happy",
+            "pose": "presenting"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Claire shipped four flagship launches that same year — and earned the director seat.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            [
+              "Claire shipped <hl>four flagship</hl> launches",
+              "that same year — and earned"
+            ],
+            [
+              "the director seat."
+            ]
+          ],
+          "index": 7,
+          "start": 25.943,
+          "speechEnd": 29.298,
+          "duration": 3.676,
+          "speechDuration": 3.356,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_07.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.4,
+              "Clairshipped"
+            ],
+            [
+              0.4,
+              0.58,
+              "four"
+            ],
+            [
+              0.58,
+              0.92,
+              "flagship"
+            ],
+            [
+              0.92,
+              1.28,
+              "launches"
+            ],
+            [
+              1.28,
+              1.56,
+              "that"
+            ],
+            [
+              1.56,
+              1.78,
+              "same"
+            ],
+            [
+              1.78,
+              1.98,
+              "year"
+            ],
+            [
+              1.98,
+              2.26,
+              "and"
+            ],
+            [
+              2.26,
+              2.42,
+              "earned"
+            ],
+            [
+              2.42,
+              2.6,
+              "the"
+            ],
+            [
+              2.6,
+              2.76,
+              "director"
+            ],
+            [
+              2.76,
+              3.1,
+              "seat."
+            ]
+          ]
+        }
+      ],
+      "start": 25.943,
+      "duration": 3.675
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 07",
+      "title": "GET OTHERS TO DO THE WORK",
+      "subtitle": "And always take the credit",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 7 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            [
+              "That is Law 7 of the",
+              "48 Laws of Power."
+            ]
+          ],
+          "index": 8,
+          "start": 29.618,
+          "speechEnd": 32.691,
+          "duration": 3.253,
+          "speechDuration": 3.073,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_08.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.14,
+              "That"
+            ],
+            [
+              0.14,
+              0.32,
+              "is,"
+            ],
+            [
+              0.62,
+              0.8,
+              "Law"
+            ],
+            [
+              0.8,
+              1.22,
+              "7"
+            ],
+            [
+              1.22,
+              1.5,
+              "of"
+            ],
+            [
+              1.5,
+              1.62,
+              "the"
+            ],
+            [
+              1.62,
+              1.9,
+              "48"
+            ],
+            [
+              1.9,
+              2.32,
+              "Laws"
+            ],
+            [
+              2.32,
+              2.5,
+              "of"
+            ],
+            [
+              2.5,
+              2.72,
+              "Power."
+            ]
+          ]
+        },
+        {
+          "tts": "Get others to do the work for you, but always take the credit.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            [
+              "Get others to do the <hl>work</hl> for you,",
+              "but always take the credit."
+            ]
+          ],
+          "index": 9,
+          "start": 32.871,
+          "speechEnd": 35.706,
+          "duration": 3.095,
+          "speechDuration": 2.835,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_09.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.18,
+              "Get"
+            ],
+            [
+              0.18,
+              0.44,
+              "others"
+            ],
+            [
+              0.44,
+              0.64,
+              "to"
+            ],
+            [
+              0.64,
+              0.72,
+              "do"
+            ],
+            [
+              0.72,
+              0.84,
+              "the"
+            ],
+            [
+              0.84,
+              1.0,
+              "work"
+            ],
+            [
+              1.0,
+              1.26,
+              "for"
+            ],
+            [
+              1.26,
+              1.5,
+              "you,"
+            ],
+            [
+              1.62,
+              1.7,
+              "but"
+            ],
+            [
+              1.7,
+              1.92,
+              "always"
+            ],
+            [
+              1.92,
+              2.22,
+              "take"
+            ],
+            [
+              2.22,
+              2.38,
+              "the"
+            ],
+            [
+              2.38,
+              2.58,
+              "credit."
+            ]
+          ]
+        }
+      ],
+      "start": 29.618,
+      "duration": 6.348
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 07 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Multiply your output by leveraging skilled specialists",
+        "Stay the clear owner of strategy and final results"
+      ],
+      "beats": [
+        {
+          "tts": "Use the wisdom and effort of others to move faster, while staying the unmistakable face of the result.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "Use the wisdom and effort of",
+              "others to move faster, while staying"
+            ],
+            [
+              "the unmistakable <hl>face</hl> of the result."
+            ]
+          ],
+          "index": 10,
+          "start": 35.966,
+          "speechEnd": 40.939,
+          "duration": 5.193,
+          "speechDuration": 4.973,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_10.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.18,
+              "Use"
+            ],
+            [
+              0.18,
+              0.32,
+              "the"
+            ],
+            [
+              0.32,
+              0.5,
+              "wisdom"
+            ],
+            [
+              0.5,
+              0.7,
+              "and"
+            ],
+            [
+              0.7,
+              0.94,
+              "effort"
+            ],
+            [
+              0.94,
+              1.08,
+              "of"
+            ],
+            [
+              1.08,
+              1.34,
+              "others"
+            ],
+            [
+              1.34,
+              1.52,
+              "to"
+            ],
+            [
+              1.52,
+              1.64,
+              "move"
+            ],
+            [
+              1.64,
+              2.06,
+              "faster"
+            ],
+            [
+              2.06,
+              2.52,
+              "while"
+            ],
+            [
+              2.52,
+              2.8,
+              "staying"
+            ],
+            [
+              2.8,
+              3.06,
+              "the"
+            ],
+            [
+              3.06,
+              3.68,
+              "unmistakable"
+            ],
+            [
+              3.68,
+              3.94,
+              "face"
+            ],
+            [
+              3.94,
+              4.22,
+              "of"
+            ],
+            [
+              4.22,
+              4.34,
+              "the"
+            ],
+            [
+              4.34,
+              4.58,
+              "result."
+            ]
+          ]
+        }
+      ],
+      "start": 35.966,
+      "duration": 5.193
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 07",
+      "followCta": "Follow for Law 8",
+      "beats": [
+        {
+          "tts": "Next time you lead a big project, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you lead a big project, remember three rules.",
+          "index": 11,
+          "start": 41.159,
+          "speechEnd": 44.272,
+          "duration": 3.273,
+          "speechDuration": 3.113,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_11.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.18,
+              "Next"
+            ],
+            [
+              0.18,
+              0.42,
+              "time"
+            ],
+            [
+              0.42,
+              0.58,
+              "you"
+            ],
+            [
+              0.58,
+              0.72,
+              "lead"
+            ],
+            [
+              0.72,
+              0.84,
+              "a"
+            ],
+            [
+              0.84,
+              0.98,
+              "big"
+            ],
+            [
+              0.98,
+              1.52,
+              "project,"
+            ],
+            [
+              1.8,
+              2.02,
+              "remember"
+            ],
+            [
+              2.02,
+              2.38,
+              "three"
+            ],
+            [
+              2.38,
+              2.68,
+              "rules."
+            ]
+          ]
+        },
+        {
+          "tts": "One: delegate tasks others do better.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: delegate tasks others do better.",
+          "index": 12,
+          "start": 44.432,
+          "speechEnd": 46.591,
+          "duration": 2.299,
+          "speechDuration": 2.159,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_12.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.22,
+              "One,"
+            ],
+            [
+              0.46,
+              0.74,
+              "delegate"
+            ],
+            [
+              0.74,
+              1.0,
+              "tasks"
+            ],
+            [
+              1.0,
+              1.44,
+              "others"
+            ],
+            [
+              1.44,
+              1.68,
+              "do"
+            ],
+            [
+              1.68,
+              1.9,
+              "better."
+            ]
+          ]
+        },
+        {
+          "tts": "Two: focus on direction and vision.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: focus on direction and vision.",
+          "index": 13,
+          "start": 46.731,
+          "speechEnd": 49.143,
+          "duration": 2.552,
+          "speechDuration": 2.412,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_13.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.18,
+              "2."
+            ],
+            [
+              0.52,
+              0.78,
+              "Focus"
+            ],
+            [
+              0.78,
+              0.98,
+              "on"
+            ],
+            [
+              0.98,
+              1.22,
+              "direction"
+            ],
+            [
+              1.22,
+              1.74,
+              "and"
+            ],
+            [
+              1.74,
+              2.02,
+              "vision"
+            ]
+          ]
+        },
+        {
+          "tts": "Three: own the final outcome publicly.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: own the final outcome publicly.",
+          "index": 14,
+          "start": 49.283,
+          "speechEnd": 51.358,
+          "duration": 2.315,
+          "speechDuration": 2.075,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_14.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.18,
+              "3."
+            ],
+            [
+              0.62,
+              0.68,
+              "Own"
+            ],
+            [
+              0.68,
+              0.82,
+              "the"
+            ],
+            [
+              0.82,
+              0.98,
+              "final"
+            ],
+            [
+              0.98,
+              1.28,
+              "outcome"
+            ],
+            [
+              1.28,
+              1.78,
+              "publicly."
+            ]
+          ]
+        },
+        {
+          "tts": "Never waste your energy doing what someone else can do faster for you.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.9,
+          "text": "Never waste your energy doing what someone else can do faster for you.",
+          "index": 15,
+          "start": 51.598,
+          "speechEnd": 54.362,
+          "duration": 3.664,
+          "speechDuration": 2.764,
+          "wav": "d:\\viralreel\\projects\\law-07-get-others-to-do-the-work\\assets\\beats\\beat_15.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.2,
+              "Never"
+            ],
+            [
+              0.2,
+              0.36,
+              "waste"
+            ],
+            [
+              0.36,
+              0.54,
+              "your"
+            ],
+            [
+              0.54,
+              0.8,
+              "energy"
+            ],
+            [
+              0.8,
+              1.08,
+              "doing"
+            ],
+            [
+              1.08,
+              1.24,
+              "what"
+            ],
+            [
+              1.24,
+              1.42,
+              "someone"
+            ],
+            [
+              1.42,
+              1.62,
+              "else"
+            ],
+            [
+              1.62,
+              1.78,
+              "can"
+            ],
+            [
+              1.78,
+              1.9,
+              "do"
+            ],
+            [
+              1.9,
+              2.08,
+              "faster"
+            ],
+            [
+              2.08,
+              2.4,
+              "for"
+            ],
+            [
+              2.4,
+              2.56,
+              "you."
+            ]
+          ]
+        }
+      ],
+      "start": 41.159,
+      "duration": 14.103
+    }
+  ]
+}

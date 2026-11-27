@@ -1,0 +1,1581 @@
+{
+  "slug": "law-01-never-outshine-the-master",
+  "ttsEngine": "chatterbox",
+  "totalDuration": 57.17,
+  "audioPath": "assets/narration_mix.mp3",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": -30,
+        "clockMinDeg": 0,
+        "characters": [
+          {
+            "id": "amrit_night",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 334,
+            "y": 574,
+            "scale": 1.18,
+            "expression": "worried",
+            "pose": "typing"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ever notice how doing the best work in the room can quietly ruin your career?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            [
+              "Ever notice how doing the <hl>best work</hl>",
+              "in the room can quietly"
+            ],
+            [
+              "ruin your career?"
+            ]
+          ],
+          "index": 1,
+          "start": 0.15,
+          "speechEnd": 3.449,
+          "duration": 3.579,
+          "speechDuration": 3.299,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_01.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.18,
+              "Ever"
+            ],
+            [
+              0.18,
+              0.42,
+              "notice"
+            ],
+            [
+              0.42,
+              0.6,
+              "how"
+            ],
+            [
+              0.6,
+              0.78,
+              "doing"
+            ],
+            [
+              0.78,
+              0.94,
+              "the"
+            ],
+            [
+              0.94,
+              1.08,
+              "best"
+            ],
+            [
+              1.08,
+              1.34,
+              "work"
+            ],
+            [
+              1.34,
+              1.46,
+              "in"
+            ],
+            [
+              1.46,
+              1.54,
+              "the"
+            ],
+            [
+              1.54,
+              1.72,
+              "room"
+            ],
+            [
+              1.72,
+              1.9,
+              "can"
+            ],
+            [
+              1.9,
+              2.18,
+              "quietly"
+            ],
+            [
+              2.18,
+              2.52,
+              "ruin"
+            ],
+            [
+              2.52,
+              2.68,
+              "your"
+            ],
+            [
+              2.68,
+              2.9,
+              "career?"
+            ]
+          ]
+        },
+        {
+          "tts": "Because when you make your boss look small in public, talent stops protecting you.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "Because when you make your boss",
+              "look small in public,"
+            ],
+            [
+              "talent stops <hl>protecting</hl> you."
+            ]
+          ],
+          "index": 2,
+          "start": 3.729,
+          "speechEnd": 7.511,
+          "duration": 4.003,
+          "speechDuration": 3.783,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_02.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.24,
+              "Because"
+            ],
+            [
+              0.24,
+              0.62,
+              "when"
+            ],
+            [
+              0.62,
+              0.7,
+              "you"
+            ],
+            [
+              0.7,
+              0.86,
+              "make"
+            ],
+            [
+              0.86,
+              1.0,
+              "your"
+            ],
+            [
+              1.0,
+              1.18,
+              "boss"
+            ],
+            [
+              1.18,
+              1.4,
+              "look"
+            ],
+            [
+              1.4,
+              1.66,
+              "small"
+            ],
+            [
+              1.66,
+              1.82,
+              "in"
+            ],
+            [
+              1.82,
+              2.1,
+              "public,"
+            ],
+            [
+              2.4,
+              2.52,
+              "talent"
+            ],
+            [
+              2.52,
+              2.84,
+              "stops"
+            ],
+            [
+              2.84,
+              3.22,
+              "protecting"
+            ],
+            [
+              3.22,
+              3.54,
+              "you."
+            ]
+          ]
+        }
+      ],
+      "start": 0.0,
+      "duration": 7.731
+    },
+    {
+      "id": "s2_day_boardroom",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 307,
+        "clockMinDeg": 90,
+        "characters": [
+          {
+            "id": "prakash_wide",
+            "style": "blazer_glasses",
+            "outfitRole": "secondary",
+            "x": 364,
+            "y": 540,
+            "scale": 1.08,
+            "expression": "neutral",
+            "pose": "presenting"
+          },
+          {
+            "id": "amrit_wide",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 152,
+            "y": 566,
+            "scale": 1.02,
+            "expression": "neutral",
+            "pose": "rest"
+          },
+          {
+            "id": "meera_wide",
+            "style": "blazer_bun",
+            "outfitRole": "tertiary",
+            "x": 584,
+            "y": 560,
+            "scale": 1.04,
+            "facing": -1,
+            "expression": "neutral",
+            "pose": "folded"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Look at what happened to Amrit in front of their biggest client, Meera.",
+          "delivery": "warm",
+          "pauseAfter": 0.2,
+          "chunks": [
+            [
+              "Look at what happened to Amrit",
+              "in front of their biggest client, Meera."
+            ]
+          ],
+          "index": 3,
+          "start": 7.731,
+          "speechEnd": 10.497,
+          "duration": 2.966,
+          "speechDuration": 2.766,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_03.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.12,
+              "Look"
+            ],
+            [
+              0.12,
+              0.22,
+              "at"
+            ],
+            [
+              0.22,
+              0.32,
+              "what"
+            ],
+            [
+              0.32,
+              0.52,
+              "happened"
+            ],
+            [
+              0.52,
+              0.74,
+              "to"
+            ],
+            [
+              0.74,
+              1.02,
+              "Amrit"
+            ],
+            [
+              1.02,
+              1.18,
+              "in"
+            ],
+            [
+              1.18,
+              1.34,
+              "front"
+            ],
+            [
+              1.34,
+              1.44,
+              "of"
+            ],
+            [
+              1.44,
+              1.56,
+              "their"
+            ],
+            [
+              1.56,
+              1.76,
+              "biggest"
+            ],
+            [
+              1.76,
+              2.08,
+              "client,"
+            ],
+            [
+              2.38,
+              2.62,
+              "Mira."
+            ]
+          ]
+        },
+        {
+          "tts": "His director, Prakash, pitched his own plan — and the room went cold.",
+          "delivery": "intimate",
+          "pauseAfter": 0.36,
+          "clockTickAfter": true,
+          "chunks": [
+            [
+              "His director, Prakash, pitched his own",
+              "plan — and the room went <hl>cold</hl>."
+            ]
+          ],
+          "index": 4,
+          "start": 10.697,
+          "speechEnd": 13.98,
+          "duration": 3.643,
+          "speechDuration": 3.283,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_04.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.1,
+              "His"
+            ],
+            [
+              0.1,
+              0.32,
+              "director,"
+            ],
+            [
+              0.66,
+              0.96,
+              "Prakash,"
+            ],
+            [
+              1.2,
+              1.3,
+              "pitched"
+            ],
+            [
+              1.3,
+              1.56,
+              "his"
+            ],
+            [
+              1.56,
+              1.7,
+              "own"
+            ],
+            [
+              1.7,
+              1.96,
+              "plan"
+            ],
+            [
+              1.96,
+              2.32,
+              "and"
+            ],
+            [
+              2.32,
+              2.42,
+              "the"
+            ],
+            [
+              2.42,
+              2.56,
+              "room"
+            ],
+            [
+              2.56,
+              2.74,
+              "went"
+            ],
+            [
+              2.74,
+              3.0,
+              "cold."
+            ]
+          ]
+        }
+      ],
+      "start": 7.731,
+      "duration": 6.609
+    },
+    {
+      "id": "s3_amrit_interrupts",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_chart",
+        "characters": [
+          {
+            "id": "amrit_cu",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 360,
+            "y": 480,
+            "scale": 1.9,
+            "expression": "excited",
+            "pose": "holding_tablet"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Amrit couldn't hold back. He stood up mid-sentence and said, Sir, my version is much stronger.",
+          "delivery": "excited",
+          "pauseAfter": 0.24,
+          "chunks": [
+            [
+              "Amrit couldn't hold back.",
+              "He stood up mid-sentence and said,"
+            ],
+            [
+              "Sir, my version is much <hl>stronger</hl>."
+            ]
+          ],
+          "index": 5,
+          "start": 14.34,
+          "speechEnd": 19.178,
+          "duration": 5.077,
+          "speechDuration": 4.837,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_05.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.26,
+              "Amrit"
+            ],
+            [
+              0.26,
+              0.54,
+              "couldn't"
+            ],
+            [
+              0.54,
+              0.68,
+              "hold"
+            ],
+            [
+              0.68,
+              0.9,
+              "back."
+            ],
+            [
+              1.4,
+              1.46,
+              "He"
+            ],
+            [
+              1.46,
+              1.62,
+              "stood"
+            ],
+            [
+              1.62,
+              1.74,
+              "up"
+            ],
+            [
+              1.74,
+              1.9,
+              "mid"
+            ],
+            [
+              1.9,
+              2.28,
+              "-sentence"
+            ],
+            [
+              2.28,
+              2.36,
+              "and"
+            ],
+            [
+              2.36,
+              2.52,
+              "said,"
+            ],
+            [
+              2.84,
+              2.98,
+              "sir,"
+            ],
+            [
+              3.28,
+              3.4,
+              "my"
+            ],
+            [
+              3.4,
+              3.64,
+              "version"
+            ],
+            [
+              3.64,
+              3.88,
+              "is"
+            ],
+            [
+              3.88,
+              4.12,
+              "much"
+            ],
+            [
+              4.12,
+              4.46,
+              "stronger."
+            ]
+          ]
+        }
+      ],
+      "start": 14.34,
+      "duration": 5.078
+    },
+    {
+      "id": "s4_client_praises",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 322,
+        "clockMinDeg": 180,
+        "sparks": true,
+        "characters": [
+          {
+            "id": "prakash_side",
+            "style": "blazer_glasses",
+            "outfitRole": "secondary",
+            "x": 146,
+            "y": 566,
+            "scale": 1.02,
+            "expression": "tense",
+            "pose": "folded"
+          },
+          {
+            "id": "amrit_praised",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 356,
+            "y": 540,
+            "scale": 1.1,
+            "expression": "happy",
+            "pose": "holding_tablet"
+          },
+          {
+            "id": "meera_happy",
+            "style": "blazer_bun",
+            "outfitRole": "tertiary",
+            "x": 574,
+            "y": 554,
+            "scale": 1.06,
+            "facing": -1,
+            "expression": "happy",
+            "pose": "presenting"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Meera praised Amrit on the spot, and the whole table applauded his name.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "Meera <hl>praised</hl> Amrit on the spot,",
+              "and the whole table applauded his name."
+            ]
+          ],
+          "index": 6,
+          "start": 19.418,
+          "speechEnd": 23.331,
+          "duration": 4.133,
+          "speechDuration": 3.913,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_06.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.34,
+              "Mira"
+            ],
+            [
+              0.34,
+              0.66,
+              "praised"
+            ],
+            [
+              0.66,
+              1.06,
+              "Amrit"
+            ],
+            [
+              1.06,
+              1.24,
+              "on"
+            ],
+            [
+              1.24,
+              1.38,
+              "the"
+            ],
+            [
+              1.38,
+              1.58,
+              "spot,"
+            ],
+            [
+              2.02,
+              2.14,
+              "and"
+            ],
+            [
+              2.14,
+              2.24,
+              "the"
+            ],
+            [
+              2.24,
+              2.38,
+              "whole"
+            ],
+            [
+              2.38,
+              2.74,
+              "table"
+            ],
+            [
+              2.74,
+              3.08,
+              "applauded"
+            ],
+            [
+              3.08,
+              3.38,
+              "his"
+            ],
+            [
+              3.38,
+              3.68,
+              "name."
+            ]
+          ]
+        }
+      ],
+      "start": 19.418,
+      "duration": 4.133
+    },
+    {
+      "id": "s5_split_top",
+      "archetype": "split",
+      "labelTop": "Amrit · Took the Spotlight",
+      "labelBottom": "Prakash · Felt Threatened",
+      "activePanel": "top",
+      "visualTop": {
+        "characters": [
+          {
+            "id": "sp_amrit",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 238,
+            "y": 148,
+            "scale": 1.16,
+            "expression": "happy",
+            "pose": "holding_tablet"
+          },
+          {
+            "id": "sp_meera",
+            "style": "blazer_bun",
+            "outfitRole": "tertiary",
+            "x": 472,
+            "y": 156,
+            "scale": 1.12,
+            "facing": -1,
+            "expression": "happy",
+            "pose": "rest"
+          }
+        ]
+      },
+      "visualBottom": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          {
+            "id": "sp_prakash",
+            "style": "blazer_glasses",
+            "outfitRole": "secondary",
+            "x": 332,
+            "y": 144,
+            "scale": 1.22,
+            "expression": "tense",
+            "pose": "folded"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Amrit thought his hard work had finally paid off.",
+          "delivery": "warm",
+          "pauseAfter": 0.2,
+          "chunks": [
+            [
+              "Amrit thought his hard work",
+              "had finally paid off."
+            ]
+          ],
+          "index": 7,
+          "start": 23.551,
+          "speechEnd": 25.655,
+          "duration": 2.304,
+          "speechDuration": 2.104,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_07.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.24,
+              "Amrit"
+            ],
+            [
+              0.24,
+              0.42,
+              "thought"
+            ],
+            [
+              0.42,
+              0.62,
+              "his"
+            ],
+            [
+              0.62,
+              0.82,
+              "hard"
+            ],
+            [
+              0.82,
+              1.04,
+              "work"
+            ],
+            [
+              1.04,
+              1.2,
+              "had"
+            ],
+            [
+              1.2,
+              1.44,
+              "finally"
+            ],
+            [
+              1.44,
+              1.7,
+              "paid"
+            ],
+            [
+              1.7,
+              1.9,
+              "off."
+            ]
+          ]
+        }
+      ],
+      "start": 23.551,
+      "duration": 2.304
+    },
+    {
+      "id": "s6_split_bottom",
+      "archetype": "split",
+      "labelTop": "Amrit · Took the Spotlight",
+      "labelBottom": "Prakash · Felt Threatened",
+      "activePanel": "bottom",
+      "visualTop": {
+        "characters": [
+          {
+            "id": "sp_amrit2",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 238,
+            "y": 148,
+            "scale": 1.16,
+            "expression": "happy",
+            "pose": "holding_tablet"
+          },
+          {
+            "id": "sp_meera2",
+            "style": "blazer_bun",
+            "outfitRole": "tertiary",
+            "x": 472,
+            "y": 156,
+            "scale": 1.12,
+            "facing": -1,
+            "expression": "happy",
+            "pose": "rest"
+          }
+        ]
+      },
+      "visualBottom": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          {
+            "id": "sp_prakash2",
+            "style": "blazer_glasses",
+            "outfitRole": "secondary",
+            "x": 332,
+            "y": 144,
+            "scale": 1.22,
+            "expression": "tense",
+            "pose": "folded"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Yet in that exact moment, Prakash's smile vanished.",
+          "delivery": "whisper",
+          "musicDrop": true,
+          "clockTick": true,
+          "pauseAfter": 0.36,
+          "chunks": [
+            [
+              "Yet in that exact moment,",
+              "Prakash's smile <hl>vanished</hl>."
+            ]
+          ],
+          "index": 8,
+          "start": 25.855,
+          "speechEnd": 28.915,
+          "duration": 3.421,
+          "speechDuration": 3.061,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_08.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.14,
+              "Yet"
+            ],
+            [
+              0.14,
+              0.28,
+              "in"
+            ],
+            [
+              0.28,
+              0.46,
+              "not"
+            ],
+            [
+              0.46,
+              0.64,
+              "exact"
+            ],
+            [
+              0.64,
+              1.2,
+              "moment,"
+            ],
+            [
+              1.58,
+              2.04,
+              "Prakasha's"
+            ],
+            [
+              2.04,
+              2.24,
+              "smile"
+            ],
+            [
+              2.24,
+              2.6,
+              "vanished."
+            ]
+          ]
+        }
+      ],
+      "start": 25.855,
+      "duration": 3.42
+    },
+    {
+      "id": "s7_consequence",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 150,
+        "clockMinDeg": 0,
+        "characters": [
+          {
+            "id": "amrit_sad",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 360,
+            "y": 496,
+            "scale": 1.82,
+            "expression": "worried",
+            "pose": "folded"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "A month later, the biggest project arrived — and Amrit's name wasn't even on the leadership list.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "pauseAfter": 0.24,
+          "chunks": [
+            [
+              "A month later, the biggest project",
+              "arrived — and Amrit's name"
+            ],
+            [
+              "wasn't even on the <hl>leadership</hl> list."
+            ]
+          ],
+          "index": 9,
+          "start": 29.275,
+          "speechEnd": 32.906,
+          "duration": 3.87,
+          "speechDuration": 3.63,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_09.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.08,
+              "A"
+            ],
+            [
+              0.08,
+              0.2,
+              "month"
+            ],
+            [
+              0.2,
+              0.42,
+              "later,"
+            ],
+            [
+              0.64,
+              0.68,
+              "the"
+            ],
+            [
+              0.68,
+              0.88,
+              "biggest"
+            ],
+            [
+              0.88,
+              1.16,
+              "project"
+            ],
+            [
+              1.16,
+              1.48,
+              "arrived,"
+            ],
+            [
+              1.76,
+              1.8,
+              "and"
+            ],
+            [
+              1.8,
+              2.16,
+              "Ombert's"
+            ],
+            [
+              2.16,
+              2.28,
+              "name"
+            ],
+            [
+              2.28,
+              2.58,
+              "wasn't"
+            ],
+            [
+              2.58,
+              2.68,
+              "even"
+            ],
+            [
+              2.68,
+              2.8,
+              "on"
+            ],
+            [
+              2.8,
+              2.9,
+              "the"
+            ],
+            [
+              2.9,
+              3.06,
+              "leadership"
+            ],
+            [
+              3.06,
+              3.34,
+              "list."
+            ]
+          ]
+        }
+      ],
+      "start": 29.275,
+      "duration": 3.871
+    },
+    {
+      "id": "s8_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 01",
+      "title": "NEVER OUTSHINE THE MASTER",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 1 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            [
+              "That is Law 1 of the",
+              "48 Laws of Power."
+            ]
+          ],
+          "index": 10,
+          "start": 33.146,
+          "speechEnd": 35.89,
+          "duration": 2.924,
+          "speechDuration": 2.744,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_10.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.36,
+              "That"
+            ],
+            [
+              0.36,
+              0.58,
+              "is"
+            ],
+            [
+              0.58,
+              0.8,
+              "Law"
+            ],
+            [
+              0.8,
+              1.14,
+              "1"
+            ],
+            [
+              1.14,
+              1.32,
+              "of"
+            ],
+            [
+              1.32,
+              1.42,
+              "the"
+            ],
+            [
+              1.42,
+              1.7,
+              "48"
+            ],
+            [
+              1.7,
+              2.04,
+              "Laws"
+            ],
+            [
+              2.04,
+              2.2,
+              "of"
+            ],
+            [
+              2.2,
+              2.46,
+              "Power."
+            ]
+          ]
+        },
+        {
+          "tts": "Never outshine the master.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            [
+              "Never <hl>outshine</hl> the master."
+            ]
+          ],
+          "index": 11,
+          "start": 36.07,
+          "speechEnd": 37.364,
+          "duration": 1.554,
+          "speechDuration": 1.294,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_11.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.24,
+              "Never"
+            ],
+            [
+              0.24,
+              0.62,
+              "outshine"
+            ],
+            [
+              0.62,
+              0.8,
+              "the"
+            ],
+            [
+              0.8,
+              0.96,
+              "master."
+            ]
+          ]
+        }
+      ],
+      "start": 33.146,
+      "duration": 4.478
+    },
+    {
+      "id": "s9_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 01 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Make those above you feel comfortably superior",
+        "Frame your best ideas as building on theirs"
+      ],
+      "beats": [
+        {
+          "tts": "When you wound a superior's ego in public, you don't earn respect — you trigger fear and insecurity.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "When you wound a superior's ego",
+              "in public, you don't earn respect —"
+            ],
+            [
+              "you trigger <hl>fear and insecurity</hl>."
+            ]
+          ],
+          "index": 12,
+          "start": 37.624,
+          "speechEnd": 42.942,
+          "duration": 5.537,
+          "speechDuration": 5.317,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_12.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.14,
+              "When"
+            ],
+            [
+              0.14,
+              0.24,
+              "you"
+            ],
+            [
+              0.24,
+              0.42,
+              "wound"
+            ],
+            [
+              0.42,
+              0.6,
+              "a"
+            ],
+            [
+              0.6,
+              1.14,
+              "superior's"
+            ],
+            [
+              1.14,
+              1.34,
+              "ego"
+            ],
+            [
+              1.34,
+              1.5,
+              "in"
+            ],
+            [
+              1.5,
+              1.8,
+              "public,"
+            ],
+            [
+              2.2,
+              2.28,
+              "you"
+            ],
+            [
+              2.28,
+              2.56,
+              "don't"
+            ],
+            [
+              2.56,
+              2.66,
+              "earn"
+            ],
+            [
+              2.66,
+              3.0,
+              "respect."
+            ],
+            [
+              3.52,
+              3.56,
+              "You"
+            ],
+            [
+              3.56,
+              3.74,
+              "trigger"
+            ],
+            [
+              3.74,
+              4.06,
+              "fear"
+            ],
+            [
+              4.06,
+              4.4,
+              "and"
+            ],
+            [
+              4.4,
+              4.8,
+              "insecurity."
+            ]
+          ]
+        }
+      ],
+      "start": 37.624,
+      "duration": 5.538
+    },
+    {
+      "id": "s10_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 01",
+      "followCta": "Follow for Law 2",
+      "beats": [
+        {
+          "tts": "Next time you step into a room, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you step into a room, remember three rules.",
+          "index": 13,
+          "start": 43.162,
+          "speechEnd": 46.603,
+          "duration": 3.601,
+          "speechDuration": 3.441,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_13.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.18,
+              "Next"
+            ],
+            [
+              0.18,
+              0.46,
+              "time"
+            ],
+            [
+              0.46,
+              0.6,
+              "you"
+            ],
+            [
+              0.6,
+              0.82,
+              "step"
+            ],
+            [
+              0.82,
+              1.02,
+              "into"
+            ],
+            [
+              1.02,
+              1.24,
+              "a"
+            ],
+            [
+              1.24,
+              1.46,
+              "room,"
+            ],
+            [
+              1.78,
+              1.98,
+              "remember"
+            ],
+            [
+              1.98,
+              2.52,
+              "three"
+            ],
+            [
+              2.52,
+              3.02,
+              "rules."
+            ]
+          ]
+        },
+        {
+          "tts": "One: share the spotlight.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: share the spotlight.",
+          "index": 14,
+          "start": 46.763,
+          "speechEnd": 48.107,
+          "duration": 1.484,
+          "speechDuration": 1.344,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_14.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.2,
+              "1."
+            ],
+            [
+              0.46,
+              0.6,
+              "Share"
+            ],
+            [
+              0.6,
+              0.72,
+              "the"
+            ],
+            [
+              0.72,
+              0.94,
+              "spotlight"
+            ]
+          ]
+        },
+        {
+          "tts": "Two: win trust, not ego battles.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: win trust, not ego battles.",
+          "index": 15,
+          "start": 48.247,
+          "speechEnd": 50.688,
+          "duration": 2.581,
+          "speechDuration": 2.441,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_15.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.16,
+              "to"
+            ],
+            [
+              0.16,
+              0.74,
+              "when"
+            ],
+            [
+              0.74,
+              1.04,
+              "trust,"
+            ],
+            [
+              1.44,
+              1.54,
+              "not"
+            ],
+            [
+              1.54,
+              1.76,
+              "ego"
+            ],
+            [
+              1.76,
+              2.08,
+              "battles."
+            ]
+          ]
+        },
+        {
+          "tts": "Three: wait for your moment.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: wait for your moment.",
+          "index": 16,
+          "start": 50.828,
+          "speechEnd": 52.351,
+          "duration": 1.763,
+          "speechDuration": 1.523,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_16.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.2,
+              "3."
+            ],
+            [
+              0.54,
+              0.74,
+              "Wait"
+            ],
+            [
+              0.74,
+              0.9,
+              "for"
+            ],
+            [
+              0.9,
+              1.02,
+              "your"
+            ],
+            [
+              1.02,
+              1.28,
+              "moment."
+            ]
+          ]
+        },
+        {
+          "tts": "True power isn't proving you're the brightest. It's knowing when to let others shine.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.9,
+          "text": "True power isn't proving you're the brightest. It's knowing when to let others shine.",
+          "index": 17,
+          "start": 52.591,
+          "speechEnd": 56.272,
+          "duration": 4.581,
+          "speechDuration": 3.681,
+          "wav": "d:\\viralreel\\projects\\law-01-never-outshine-the-master\\assets\\beats\\beat_17.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.14,
+              "True"
+            ],
+            [
+              0.14,
+              0.4,
+              "power"
+            ],
+            [
+              0.4,
+              0.68,
+              "is"
+            ],
+            [
+              0.68,
+              0.94,
+              "improving"
+            ],
+            [
+              0.94,
+              1.2,
+              "your"
+            ],
+            [
+              1.2,
+              1.32,
+              "the"
+            ],
+            [
+              1.32,
+              1.6,
+              "brightest,"
+            ],
+            [
+              2.02,
+              2.16,
+              "it's"
+            ],
+            [
+              2.16,
+              2.3,
+              "knowing"
+            ],
+            [
+              2.3,
+              2.56,
+              "when"
+            ],
+            [
+              2.56,
+              2.66,
+              "to"
+            ],
+            [
+              2.66,
+              2.8,
+              "let"
+            ],
+            [
+              2.8,
+              3.0,
+              "others"
+            ],
+            [
+              3.0,
+              3.28,
+              "shine."
+            ]
+          ]
+        }
+      ],
+      "start": 43.162,
+      "duration": 14.01
+    }
+  ]
+}

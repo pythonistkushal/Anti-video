@@ -1,0 +1,312 @@
+{
+  "slug": "law-01-never-outshine-the-master",
+  "title": "Law 1: Never Outshine the Master",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": -30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "amrit_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ever notice how doing the best work in the room can quietly ruin your career?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Ever notice how doing the <hl>best work</hl>", "in the room can quietly"],
+            ["ruin your career?"]
+          ]
+        },
+        {
+          "tts": "Because when you make your boss look small in public, talent stops protecting you.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because when you make your boss", "look small in public,"],
+            ["talent stops <hl>protecting</hl> you."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_day_boardroom",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 307,
+        "clockMinDeg": 90,
+        "characters": [
+          { "id": "prakash_wide", "style": "blazer_glasses", "outfitRole": "secondary", "x": 364, "y": 540, "scale": 1.08, "expression": "neutral", "pose": "presenting" },
+          { "id": "amrit_wide", "style": "casual_sweater", "outfitRole": "primary", "x": 152, "y": 566, "scale": 1.02, "expression": "neutral", "pose": "rest" },
+          { "id": "meera_wide", "style": "blazer_bun", "outfitRole": "tertiary", "x": 584, "y": 560, "scale": 1.04, "facing": -1, "expression": "neutral", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Look at what happened to Amrit in front of their biggest client, Meera.",
+          "delivery": "warm",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Look at what happened to Amrit", "in front of their biggest client, Meera."]
+          ]
+        },
+        {
+          "tts": "His director, Prakash, pitched his own plan — and the room went cold.",
+          "delivery": "intimate",
+          "pauseAfter": 0.36,
+          "clockTickAfter": true,
+          "chunks": [
+            ["His director, Prakash, pitched his own", "plan — and the room went <hl>cold</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_amrit_interrupts",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_chart",
+        "characters": [
+          { "id": "amrit_cu", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 480, "scale": 1.90, "expression": "excited", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Amrit couldn't hold back. He stood up mid-sentence and said, Sir, my version is much stronger.",
+          "delivery": "excited",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Amrit couldn't hold back.", "He stood up mid-sentence and said,"],
+            ["Sir, my version is much <hl>stronger</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_client_praises",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 322,
+        "clockMinDeg": 180,
+        "sparks": true,
+        "characters": [
+          { "id": "prakash_side", "style": "blazer_glasses", "outfitRole": "secondary", "x": 146, "y": 566, "scale": 1.02, "expression": "tense", "pose": "folded" },
+          { "id": "amrit_praised", "style": "casual_sweater", "outfitRole": "primary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "meera_happy", "style": "blazer_bun", "outfitRole": "tertiary", "x": 574, "y": 554, "scale": 1.06, "facing": -1, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Meera praised Amrit on the spot, and the whole table applauded his name.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Meera <hl>praised</hl> Amrit on the spot,", "and the whole table applauded his name."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_top",
+      "archetype": "split",
+      "labelTop": "Amrit · Took the Spotlight",
+      "labelBottom": "Prakash · Felt Threatened",
+      "activePanel": "top",
+      "visualTop": {
+        "characters": [
+          { "id": "sp_amrit", "style": "casual_sweater", "outfitRole": "primary", "x": 238, "y": 148, "scale": 1.16, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "sp_meera", "style": "blazer_bun", "outfitRole": "tertiary", "x": 472, "y": 156, "scale": 1.12, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "visualBottom": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_prakash", "style": "blazer_glasses", "outfitRole": "secondary", "x": 332, "y": 144, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Amrit thought his hard work had finally paid off.",
+          "delivery": "warm",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Amrit thought his hard work", "had finally paid off."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_bottom",
+      "archetype": "split",
+      "labelTop": "Amrit · Took the Spotlight",
+      "labelBottom": "Prakash · Felt Threatened",
+      "activePanel": "bottom",
+      "visualTop": {
+        "characters": [
+          { "id": "sp_amrit2", "style": "casual_sweater", "outfitRole": "primary", "x": 238, "y": 148, "scale": 1.16, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "sp_meera2", "style": "blazer_bun", "outfitRole": "tertiary", "x": 472, "y": 156, "scale": 1.12, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "visualBottom": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_prakash2", "style": "blazer_glasses", "outfitRole": "secondary", "x": 332, "y": 144, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Yet in that exact moment, Prakash's smile vanished.",
+          "delivery": "whisper",
+          "musicDrop": true,
+          "clockTick": true,
+          "pauseAfter": 0.36,
+          "chunks": [
+            ["Yet in that exact moment,", "Prakash's smile <hl>vanished</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_consequence",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 150,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "amrit_sad", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "A month later, the biggest project arrived — and Amrit's name wasn't even on the leadership list.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["A month later, the biggest project", "arrived — and Amrit's name"],
+            ["wasn't even on the <hl>leadership</hl> list."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 01",
+      "title": "NEVER OUTSHINE THE MASTER",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 1 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 1 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Never outshine the master.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Never <hl>outshine</hl> the master."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 01 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Make those above you feel comfortably superior",
+        "Frame your best ideas as building on theirs"
+      ],
+      "beats": [
+        {
+          "tts": "When you wound a superior's ego in public, you don't earn respect — you trigger fear and insecurity.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["When you wound a superior's ego", "in public, you don't earn respect —"],
+            ["you trigger <hl>fear and insecurity</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 01",
+      "followCta": "Follow for Law 2",
+      "beats": [
+        {
+          "tts": "Next time you step into a room, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you step into a room, remember three rules."
+        },
+        {
+          "tts": "One: share the spotlight.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: share the spotlight."
+        },
+        {
+          "tts": "Two: win trust, not ego battles.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: win trust, not ego battles."
+        },
+        {
+          "tts": "Three: wait for your moment.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: wait for your moment."
+        },
+        {
+          "tts": "True power isn't proving you're the brightest. It's knowing when to let others shine.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "True power isn't proving you're the brightest. It's knowing when to let others shine."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Being the Smartest Person in the Room Backfires | Law 1",
+    "body": "Amrit built the sharpest strategy—and still got cut from the leadership list. Here's why.\n\nLaw 1: Never Outshine the Master (The 48 Laws of Power).\nTrue power isn't proving you're the brightest—it's knowing when to let others shine.\n\nFollow ◆ Pythonist for Law 2.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Psychology #CareerAdvice #SelfImprovement #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever done the best work and still been sidelined because of someone's ego? Drop YES or NO below 👇"
+  }
+}

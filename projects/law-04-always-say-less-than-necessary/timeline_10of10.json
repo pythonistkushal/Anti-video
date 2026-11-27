@@ -1,0 +1,1686 @@
+{
+  "slug": "law-04-always-say-less-than-necessary",
+  "totalDuration": 67.66,
+  "audioPath": "assets/narration_mix_10of10.mp3",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "label": "01 \u00b7 Night Hook",
+      "archetype": "night_zoom_hook",
+      "sfx": "sub_drop",
+      "beats": [
+        {
+          "index": 1,
+          "pauseAfter": 0.28,
+          "heroHook": true,
+          "chunks": [
+            [
+              "Have you ever walked out of a room",
+              "wishing you could <hl>pull back</hl>"
+            ],
+            [
+              "the last three sentences",
+              "you just said?"
+            ]
+          ],
+          "start": 0.15,
+          "speechEnd": 3.855,
+          "speechDuration": 3.705,
+          "duration": 3.985,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_01.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.12,
+              "Have"
+            ],
+            [
+              0.12,
+              0.2,
+              "you"
+            ],
+            [
+              0.2,
+              0.34,
+              "ever"
+            ],
+            [
+              0.34,
+              0.5,
+              "walked"
+            ],
+            [
+              0.5,
+              0.64,
+              "out"
+            ],
+            [
+              0.64,
+              0.72,
+              "of"
+            ],
+            [
+              0.72,
+              0.78,
+              "a"
+            ],
+            [
+              0.78,
+              1.0,
+              "room,"
+            ],
+            [
+              1.28,
+              1.4,
+              "wishing"
+            ],
+            [
+              1.4,
+              1.6,
+              "you"
+            ],
+            [
+              1.6,
+              1.7,
+              "could"
+            ],
+            [
+              1.7,
+              1.86,
+              "pull"
+            ],
+            [
+              1.86,
+              2.02,
+              "back"
+            ],
+            [
+              2.02,
+              2.16,
+              "the"
+            ],
+            [
+              2.16,
+              2.28,
+              "last"
+            ],
+            [
+              2.28,
+              2.52,
+              "three"
+            ],
+            [
+              2.52,
+              2.8,
+              "sentences"
+            ],
+            [
+              2.8,
+              3.1,
+              "you"
+            ],
+            [
+              3.1,
+              3.22,
+              "just"
+            ],
+            [
+              3.22,
+              3.48,
+              "said?"
+            ]
+          ]
+        },
+        {
+          "index": 2,
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "Because the moment you",
+              "over-explain yourself,"
+            ],
+            [
+              "people stop hearing your confidence",
+              "and start hearing your <hl>doubt</hl>."
+            ]
+          ],
+          "start": 4.135,
+          "speechEnd": 9.103,
+          "speechDuration": 4.967,
+          "duration": 5.187,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_02.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.18,
+              "Because"
+            ],
+            [
+              0.18,
+              0.36,
+              "the"
+            ],
+            [
+              0.36,
+              0.56,
+              "moment"
+            ],
+            [
+              0.56,
+              0.76,
+              "you"
+            ],
+            [
+              0.76,
+              0.96,
+              "over"
+            ],
+            [
+              0.96,
+              1.36,
+              "-explain"
+            ],
+            [
+              1.36,
+              1.74,
+              "yourself,"
+            ],
+            [
+              2.16,
+              2.24,
+              "people"
+            ],
+            [
+              2.24,
+              2.56,
+              "stop"
+            ],
+            [
+              2.56,
+              2.8,
+              "hearing"
+            ],
+            [
+              2.8,
+              3.0,
+              "your"
+            ],
+            [
+              3.0,
+              3.34,
+              "competence"
+            ],
+            [
+              3.34,
+              3.76,
+              "and"
+            ],
+            [
+              3.76,
+              3.96,
+              "start"
+            ],
+            [
+              3.96,
+              4.2,
+              "hearing"
+            ],
+            [
+              4.2,
+              4.42,
+              "your"
+            ],
+            [
+              4.42,
+              4.62,
+              "doubt."
+            ]
+          ]
+        }
+      ],
+      "start": 0.0,
+      "duration": 9.323
+    },
+    {
+      "id": "s2_pitch_room",
+      "label": "02 \u00b7 Pitch Room",
+      "archetype": "day",
+      "room": "day_boardroom",
+      "clockHourDeg": 300,
+      "clockMinDeg": 0,
+      "characters": [
+        {
+          "id": "dev_pitch",
+          "style": "casual_sweater",
+          "outfitRole": "primary",
+          "x": 244,
+          "y": 546,
+          "scale": 1.08,
+          "expression": "excited",
+          "pose": "presenting"
+        },
+        {
+          "id": "sanjay_exec",
+          "style": "blazer_glasses",
+          "outfitRole": "secondary",
+          "x": 496,
+          "y": 546,
+          "scale": 1.08,
+          "facing": -1,
+          "expression": "neutral",
+          "pose": "folded"
+        }
+      ],
+      "beats": [
+        {
+          "index": 3,
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "Look at what happened to Dev in his",
+              "biggest salary negotiation."
+            ]
+          ],
+          "start": 9.323,
+          "speechEnd": 12.398,
+          "speechDuration": 3.075,
+          "duration": 3.295,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_03.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.16,
+              "Look"
+            ],
+            [
+              0.16,
+              0.26,
+              "at"
+            ],
+            [
+              0.26,
+              0.38,
+              "what"
+            ],
+            [
+              0.38,
+              0.64,
+              "happened"
+            ],
+            [
+              0.64,
+              0.82,
+              "to"
+            ],
+            [
+              0.82,
+              1.04,
+              "Dev"
+            ],
+            [
+              1.04,
+              1.24,
+              "in"
+            ],
+            [
+              1.24,
+              1.38,
+              "his"
+            ],
+            [
+              1.38,
+              1.6,
+              "biggest"
+            ],
+            [
+              1.6,
+              1.98,
+              "salary"
+            ],
+            [
+              1.98,
+              2.62,
+              "negotiation."
+            ]
+          ]
+        },
+        {
+          "index": 4,
+          "pauseAfter": 0.45,
+          "clockTickAfter": true,
+          "chunks": [
+            [
+              "He named his number, and then the",
+              "director went <hl>completely quiet</hl>."
+            ]
+          ],
+          "start": 12.618,
+          "speechEnd": 15.446,
+          "speechDuration": 2.829,
+          "duration": 3.279,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_04.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.1,
+              "He"
+            ],
+            [
+              0.1,
+              0.24,
+              "named"
+            ],
+            [
+              0.24,
+              0.42,
+              "his"
+            ],
+            [
+              0.42,
+              0.7,
+              "number,"
+            ],
+            [
+              1.04,
+              1.08,
+              "and"
+            ],
+            [
+              1.08,
+              1.18,
+              "then"
+            ],
+            [
+              1.18,
+              1.28,
+              "the"
+            ],
+            [
+              1.28,
+              1.46,
+              "director"
+            ],
+            [
+              1.46,
+              1.76,
+              "went"
+            ],
+            [
+              1.76,
+              2.06,
+              "completely"
+            ],
+            [
+              2.06,
+              2.48,
+              "quiet."
+            ]
+          ]
+        }
+      ],
+      "start": 9.323,
+      "duration": 6.573
+    },
+    {
+      "id": "s3_silence_trap",
+      "label": "03 \u00b7 Silence Trap",
+      "archetype": "day",
+      "room": "day_closeup_panels",
+      "characters": [
+        {
+          "id": "dev_nervous",
+          "style": "casual_sweater",
+          "outfitRole": "primary",
+          "x": 236,
+          "y": 530,
+          "scale": 1.66,
+          "expression": "worried",
+          "pose": "presenting"
+        },
+        {
+          "id": "sanjay_still",
+          "style": "blazer_glasses",
+          "outfitRole": "secondary",
+          "x": 556,
+          "y": 544,
+          "scale": 1.56,
+          "facing": -1,
+          "expression": "neutral",
+          "pose": "folded"
+        }
+      ],
+      "beats": [
+        {
+          "index": 5,
+          "pauseAfter": 0.38,
+          "musicDrop": true,
+          "clockTick": true,
+          "chunks": [
+            [
+              "Five seconds of silence felt",
+              "<hl>unbearable</hl>,"
+            ]
+          ],
+          "start": 15.896,
+          "speechEnd": 18.37,
+          "speechDuration": 2.473,
+          "duration": 2.853,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_05.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.2,
+              "Five"
+            ],
+            [
+              0.2,
+              0.5,
+              "seconds"
+            ],
+            [
+              0.5,
+              0.72,
+              "of"
+            ],
+            [
+              0.72,
+              1.0,
+              "silence"
+            ],
+            [
+              1.0,
+              1.4,
+              "felt"
+            ],
+            [
+              1.4,
+              1.96,
+              "unbearable."
+            ]
+          ]
+        },
+        {
+          "index": 6,
+          "pauseAfter": 0.24,
+          "sfx": "sub_drop",
+          "chunks": [
+            [
+              "so Dev panicked. He started",
+              "justifying, apologizing,"
+            ],
+            [
+              "even offering to take <hl>less</hl> \u2014 before",
+              "the director said a single word."
+            ]
+          ],
+          "start": 18.75,
+          "speechEnd": 24.684,
+          "speechDuration": 5.934,
+          "duration": 6.174,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_06.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.12,
+              "So"
+            ],
+            [
+              0.12,
+              0.28,
+              "Dev"
+            ],
+            [
+              0.28,
+              0.5,
+              "panicked,"
+            ],
+            [
+              1.1,
+              1.12,
+              "he"
+            ],
+            [
+              1.12,
+              1.32,
+              "started"
+            ],
+            [
+              1.32,
+              1.74,
+              "justifying,"
+            ],
+            [
+              2.14,
+              2.44,
+              "apologizing,"
+            ],
+            [
+              2.96,
+              3.04,
+              "even"
+            ],
+            [
+              3.04,
+              3.34,
+              "offering"
+            ],
+            [
+              3.34,
+              3.5,
+              "to"
+            ],
+            [
+              3.5,
+              3.66,
+              "take"
+            ],
+            [
+              3.66,
+              3.88,
+              "less"
+            ],
+            [
+              3.88,
+              4.34,
+              "before"
+            ],
+            [
+              4.34,
+              4.54,
+              "the"
+            ],
+            [
+              4.54,
+              4.72,
+              "director"
+            ],
+            [
+              4.72,
+              5.06,
+              "said"
+            ],
+            [
+              5.06,
+              5.22,
+              "a"
+            ],
+            [
+              5.22,
+              5.4,
+              "single"
+            ],
+            [
+              5.4,
+              5.68,
+              "word."
+            ]
+          ]
+        }
+      ],
+      "start": 15.896,
+      "duration": 9.028
+    },
+    {
+      "id": "s4_tara_contrast",
+      "label": "04 \u00b7 Tara Calm",
+      "archetype": "day",
+      "room": "day_closeup_chart",
+      "characters": [
+        {
+          "id": "tara_calm",
+          "style": "blazer_bun",
+          "outfitRole": "tertiary",
+          "x": 360,
+          "y": 484,
+          "scale": 1.88,
+          "expression": "neutral",
+          "pose": "folded"
+        }
+      ],
+      "beats": [
+        {
+          "index": 7,
+          "pauseAfter": 0.22,
+          "chunks": [
+            [
+              "Now compare that to Tara, interviewing",
+              "for the exact same role an hour later."
+            ]
+          ],
+          "start": 24.924,
+          "speechEnd": 28.654,
+          "speechDuration": 3.73,
+          "duration": 3.95,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_07.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.14,
+              "Now"
+            ],
+            [
+              0.14,
+              0.4,
+              "compare"
+            ],
+            [
+              0.4,
+              0.64,
+              "that"
+            ],
+            [
+              0.64,
+              0.78,
+              "to"
+            ],
+            [
+              0.78,
+              0.98,
+              "Tara,"
+            ],
+            [
+              1.36,
+              1.66,
+              "interviewing"
+            ],
+            [
+              1.66,
+              1.92,
+              "for"
+            ],
+            [
+              1.92,
+              2.04,
+              "the"
+            ],
+            [
+              2.04,
+              2.24,
+              "exact"
+            ],
+            [
+              2.24,
+              2.6,
+              "same"
+            ],
+            [
+              2.6,
+              2.8,
+              "role"
+            ],
+            [
+              2.8,
+              3.0,
+              "an"
+            ],
+            [
+              3.0,
+              3.14,
+              "hour"
+            ],
+            [
+              3.14,
+              3.44,
+              "later."
+            ]
+          ]
+        },
+        {
+          "index": 8,
+          "pauseAfter": 0.5,
+          "clockTick": true,
+          "chunks": [
+            [
+              "She stated her terms in",
+              "one calm sentence."
+            ],
+            [
+              "She looked him in the eye",
+              "and let the <hl>silence</hl> sit."
+            ]
+          ],
+          "start": 28.874,
+          "speechEnd": 33.307,
+          "speechDuration": 4.433,
+          "duration": 4.933,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_08.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.14,
+              "She"
+            ],
+            [
+              0.14,
+              0.3,
+              "stated"
+            ],
+            [
+              0.3,
+              0.52,
+              "her"
+            ],
+            [
+              0.52,
+              0.82,
+              "terms"
+            ],
+            [
+              0.82,
+              0.96,
+              "in"
+            ],
+            [
+              0.96,
+              1.16,
+              "one"
+            ],
+            [
+              1.16,
+              1.44,
+              "calm"
+            ],
+            [
+              1.44,
+              1.96,
+              "sentence,"
+            ],
+            [
+              2.34,
+              2.52,
+              "looked"
+            ],
+            [
+              2.52,
+              2.72,
+              "him"
+            ],
+            [
+              2.72,
+              2.78,
+              "in"
+            ],
+            [
+              2.78,
+              2.86,
+              "the"
+            ],
+            [
+              2.86,
+              3.12,
+              "eye"
+            ],
+            [
+              3.12,
+              3.42,
+              "and"
+            ],
+            [
+              3.42,
+              3.54,
+              "let"
+            ],
+            [
+              3.54,
+              3.64,
+              "the"
+            ],
+            [
+              3.64,
+              3.84,
+              "silence"
+            ],
+            [
+              3.84,
+              4.18,
+              "sit."
+            ]
+          ]
+        }
+      ],
+      "start": 24.924,
+      "duration": 8.883
+    },
+    {
+      "id": "s5_split_overtalk",
+      "label": "05 \u00b7 Split (Dev)",
+      "archetype": "split",
+      "labelTop": "Dev \u00b7 Filled the Silence",
+      "labelBottom": "Tara \u00b7 Held the Silence",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          {
+            "id": "sp_dev",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "worried",
+            "pose": "presenting"
+          }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          {
+            "id": "sp_tara",
+            "style": "blazer_bun",
+            "outfitRole": "tertiary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "neutral",
+            "pose": "folded"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "index": 9,
+          "pauseAfter": 0.2,
+          "chunks": [
+            [
+              "Every extra word Dev spoke chipped",
+              "away at his own <hl>value</hl>."
+            ]
+          ],
+          "start": 33.807,
+          "speechEnd": 36.99,
+          "speechDuration": 3.183,
+          "duration": 3.383,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_09.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.22,
+              "Every"
+            ],
+            [
+              0.22,
+              0.54,
+              "extra"
+            ],
+            [
+              0.54,
+              0.84,
+              "word"
+            ],
+            [
+              0.84,
+              1.1,
+              "Dev"
+            ],
+            [
+              1.1,
+              1.38,
+              "spoke"
+            ],
+            [
+              1.38,
+              1.82,
+              "chipped"
+            ],
+            [
+              1.82,
+              2.02,
+              "away"
+            ],
+            [
+              2.02,
+              2.24,
+              "at"
+            ],
+            [
+              2.24,
+              2.34,
+              "his"
+            ],
+            [
+              2.34,
+              2.54,
+              "own"
+            ],
+            [
+              2.54,
+              2.94,
+              "value."
+            ]
+          ]
+        }
+      ],
+      "start": 33.807,
+      "duration": 3.383
+    },
+    {
+      "id": "s6_split_silence",
+      "label": "06 \u00b7 Split (Tara)",
+      "archetype": "split",
+      "labelTop": "Dev \u00b7 Filled the Silence",
+      "labelBottom": "Tara \u00b7 Held the Silence",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          {
+            "id": "sp_dev2",
+            "style": "casual_sweater",
+            "outfitRole": "primary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "worried",
+            "pose": "presenting"
+          }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          {
+            "id": "sp_tara2",
+            "style": "blazer_bun",
+            "outfitRole": "tertiary",
+            "x": 328,
+            "y": 146,
+            "scale": 1.22,
+            "expression": "happy",
+            "pose": "folded"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "index": 10,
+          "pauseAfter": 0.24,
+          "chunks": [
+            [
+              "Tara's silence forced the director to",
+              "blink first and match her <hl>full offer</hl>."
+            ]
+          ],
+          "start": 37.19,
+          "speechEnd": 40.644,
+          "speechDuration": 3.454,
+          "duration": 3.694,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_10.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.3,
+              "Tara's"
+            ],
+            [
+              0.3,
+              0.56,
+              "silence"
+            ],
+            [
+              0.56,
+              0.84,
+              "forced"
+            ],
+            [
+              0.84,
+              1.06,
+              "the"
+            ],
+            [
+              1.06,
+              1.24,
+              "director"
+            ],
+            [
+              1.24,
+              1.48,
+              "to"
+            ],
+            [
+              1.48,
+              1.62,
+              "blink"
+            ],
+            [
+              1.62,
+              1.92,
+              "first,"
+            ],
+            [
+              2.28,
+              2.32,
+              "and"
+            ],
+            [
+              2.32,
+              2.5,
+              "match"
+            ],
+            [
+              2.5,
+              2.72,
+              "her"
+            ],
+            [
+              2.72,
+              2.88,
+              "full"
+            ],
+            [
+              2.88,
+              3.2,
+              "offer."
+            ]
+          ]
+        }
+      ],
+      "start": 37.19,
+      "duration": 3.694
+    },
+    {
+      "id": "s7_chapter",
+      "label": "07 \u00b7 Law 4 Card",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 04",
+      "title": "ALWAYS SAY LESS THAN NECESSARY",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "index": 11,
+          "pauseAfter": 0.2,
+          "sfx": "chime",
+          "chunks": [
+            [
+              "That is Law 4 of the",
+              "48 Laws of Power."
+            ]
+          ],
+          "start": 40.884,
+          "speechEnd": 43.719,
+          "speechDuration": 2.835,
+          "duration": 3.035,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_11.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.24,
+              "That"
+            ],
+            [
+              0.24,
+              0.4,
+              "is"
+            ],
+            [
+              0.4,
+              0.6,
+              "Law"
+            ],
+            [
+              0.6,
+              0.9,
+              "4"
+            ],
+            [
+              0.9,
+              1.3,
+              "of"
+            ],
+            [
+              1.3,
+              1.4,
+              "the"
+            ],
+            [
+              1.4,
+              1.7,
+              "48"
+            ],
+            [
+              1.7,
+              2.04,
+              "Laws"
+            ],
+            [
+              2.04,
+              2.24,
+              "of"
+            ],
+            [
+              2.24,
+              2.44,
+              "Power."
+            ]
+          ]
+        },
+        {
+          "index": 12,
+          "pauseAfter": 0.26,
+          "musicDrop": true,
+          "chunks": [
+            [
+              "Always say <hl>less</hl>",
+              "than necessary."
+            ]
+          ],
+          "start": 43.919,
+          "speechEnd": 45.728,
+          "speechDuration": 1.808,
+          "duration": 2.068,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_12.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.24,
+              "Always"
+            ],
+            [
+              0.24,
+              0.54,
+              "stay"
+            ],
+            [
+              0.54,
+              0.94,
+              "less"
+            ],
+            [
+              0.94,
+              1.12,
+              "than"
+            ],
+            [
+              1.12,
+              1.44,
+              "necessary."
+            ]
+          ]
+        }
+      ],
+      "start": 40.884,
+      "duration": 5.104
+    },
+    {
+      "id": "s8_diagram",
+      "label": "08 \u00b7 Principles",
+      "archetype": "diagram",
+      "topMeta": "LAW 04 \u00b7 ROBERT GREENE \u00b7 THE 48 LAWS OF POWER",
+      "callouts": [
+        "The more you say, the more ordinary\u2014and vulnerable\u2014you appear",
+        "Measured silence creates gravity and forces others to reveal more"
+      ],
+      "beats": [
+        {
+          "index": 13,
+          "pauseAfter": 0.2,
+          "chunks": [
+            [
+              "Powerful people don't try to fill",
+              "every quiet gap in the room."
+            ]
+          ],
+          "start": 45.988,
+          "speechEnd": 48.701,
+          "speechDuration": 2.713,
+          "duration": 2.913,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_13.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.22,
+              "Powerful"
+            ],
+            [
+              0.22,
+              0.54,
+              "people"
+            ],
+            [
+              0.54,
+              0.82,
+              "don't"
+            ],
+            [
+              0.82,
+              0.94,
+              "try"
+            ],
+            [
+              0.94,
+              1.06,
+              "to"
+            ],
+            [
+              1.06,
+              1.2,
+              "fill"
+            ],
+            [
+              1.2,
+              1.46,
+              "every"
+            ],
+            [
+              1.46,
+              1.7,
+              "quiet"
+            ],
+            [
+              1.7,
+              1.92,
+              "gap"
+            ],
+            [
+              1.92,
+              2.12,
+              "in"
+            ],
+            [
+              2.12,
+              2.18,
+              "the"
+            ],
+            [
+              2.18,
+              2.36,
+              "room."
+            ]
+          ]
+        },
+        {
+          "index": 14,
+          "pauseAfter": 0.24,
+          "chunks": [
+            [
+              "They know that restraint makes every",
+              "single word carry <hl>twice the weight</hl>."
+            ]
+          ],
+          "start": 48.901,
+          "speechEnd": 52.292,
+          "speechDuration": 3.391,
+          "duration": 3.631,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_14.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.16,
+              "They"
+            ],
+            [
+              0.16,
+              0.38,
+              "know"
+            ],
+            [
+              0.38,
+              0.58,
+              "that"
+            ],
+            [
+              0.58,
+              0.84,
+              "restraint"
+            ],
+            [
+              0.84,
+              1.22,
+              "makes"
+            ],
+            [
+              1.22,
+              1.48,
+              "every"
+            ],
+            [
+              1.48,
+              1.82,
+              "single"
+            ],
+            [
+              1.82,
+              2.1,
+              "word"
+            ],
+            [
+              2.1,
+              2.38,
+              "carry"
+            ],
+            [
+              2.38,
+              2.66,
+              "twice"
+            ],
+            [
+              2.66,
+              2.94,
+              "the"
+            ],
+            [
+              2.94,
+              3.1,
+              "weight."
+            ]
+          ]
+        }
+      ],
+      "start": 45.988,
+      "duration": 6.544
+    },
+    {
+      "id": "s9_takeaway",
+      "label": "09 \u00b7 Rules & Quote",
+      "archetype": "takeaway",
+      "beats": [
+        {
+          "index": 15,
+          "pauseAfter": 0.16,
+          "role": "intro",
+          "text": "Next time the room goes quiet, remember three rules.",
+          "start": 52.532,
+          "speechEnd": 55.367,
+          "speechDuration": 2.836,
+          "duration": 2.996,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_15.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.14,
+              "Next"
+            ],
+            [
+              0.14,
+              0.36,
+              "time"
+            ],
+            [
+              0.36,
+              0.5,
+              "the"
+            ],
+            [
+              0.5,
+              0.62,
+              "room"
+            ],
+            [
+              0.62,
+              0.84,
+              "goes"
+            ],
+            [
+              0.84,
+              1.16,
+              "quiet,"
+            ],
+            [
+              1.54,
+              1.72,
+              "hold"
+            ],
+            [
+              1.72,
+              1.88,
+              "on"
+            ],
+            [
+              1.88,
+              2.02,
+              "to"
+            ],
+            [
+              2.02,
+              2.18,
+              "three"
+            ],
+            [
+              2.18,
+              2.46,
+              "rules."
+            ]
+          ]
+        },
+        {
+          "index": 16,
+          "pauseAfter": 0.14,
+          "role": "rule1",
+          "sfx": "chime",
+          "text": "One: stop right after your point lands.",
+          "start": 55.527,
+          "speechEnd": 57.924,
+          "speechDuration": 2.396,
+          "duration": 2.536,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_16.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.28,
+              "1."
+            ],
+            [
+              0.64,
+              0.92,
+              "Stop"
+            ],
+            [
+              0.92,
+              1.18,
+              "right"
+            ],
+            [
+              1.18,
+              1.42,
+              "after"
+            ],
+            [
+              1.42,
+              1.58,
+              "your"
+            ],
+            [
+              1.58,
+              1.76,
+              "point"
+            ],
+            [
+              1.76,
+              2.02,
+              "lands."
+            ]
+          ]
+        },
+        {
+          "index": 17,
+          "pauseAfter": 0.14,
+          "role": "rule2",
+          "sfx": "chime",
+          "text": "Two: let the awkward silence work for you.",
+          "start": 58.064,
+          "speechEnd": 60.377,
+          "speechDuration": 2.313,
+          "duration": 2.453,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_17.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.16,
+              "2."
+            ],
+            [
+              0.52,
+              0.7,
+              "Let"
+            ],
+            [
+              0.7,
+              0.84,
+              "the"
+            ],
+            [
+              0.84,
+              1.04,
+              "awkward"
+            ],
+            [
+              1.04,
+              1.32,
+              "silence"
+            ],
+            [
+              1.32,
+              1.7,
+              "work"
+            ],
+            [
+              1.7,
+              1.86,
+              "for"
+            ],
+            [
+              1.86,
+              2.02,
+              "you."
+            ]
+          ]
+        },
+        {
+          "index": 18,
+          "pauseAfter": 0.24,
+          "role": "rule3",
+          "sfx": "chime",
+          "text": "Three: never negotiate against yourself.",
+          "start": 60.517,
+          "speechEnd": 62.455,
+          "speechDuration": 1.938,
+          "duration": 2.178,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_18.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.18,
+              "3."
+            ],
+            [
+              0.5,
+              0.64,
+              "Never"
+            ],
+            [
+              0.64,
+              1.14,
+              "Negotiate"
+            ],
+            [
+              1.14,
+              1.28,
+              "Against"
+            ],
+            [
+              1.28,
+              1.5,
+              "Yourself"
+            ]
+          ]
+        },
+        {
+          "index": 19,
+          "pauseAfter": 0.9,
+          "role": "thesis",
+          "musicDrop": true,
+          "text": "Words are like gold. The rarer they are, the closer people lean in to listen.",
+          "start": 62.695,
+          "speechEnd": 66.761,
+          "speechDuration": 4.066,
+          "duration": 4.966,
+          "wav": "d:\\viralreel\\projects\\law-04-always-say-less-than-necessary\\assets\\beats\\beat_19.wav",
+          "whisperWords": [
+            [
+              0.0,
+              0.16,
+              "Words"
+            ],
+            [
+              0.16,
+              0.34,
+              "are"
+            ],
+            [
+              0.34,
+              0.5,
+              "like"
+            ],
+            [
+              0.5,
+              0.86,
+              "gold."
+            ],
+            [
+              1.36,
+              1.48,
+              "The"
+            ],
+            [
+              1.48,
+              1.76,
+              "rarer"
+            ],
+            [
+              1.76,
+              1.92,
+              "they"
+            ],
+            [
+              1.92,
+              2.14,
+              "are,"
+            ],
+            [
+              2.38,
+              2.44,
+              "the"
+            ],
+            [
+              2.44,
+              2.6,
+              "closer"
+            ],
+            [
+              2.6,
+              2.92,
+              "people"
+            ],
+            [
+              2.92,
+              3.2,
+              "lean"
+            ],
+            [
+              3.2,
+              3.36,
+              "in"
+            ],
+            [
+              3.36,
+              3.52,
+              "to"
+            ],
+            [
+              3.52,
+              3.78,
+              "listen."
+            ]
+          ]
+        }
+      ],
+      "start": 52.532,
+      "duration": 15.13
+    }
+  ]
+}

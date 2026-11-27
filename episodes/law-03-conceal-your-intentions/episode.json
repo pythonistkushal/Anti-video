@@ -1,0 +1,276 @@
+{
+  "slug": "law-03-conceal-your-intentions",
+  "title": "Law 3: Conceal Your Intentions",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "aarav_night", "style": "hoodie", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "excited", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ever told someone your biggest plan — and watched it fall apart before you even started?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Ever told someone your <hl>biggest plan</hl>", "— and watched it fall apart"],
+            ["before you even started?"]
+          ]
+        },
+        {
+          "tts": "Because every time you announce your move too early, you hand opponents a blueprint.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because every time you announce", "your move too early,"],
+            ["you hand opponents a <hl>blueprint</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_overshare",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "aarav_talk", "style": "hoodie", "outfitRole": "primary", "x": 248, "y": 546, "scale": 1.08, "expression": "excited", "pose": "holding_tablet" },
+          { "id": "vikram_listen", "style": "blazer_glasses", "outfitRole": "secondary", "x": 492, "y": 546, "scale": 1.08, "facing": -1, "expression": "happy", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When Aarav cracked a breakthrough product idea, he shared his entire roadmap openly with Vikram, a rival.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["When Aarav cracked a breakthrough", "product idea, he shared his entire"],
+            ["roadmap openly with Vikram, a <hl>rival</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_stolen_launch",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 150,
+        "clockMinDeg": 90,
+        "characters": [
+          { "id": "aarav_shocked", "style": "hoodie", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Vikram smiled politely, memorized every detail — and six weeks later launched the exact same feature first.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Vikram smiled politely, memorized", "every detail — and six weeks later"],
+            ["launched the <hl>exact same</hl> feature first."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_neha_quiet",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_chart",
+        "characters": [
+          { "id": "neha_cu", "style": "blazer_bun", "outfitRole": "tertiary", "x": 360, "y": 484, "scale": 1.88, "expression": "neutral", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "For their next launch, his co-founder Neha chose complete silence.",
+          "delivery": "whisper",
+          "musicDrop": true,
+          "clockTick": true,
+          "pauseAfter": 0.36,
+          "chunks": [
+            ["For their next launch, his co-founder", "Neha chose complete <hl>silence</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_open",
+      "archetype": "split",
+      "labelTop": "Aarav · Open Plans",
+      "labelBottom": "Neha · Silent Execution",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_aarav", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "presenting" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_neha", "style": "blazer_bun", "outfitRole": "tertiary", "x": 328, "y": 146, "scale": 1.22, "expression": "neutral", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Aarav announced his target and gave rivals time to block him.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Aarav announced his target and", "gave rivals time to block him."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_silent",
+      "archetype": "split",
+      "labelTop": "Aarav · Open Plans",
+      "labelBottom": "Neha · Silent Execution",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_aarav2", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "presenting" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_neha2", "style": "blazer_bun", "outfitRole": "tertiary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Neha talked only about minor updates — and won the market before rivals noticed.",
+          "delivery": "reveal",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Neha talked only about minor updates", "— and <hl>won the market</hl> before rivals noticed."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 03",
+      "title": "CONCEAL YOUR INTENTIONS",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 3 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 3 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Conceal your intentions.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["<hl>Conceal</hl> your intentions."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 03 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Keep your real destination hidden until you arrive",
+        "Let small decoys keep competitors looking the wrong way"
+      ],
+      "beats": [
+        {
+          "tts": "Keep people off-balance and in the dark by never revealing the true purpose behind your actions.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Keep people off-balance and in the", "dark by never revealing the"],
+            ["<hl>true purpose</hl> behind your actions."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 03",
+      "followCta": "Follow for Law 4",
+      "beats": [
+        {
+          "tts": "Next time you plan a big move, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you plan a big move, remember three rules."
+        },
+        {
+          "tts": "One: speak less about your next move.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: speak less about your next move."
+        },
+        {
+          "tts": "Two: let results announce your plans.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: let results announce your plans."
+        },
+        {
+          "tts": "Three: protect leverage with silence.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: protect leverage with silence."
+        },
+        {
+          "tts": "When people can't predict your next move, they can't prepare a defense.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "When people can't predict your next move, they can't prepare a defense."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Talking About Your Plans Ruins Them | Law 3",
+    "body": "Aarav shared his breakthrough idea too early—and watched a rival launch it first.\n\nLaw 3: Conceal Your Intentions (The 48 Laws of Power).\nWhen people can't predict your next move, they can't prepare a defense.\n\nFollow ◆ Pythonist for Law 4.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Psychology #MoveInSilence #SelfImprovement #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you share your goals early or move in complete silence? Drop your take below 👇"
+  }
+}

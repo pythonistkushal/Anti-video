@@ -1,0 +1,1743 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Pythonist — Law 1: Never Outshine the Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --py-ivory: #F4EFE6;
+        --py-sand: #EAE0D0;
+        --py-dark: #1B2432;
+        --py-dark-deep: #121822;
+        --py-night: #2F3D4F;
+        --py-accent: #D4943A;
+        --py-accent-glow: #F2C166;
+        --py-badge-bg: #B37929;
+        --py-ink: #1E242E;
+        --py-ink-muted: #5D6673;
+        --py-cream: #F6F3EC;
+        --py-pill-bg: rgba(19, 25, 36, 0.92);
+        --py-pill-border: rgba(212, 148, 58, 0.34);
+        --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+        --font-serif: 'Lora', Georgia, serif;
+        --font-display: 'Playfair Display', 'Lora', Georgia, serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--py-dark-deep);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1080px; height: 1920px;
+        overflow: hidden; background: var(--py-dark-deep);
+      }
+      #root::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 95;
+        opacity: 0.045; mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 270px 270px;
+      }
+      .clip { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .py-scene { overflow: hidden; }
+      .py-cam { width: 100%; height: 100%; transform-origin: center center; }
+      .py-cam svg { display: block; width: 100%; height: 100%; }
+
+      .py-night { background: var(--py-night); }
+      .py-night-vignette {
+        position: absolute; inset: 0; pointer-events: none; z-index: 25;
+        background: radial-gradient(circle at 47% 43%, rgba(244, 217, 166, 0.16) 0%, rgba(18, 24, 34, 0.10) 45%, rgba(12, 17, 25, 0.74) 100%);
+      }
+
+      .py-day { background: var(--py-ivory); padding: 27px; }
+      .py-day-frame {
+        width: 100%; height: 100%; border-radius: 24px; overflow: hidden;
+        background: var(--py-sand); border: 2px solid rgba(27, 36, 50, 0.10);
+      }
+
+      .py-split {
+        background: var(--py-ivory); display: flex; flex-direction: column;
+        padding: 204px 42px 490px; gap: 27px;
+      }
+      .py-split-panel {
+        position: relative; flex: 1; border-radius: 24px; overflow: hidden;
+        background: var(--py-sand);
+      }
+      .py-split-panel svg { display: block; width: 100%; height: 100%; }
+      .py-split-panel--dim { opacity: 0.44; border: 4px solid transparent; }
+      .py-split-panel--active {
+        opacity: 1; border: 4px solid var(--py-accent);
+        box-shadow: 0 18px 40px rgba(27, 36, 50, 0.15);
+      }
+      .py-panel-chip {
+        position: absolute; top: 21px; left: 24px; z-index: 6;
+        background: rgba(27, 36, 50, 0.90); color: var(--py-cream);
+        font-family: var(--font-sans); font-size: 22px; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 8px 20px; border-radius: 9px; border: 1.5px solid rgba(212, 148, 58, 0.5);
+      }
+
+      .py-dark {
+        background: radial-gradient(circle at 50% 42%, var(--py-dark) 0%, var(--py-dark-deep) 100%);
+        color: var(--py-cream); display: flex; flex-direction: column;
+        justify-content: center; align-items: center; text-align: center;
+        padding: 150px 84px 210px;
+      }
+      .py-arch-frame {
+        position: absolute; inset: 50px; border: 1.5px solid rgba(212, 148, 58, 0.26);
+        border-radius: 20px; pointer-events: none;
+      }
+      .py-chapter-card { display: flex; flex-direction: column; align-items: center; }
+      .py-diamond-rule {
+        display: flex; align-items: center; width: 372px; gap: 18px;
+        margin: 22px auto; color: var(--py-accent); font-size: 20px;
+      }
+      .py-diamond-rule::before, .py-diamond-rule::after {
+        content: ""; flex: 1; height: 2px; background: rgba(212, 148, 58, 0.65);
+      }
+      .py-eyebrow {
+        font-family: var(--font-sans); font-size: 28px; font-weight: 700;
+        letter-spacing: 0.26em; text-transform: uppercase; color: var(--py-accent);
+        margin-top: 6px;
+      }
+      .py-chapter-title {
+        font-family: var(--font-display); font-size: 80px; font-weight: 700;
+        line-height: 1.12; letter-spacing: 0.02em; text-transform: uppercase;
+        color: var(--py-cream); margin: 26px 0 14px;
+      }
+      .py-chapter-sub {
+        font-family: var(--font-serif); font-style: italic; font-size: 34px;
+        color: var(--py-accent-glow); margin-bottom: 12px;
+      }
+      .py-chapter-source {
+        font-family: var(--font-serif); font-style: italic; font-size: 40px;
+        color: var(--py-cream); margin-top: 20px;
+      }
+      .py-chapter-author {
+        font-family: var(--font-sans); font-size: 26px; font-weight: 600;
+        letter-spacing: 0.24em; text-transform: uppercase; color: var(--py-accent);
+        margin-top: 12px;
+      }
+      .py-top-meta {
+        position: absolute; top: 204px; left: 86px; right: 86px; text-align: left;
+        font-family: var(--font-sans); font-size: 20px; font-weight: 600;
+        letter-spacing: 0.18em; text-transform: uppercase; color: rgba(212, 148, 58, 0.85);
+      }
+      .py-diagram-wrap {
+        width: 100%; display: flex; flex-direction: column;
+        align-items: center; gap: 34px; margin-top: -60px;
+      }
+      .py-diagram-svg { width: 780px; height: 446px; }
+      .py-callout-stack { display: flex; flex-direction: column; gap: 22px; width: 100%; max-width: 840px; }
+      .py-callout-card {
+        display: flex; align-items: center; gap: 24px;
+        background: rgba(244, 239, 230, 0.96); color: var(--py-ink);
+        border-left: 7px solid var(--py-accent); border-radius: 15px;
+        padding: 22px 30px; text-align: left;
+        font-family: var(--font-serif); font-weight: 600; font-size: 32px; line-height: 1.3;
+        box-shadow: 0 14px 34px rgba(10, 14, 20, 0.34);
+      }
+      .py-callout-mark {
+        font-family: var(--font-sans); font-size: 22px; font-weight: 800;
+        color: #FFFFFF; background: var(--py-dark);
+        padding: 8px 15px; border-radius: 9px; flex-shrink: 0;
+      }
+
+      .py-takeaway {
+        background: var(--py-ivory); color: var(--py-ink);
+        display: flex; flex-direction: column; justify-content: center;
+        align-items: center; padding: 210px 84px 190px;
+      }
+      .py-ivory-border {
+        position: absolute; inset: 44px; border: 1.5px solid rgba(27, 36, 50, 0.12);
+        border-radius: 20px; pointer-events: none;
+      }
+      .py-tk-stage {
+        width: 100%; max-width: 850px;
+        display: flex; flex-direction: column; align-items: flex-start;
+      }
+      .py-tk-intro {
+        font-family: var(--font-sans); font-size: 34px; font-weight: 700;
+        line-height: 1.35; color: var(--py-ink); margin-bottom: 42px;
+      }
+      .py-tk-word { display: inline; opacity: 0.45; color: #5D6673; }
+      .py-takeaway-list {
+        list-style: none; display: flex; flex-direction: column;
+        align-items: flex-start; gap: 36px; width: 100%;
+      }
+      .py-takeaway-item {
+        display: flex; align-items: center; gap: 26px;
+        font-family: var(--font-serif); font-size: 40px; font-weight: 600;
+        line-height: 1.32; color: var(--py-ink);
+      }
+      .py-sq-badge {
+        width: 58px; height: 58px; border-radius: 13px; background: var(--py-badge-bg);
+        color: #FFFFFF; font-family: var(--font-sans); font-size: 29px; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .py-thesis-block {
+        margin-top: 86px; width: 100%;
+        display: flex; flex-direction: column; align-items: flex-start;
+      }
+      .py-thesis {
+        font-family: var(--font-serif); font-style: italic; font-size: 44px; font-weight: 600;
+        line-height: 1.38; color: var(--py-ink);
+        border-left: 6px solid var(--py-accent); padding-left: 30px; text-align: left;
+      }
+      .py-follow-cta {
+        margin-top: 48px; align-self: center;
+        background: var(--py-dark); color: var(--py-accent-glow);
+        border: 2px solid var(--py-accent);
+        font-family: var(--font-sans); font-size: 30px; font-weight: 800;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 16px 42px; border-radius: 999px;
+        box-shadow: 0 12px 28px rgba(27, 36, 50, 0.22);
+      }
+      .py-signoff {
+        margin-top: 30px; align-self: center; font-family: var(--font-sans);
+        font-size: 25px; font-weight: 700; letter-spacing: 0.18em; color: #4D5663;
+      }
+
+      .py-wm {
+        position: absolute; top: 96px; left: 76px; z-index: 70;
+        font-family: var(--font-sans); font-size: 27px; font-weight: 700;
+        letter-spacing: 0.06em; padding: 10px 24px; border-radius: 12px;
+        display: inline-flex; align-items: center; gap: 10px;
+      }
+      .py-wm-dot { color: var(--py-accent); font-size: 20px; }
+      .py-wm--light { background: rgba(244, 239, 230, 0.90); color: var(--py-ink); border: 1.5px solid rgba(27, 36, 50, 0.14); }
+      .py-wm--dark { background: rgba(19, 25, 36, 0.78); color: var(--py-cream); border: 1.5px solid rgba(212, 148, 58, 0.38); }
+      .py-wm--indigo { background: transparent; padding: 0; color: var(--py-cream); }
+
+      .py-cap-wrap {
+        top: auto !important; height: auto !important;
+        left: 52px; right: 52px; bottom: 268px; z-index: 80;
+        display: flex; flex-direction: column; align-items: center;
+        text-align: center; pointer-events: none;
+      }
+      .py-cap-wrap.py-cap-hero { bottom: 340px; }
+      .py-cap-line {
+        display: inline-block; background: var(--py-pill-bg);
+        border: 1.5px solid var(--py-pill-border); font-family: var(--font-sans);
+        font-size: 40px; font-weight: 700; line-height: 1.32; letter-spacing: -0.01em;
+        padding: 13px 30px; border-radius: 15px;
+        box-shadow: 0 12px 32px rgba(12, 17, 25, 0.34);
+      }
+      .py-cap-line.py-cap-hero {
+        font-size: 44px; padding: 15px 30px;
+        border: 2px solid rgba(212, 148, 58, 0.60);
+      }
+      .py-cap-line + .py-cap-line { margin-top: -5px; }
+      .py-w {
+        display: inline-block;
+        color: rgba(246, 244, 239, 0.56);
+        opacity: 0.72;
+        transform: translateY(2px);
+      }
+      .py-w.py-w-hl { color: rgba(242, 193, 102, 0.68); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="57.17"
+      data-width="1080"
+      data-height="1920"
+    >
+      
+            <section id="s1_emotional_hook" class="clip py-scene py-night" data-start="0.0" data-duration="7.731" data-track-index="0">
+              <div class="py-cam" id="s1_emotional_hook_cam" data-layout-allow-overflow="true">
+        <svg viewBox="0 0 720 1280" width="720" height="1280" xmlns="http://www.w3.org/2000/svg">
+          
+    <defs>
+      <linearGradient id="amberLampGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F7DC9F" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#D4943A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#D4943A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="laptopGlow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F2C166" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#F2C166" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9D8E4"/>
+        <stop offset="100%" stop-color="#F2ECE2"/>
+      </linearGradient>
+    </defs>
+    
+          <rect width="720" height="1280" fill="#2F3D4F"/>
+          <rect x="0" y="724" width="720" height="556" fill="#1C2634"/>
+          <rect x="0" y="718" width="720" height="6" fill="#D4943A" opacity="0.85"/>
+          <g transform="translate(468, 96)">
+            <path d="M0,96 A96,96 0 0,1 192,96 L192,262 L0,262 Z" fill="#121822" stroke="#445266" stroke-width="9"/>
+            <circle cx="132" cy="76" r="18" fill="#F2D89F"/>
+            <circle cx="141" cy="70" r="16" fill="#121822"/>
+            <circle cx="48" cy="64" r="2.2" fill="#F4EFE6" opacity="0.85"/>
+            <circle cx="78" cy="126" r="1.8" fill="#F4EFE6" opacity="0.7"/>
+            <circle cx="152" cy="158" r="2.0" fill="#F4EFE6" opacity="0.8"/>
+            <line x1="96" y1="0" x2="96" y2="262" stroke="#445266" stroke-width="6"/>
+            <line x1="0" y1="146" x2="192" y2="146" stroke="#445266" stroke-width="6"/>
+            <rect x="-10" y="260" width="212" height="12" rx="3" fill="#232D3D"/>
+          </g>
+          
+    <g transform="translate(248,198)">
+      <circle cx="0" cy="0" r="52" fill="#F4EFE6" stroke="#1B2432" stroke-width="4.5"/>
+      <circle cx="0" cy="0" r="47" fill="none" stroke="#D4943A" stroke-width="1.2" opacity="0.6"/>
+      <line x1="0" y1="-46" x2="0" y2="-40" stroke="#1B2432" stroke-width="2.4" transform="rotate(0)"/><line x1="0" y1="-46" x2="0" y2="-40" stroke="#1B2432" stroke-width="2.4" transform="rotate(90)"/><line x1="0" y1="-46" x2="0" y2="-40" stroke="#1B2432" stroke-width="2.4" transform="rotate(180)"/><line x1="0" y1="-46" x2="0" y2="-40" stroke="#1B2432" stroke-width="2.4" transform="rotate(270)"/>
+      <line x1="0" y1="2" x2="0" y2="-23.92" stroke="#1B2432" stroke-width="4" stroke-linecap="round" transform="rotate(-30.0)"/>
+      <line x1="0" y1="3" x2="0" y2="-35.36" stroke="#D4943A" stroke-width="2.6" stroke-linecap="round" transform="rotate(0.0)"/>
+      <circle cx="0" cy="0" r="3.5" fill="#1B2432"/>
+    </g>
+    
+          <g transform="translate(46, 304)">
+            <rect x="0" y="54" width="176" height="9" rx="2" fill="#9A714C"/>
+            <rect x="14" y="10" width="22" height="44" rx="2" fill="#4A6B5D"/>
+            <rect x="40" y="16" width="20" height="38" rx="2" fill="#D4943A"/>
+            <rect x="64" y="6" width="24" height="48" rx="2" fill="#B85D43"/>
+            <rect x="92" y="18" width="20" height="36" rx="2" fill="#F4EFE6"/>
+            <rect x="128" y="28" width="32" height="26" rx="4" fill="#B85D43"/>
+            <ellipse cx="144" cy="18" rx="16" ry="12" fill="#4A6B5D"/>
+          </g>
+          
+    <g>
+      <polygon id="lamp_cone" class="anim-lamp-cone" points="306,400 366,400 566,844 106,844" fill="url(#amberLampGrad)" opacity="0.58"/>
+      <line x1="336" y1="0" x2="336" y2="374" stroke="#121822" stroke-width="2.8"/>
+      <path d="M300,398 C300,372 372,372 372,398 Z" fill="#1B2432"/>
+      <rect x="298" y="396" width="76" height="4" rx="2" fill="#D4943A"/>
+      <ellipse id="lamp_bulb" class="anim-lamp-bulb" cx="336" cy="401" rx="20" ry="5" fill="#F8E2B4" opacity="0.92"/>
+    </g>
+    
+          
+    <g id="amrit_night" class="anim-char" transform="translate(334.0,574.0) scale(1.18,1.18)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#4A6B5D"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#365045" opacity="0.38"/>
+      
+        <polygon points="-18,58 0,88 18,58" fill="#F4EFE6"/>
+        <path d="M-20,58 L0,90 L20,58" fill="none" stroke="#365045" stroke-width="3.5"/>
+        <line x1="0" y1="90" x2="0" y2="230" stroke="#365045" stroke-width="2" opacity="0.35"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-6 C-33,-26 -20,-44 2,-43 C18,-42 32,-32 30,-8 C24,-19 14,-27 -2,-25 C-14,-24 -22,-16 -29,-6 Z" fill="#1F242D"/>
+        <path d="M-16,-36 Q2,-45 18,-34" stroke="#3B4554" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-18,-14 Q-11,-20 -4,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-18 Q11,-20 18,-14" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-9,18 Q0,13 9,18" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-62,148 -24,166 L16,166" stroke="#365045" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q62,148 26,166 L-8,166" stroke="#4A6B5D" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <ellipse cx="20" cy="166" rx="11" ry="8" fill="#C99670"/>
+        <ellipse cx="-10" cy="166" rx="11" ry="8" fill="#C99670"/>
+        
+    </g>
+    
+          <rect x="48" y="772" width="624" height="22" rx="4" fill="#9A714C"/>
+          <rect x="64" y="794" width="592" height="252" fill="#1B2432"/>
+          <rect x="100" y="830" width="232" height="72" rx="6" fill="#243447"/>
+          <rect x="192" y="862" width="48" height="7" rx="3.5" fill="#D4943A"/>
+          <rect x="388" y="830" width="232" height="72" rx="6" fill="#243447"/>
+          <rect x="480" y="862" width="48" height="7" rx="3.5" fill="#D4943A"/>
+          <polygon points="434,704 320,664 320,772 434,772" fill="url(#laptopGlow)"/>
+          <polygon points="434,702 540,702 522,772 418,772" fill="#121822"/>
+          <rect x="386" y="766" width="144" height="7" rx="3" fill="#445266"/>
+          <rect x="144" y="732" width="32" height="40" rx="4" fill="#F4EFE6"/>
+          <path d="M176,740 Q190,740 190,752 Q190,764 176,764" stroke="#F4EFE6" stroke-width="5" fill="none"/>
+          <rect x="556" y="744" width="84" height="9" rx="2" fill="#F4EFE6"/>
+          <rect x="560" y="753" width="80" height="9" rx="2" fill="#D4943A"/>
+          <rect x="552" y="762" width="88" height="10" rx="2" fill="#4A6B5D"/>
+          <rect x="0" y="1046" width="720" height="234" fill="#121822"/>
+        </svg>
+        </div>
+              <div class="py-night-vignette"></div>
+              <div class="py-wm py-wm--dark" data-layout-ignore="true"><span class="py-wm-dot">◆</span> Pythonist</div>
+            </section>
+            
+            <section id="s2_day_boardroom" class="clip py-scene py-day" data-start="7.731" data-duration="6.609" data-track-index="0">
+              <div class="py-day-frame">
+                <div class="py-cam" id="s2_day_boardroom_cam" data-layout-allow-overflow="true">
+        <svg viewBox="0 0 720 1280" width="720" height="1280" xmlns="http://www.w3.org/2000/svg">
+          
+    <defs>
+      <linearGradient id="amberLampGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F7DC9F" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#D4943A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#D4943A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="laptopGlow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F2C166" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#F2C166" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9D8E4"/>
+        <stop offset="100%" stop-color="#F2ECE2"/>
+      </linearGradient>
+    </defs>
+    
+          <rect width="720" height="1280" fill="#EAE0D0"/>
+          <rect x="0" y="736" width="720" height="544" fill="#243447"/>
+          <rect x="0" y="730" width="720" height="6" fill="#D4943A"/>
+          <g transform="translate(502, 114)">
+            <path d="M0,84 A84,84 0 0,1 168,84 L168,224 L0,224 Z" fill="url(#skyDay)" stroke="#775436" stroke-width="8"/>
+            <line x1="84" y1="0" x2="84" y2="224" stroke="#775436" stroke-width="5"/>
+            <line x1="0" y1="126" x2="168" y2="126" stroke="#775436" stroke-width="5"/>
+          </g>
+          <g transform="translate(46, 146)">
+            <rect width="268" height="190" rx="10" fill="#F9F6F0" stroke="#2B3E54" stroke-width="7"/>
+            <line x1="26" y1="42" x2="180" y2="42" stroke="#1B2432" stroke-width="7" stroke-linecap="round"/>
+            <line x1="26" y1="68" x2="136" y2="68" stroke="#9AA3AE" stroke-width="5" stroke-linecap="round"/>
+            <rect x="28" y="106" width="36" height="54" rx="4" fill="#2B3E54"/>
+            <rect x="78" y="122" width="36" height="38" rx="4" fill="#D4943A"/>
+            <rect x="128" y="92" width="36" height="68" rx="4" fill="#4A6B5D"/>
+            <circle cx="216" cy="126" r="26" fill="none" stroke="#B85D43" stroke-width="9" stroke-dasharray="104 60"/>
+          </g>
+          
+    <g transform="translate(406,190)">
+      <circle cx="0" cy="0" r="46" fill="#F4EFE6" stroke="#1B2432" stroke-width="4.5"/>
+      <circle cx="0" cy="0" r="41" fill="none" stroke="#D4943A" stroke-width="1.2" opacity="0.6"/>
+      <line x1="0" y1="-40" x2="0" y2="-34" stroke="#1B2432" stroke-width="2.4" transform="rotate(0)"/><line x1="0" y1="-40" x2="0" y2="-34" stroke="#1B2432" stroke-width="2.4" transform="rotate(90)"/><line x1="0" y1="-40" x2="0" y2="-34" stroke="#1B2432" stroke-width="2.4" transform="rotate(180)"/><line x1="0" y1="-40" x2="0" y2="-34" stroke="#1B2432" stroke-width="2.4" transform="rotate(270)"/>
+      <line x1="0" y1="2" x2="0" y2="-21.16" stroke="#1B2432" stroke-width="4" stroke-linecap="round" transform="rotate(307.0)"/>
+      <line x1="0" y1="3" x2="0" y2="-31.28" stroke="#D4943A" stroke-width="2.6" stroke-linecap="round" transform="rotate(90.0)"/>
+      <circle cx="0" cy="0" r="3.5" fill="#1B2432"/>
+    </g>
+    
+          
+    <g>
+      
+      <line x1="360" y1="0" x2="360" y2="336" stroke="#121822" stroke-width="2.8"/>
+      <path d="M324,360 C324,334 396,334 396,360 Z" fill="#1B2432"/>
+      <rect x="322" y="358" width="76" height="4" rx="2" fill="#D4943A"/>
+      <ellipse id="lamp_bulb" class="anim-lamp-bulb" cx="360" cy="363" rx="20" ry="5" fill="#F8E2B4" opacity="0.92"/>
+    </g>
+    
+          
+          
+    <g id="prakash_wide" class="anim-char" transform="translate(364.0,540.0) scale(1.08,1.08)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#2B3E54"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#1D2B3B" opacity="0.38"/>
+      
+        <polygon points="-24,60 0,126 24,60" fill="#F4EFE6"/>
+        <polygon points="-5,74 5,74 7,124 0,134 -7,124" fill="#D4943A"/>
+        <polygon points="-24,60 -34,104 -14,126 0,126" fill="#1D2B3B"/>
+        <polygon points="24,60 34,104 14,126 0,126" fill="#1D2B3B"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-8 C-30,-30 -16,-42 4,-41 C24,-40 31,-26 29,-6 C23,-20 12,-25 -6,-23 C-18,-22 -24,-15 -29,-8 Z" fill="#1F242D"/>
+        <path d="M-29,-6 L-24,-14 L-23,-4 Z" fill="#A9B1BC"/>
+        <path d="M29,-6 L24,-14 L23,-4 Z" fill="#A9B1BC"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-16,-17 Q-10,-19 -4,-17" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-17 Q10,-19 16,-17" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-8,15 Q0,17 8,15" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+        <g stroke="#1B2432" stroke-width="2.4" fill="rgba(244,239,230,0.16)">
+          <rect x="-22" y="-12" width="19" height="12" rx="3"/>
+          <rect x="3" y="-12" width="19" height="12" rx="3"/>
+          <line x1="-3" y1="-6" x2="3" y2="-6"/>
+        </g>
+        
+      </g>
+      
+        <path d="M-52,92 Q-72,148 -46,192" stroke="#1D2B3B" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q90,98 118,56" stroke="#2B3E54" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <circle cx="122" cy="50" r="11" fill="#C99670"/>
+        
+    </g>
+    
+    <g id="amrit_wide" class="anim-char" transform="translate(152.0,566.0) scale(1.02,1.02)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#4A6B5D"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#365045" opacity="0.38"/>
+      
+        <polygon points="-18,58 0,88 18,58" fill="#F4EFE6"/>
+        <path d="M-20,58 L0,90 L20,58" fill="none" stroke="#365045" stroke-width="3.5"/>
+        <line x1="0" y1="90" x2="0" y2="230" stroke="#365045" stroke-width="2" opacity="0.35"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-6 C-33,-26 -20,-44 2,-43 C18,-42 32,-32 30,-8 C24,-19 14,-27 -2,-25 C-14,-24 -22,-16 -29,-6 Z" fill="#1F242D"/>
+        <path d="M-16,-36 Q2,-45 18,-34" stroke="#3B4554" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-16,-17 Q-10,-19 -4,-17" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-17 Q10,-19 16,-17" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-8,15 Q0,17 8,15" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-66,152 -52,208" stroke="#365045" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q66,152 52,208" stroke="#4A6B5D" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <circle cx="-52" cy="214" r="10" fill="#C99670"/>
+        <circle cx="52" cy="214" r="10" fill="#C99670"/>
+        
+    </g>
+    
+    <g id="meera_wide" class="anim-char" transform="translate(584.0,560.0) scale(-1.04,1.04)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#B85D43"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#924631" opacity="0.38"/>
+      
+        <path d="M-20,60 Q0,88 20,60 Z" fill="#F4EFE6"/>
+        <path d="M-24,60 L-16,134 L0,116 L16,134 L24,60" fill="none" stroke="#924631" stroke-width="4"/>
+        <circle cx="-28" cy="10" r="3.5" fill="#F2C166"/>
+        <circle cx="28" cy="10" r="3.5" fill="#F2C166"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        <circle cx="-27" cy="10" r="15" fill="#1F242D"/>
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-2 C-31,-28 -16,-42 2,-42 C22,-42 30,-26 29,-2 C22,-18 10,-25 -4,-23 C-18,-21 -24,-12 -29,-2 Z" fill="#1F242D"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-16,-17 Q-10,-19 -4,-17" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-17 Q10,-19 16,-17" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-8,15 Q0,17 8,15" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-68,136 -16,148 L36,144" stroke="#924631" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q68,136 16,152 L-34,146" stroke="#B85D43" stroke-width="23" stroke-linecap="round" fill="none"/>
+        
+    </g>
+    
+          <polygon points="34,784 686,784 720,860 0,860" fill="#9A714C"/>
+          <rect x="0" y="860" width="720" height="420" fill="#775436"/>
+          <rect x="116" y="796" width="112" height="16" rx="3" fill="#F4EFE6"/>
+          <rect x="492" y="798" width="110" height="15" rx="3" fill="#1B2432"/>
+        </svg>
+        </div>
+              </div>
+              <div class="py-wm py-wm--light" data-layout-ignore="true"><span class="py-wm-dot">◆</span> Pythonist</div>
+            </section>
+            
+            <section id="s3_amrit_interrupts" class="clip py-scene py-day" data-start="14.34" data-duration="5.078" data-track-index="0">
+              <div class="py-day-frame">
+                <div class="py-cam" id="s3_amrit_interrupts_cam" data-layout-allow-overflow="true">
+        <svg viewBox="0 0 720 1280" width="720" height="1280" xmlns="http://www.w3.org/2000/svg">
+          
+    <defs>
+      <linearGradient id="amberLampGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F7DC9F" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#D4943A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#D4943A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="laptopGlow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F2C166" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#F2C166" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9D8E4"/>
+        <stop offset="100%" stop-color="#F2ECE2"/>
+      </linearGradient>
+    </defs>
+    
+          <rect width="720" height="1280" fill="#EAE0D0"/>
+          <rect x="0" y="844" width="720" height="436" fill="#243447"/>
+          <rect x="0" y="838" width="720" height="6" fill="#D4943A"/>
+          <rect x="116" y="106" width="488" height="196" rx="12" fill="#F4EFE6" stroke="#2B3E54" stroke-width="5"/>
+          <line x1="156" y1="164" x2="360" y2="164" stroke="#2B3E54" stroke-width="8" stroke-linecap="round"/>
+          <line x1="156" y1="196" x2="292" y2="196" stroke="#D4943A" stroke-width="6" stroke-linecap="round"/>
+          <path d="M410,256 L458,208 L502,226 L562,156" stroke="#4A6B5D" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="562" cy="156" r="9" fill="#D4943A"/>
+          
+    <g id="amrit_cu" class="anim-char" transform="translate(360.0,480.0) scale(1.9,1.9)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#4A6B5D"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#365045" opacity="0.38"/>
+      
+        <polygon points="-18,58 0,88 18,58" fill="#F4EFE6"/>
+        <path d="M-20,58 L0,90 L20,58" fill="none" stroke="#365045" stroke-width="3.5"/>
+        <line x1="0" y1="90" x2="0" y2="230" stroke="#365045" stroke-width="2" opacity="0.35"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-6 C-33,-26 -20,-44 2,-43 C18,-42 32,-32 30,-8 C24,-19 14,-27 -2,-25 C-14,-24 -22,-16 -29,-6 Z" fill="#1F242D"/>
+        <path d="M-16,-36 Q2,-45 18,-34" stroke="#3B4554" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-17,-20 Q-10,-25 -4,-20" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-20 Q10,-25 17,-20" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-9,12 Q0,23 9,12 Z" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="#8A4A36"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-72,140 -36,158 L10,152" stroke="#365045" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q78,136 52,156 L22,152" stroke="#4A6B5D" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <rect x="-18" y="94" width="122" height="84" rx="10" fill="#1B2432" stroke="#D4943A" stroke-width="4"/>
+        <rect x="-8" y="104" width="102" height="64" rx="5" fill="#F4EFE6"/>
+        <line x1="6" y1="120" x2="72" y2="120" stroke="#1B2432" stroke-width="5" stroke-linecap="round"/>
+        <path d="M8,154 L32,138 L54,146 L82,124" stroke="#4A6B5D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="82" cy="124" r="5" fill="#D4943A"/>
+        <ellipse cx="14" cy="154" rx="11" ry="8" fill="#C99670"/>
+        <ellipse cx="48" cy="154" rx="11" ry="8" fill="#C99670"/>
+        
+    </g>
+    
+          <rect x="0" y="970" width="720" height="310" fill="#775436"/>
+          <rect x="0" y="964" width="720" height="12" fill="#9A714C"/>
+        </svg>
+        </div>
+              </div>
+              <div class="py-wm py-wm--light" data-layout-ignore="true"><span class="py-wm-dot">◆</span> Pythonist</div>
+            </section>
+            
+            <section id="s4_client_praises" class="clip py-scene py-day" data-start="19.418" data-duration="4.133" data-track-index="0">
+              <div class="py-day-frame">
+                <div class="py-cam" id="s4_client_praises_cam" data-layout-allow-overflow="true">
+        <svg viewBox="0 0 720 1280" width="720" height="1280" xmlns="http://www.w3.org/2000/svg">
+          
+    <defs>
+      <linearGradient id="amberLampGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F7DC9F" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#D4943A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#D4943A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="laptopGlow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F2C166" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#F2C166" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9D8E4"/>
+        <stop offset="100%" stop-color="#F2ECE2"/>
+      </linearGradient>
+    </defs>
+    
+          <rect width="720" height="1280" fill="#EAE0D0"/>
+          <rect x="0" y="736" width="720" height="544" fill="#243447"/>
+          <rect x="0" y="730" width="720" height="6" fill="#D4943A"/>
+          <g transform="translate(502, 114)">
+            <path d="M0,84 A84,84 0 0,1 168,84 L168,224 L0,224 Z" fill="url(#skyDay)" stroke="#775436" stroke-width="8"/>
+            <line x1="84" y1="0" x2="84" y2="224" stroke="#775436" stroke-width="5"/>
+            <line x1="0" y1="126" x2="168" y2="126" stroke="#775436" stroke-width="5"/>
+          </g>
+          <g transform="translate(46, 146)">
+            <rect width="268" height="190" rx="10" fill="#F9F6F0" stroke="#2B3E54" stroke-width="7"/>
+            <line x1="26" y1="42" x2="180" y2="42" stroke="#1B2432" stroke-width="7" stroke-linecap="round"/>
+            <line x1="26" y1="68" x2="136" y2="68" stroke="#9AA3AE" stroke-width="5" stroke-linecap="round"/>
+            <rect x="28" y="106" width="36" height="54" rx="4" fill="#2B3E54"/>
+            <rect x="78" y="122" width="36" height="38" rx="4" fill="#D4943A"/>
+            <rect x="128" y="92" width="36" height="68" rx="4" fill="#4A6B5D"/>
+            <circle cx="216" cy="126" r="26" fill="none" stroke="#B85D43" stroke-width="9" stroke-dasharray="104 60"/>
+          </g>
+          
+    <g transform="translate(406,190)">
+      <circle cx="0" cy="0" r="46" fill="#F4EFE6" stroke="#1B2432" stroke-width="4.5"/>
+      <circle cx="0" cy="0" r="41" fill="none" stroke="#D4943A" stroke-width="1.2" opacity="0.6"/>
+      <line x1="0" y1="-40" x2="0" y2="-34" stroke="#1B2432" stroke-width="2.4" transform="rotate(0)"/><line x1="0" y1="-40" x2="0" y2="-34" stroke="#1B2432" stroke-width="2.4" transform="rotate(90)"/><line x1="0" y1="-40" x2="0" y2="-34" stroke="#1B2432" stroke-width="2.4" transform="rotate(180)"/><line x1="0" y1="-40" x2="0" y2="-34" stroke="#1B2432" stroke-width="2.4" transform="rotate(270)"/>
+      <line x1="0" y1="2" x2="0" y2="-21.16" stroke="#1B2432" stroke-width="4" stroke-linecap="round" transform="rotate(322.0)"/>
+      <line x1="0" y1="3" x2="0" y2="-31.28" stroke="#D4943A" stroke-width="2.6" stroke-linecap="round" transform="rotate(180.0)"/>
+      <circle cx="0" cy="0" r="3.5" fill="#1B2432"/>
+    </g>
+    
+          
+    <g>
+      
+      <line x1="360" y1="0" x2="360" y2="336" stroke="#121822" stroke-width="2.8"/>
+      <path d="M324,360 C324,334 396,334 396,360 Z" fill="#1B2432"/>
+      <rect x="322" y="358" width="76" height="4" rx="2" fill="#D4943A"/>
+      <ellipse id="lamp_bulb" class="anim-lamp-bulb" cx="360" cy="363" rx="20" ry="5" fill="#F8E2B4" opacity="0.92"/>
+    </g>
+    
+          
+            <g stroke="#D4943A" stroke-width="4" stroke-linecap="round" opacity="0.88">
+              <line x1="330" y1="418" x2="314" y2="390"/>
+              <line x1="360" y1="406" x2="360" y2="374"/>
+              <line x1="390" y1="418" x2="406" y2="390"/>
+            </g>
+            
+          
+    <g id="prakash_side" class="anim-char" transform="translate(146.0,566.0) scale(1.02,1.02)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#2B3E54"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#1D2B3B" opacity="0.38"/>
+      
+        <polygon points="-24,60 0,126 24,60" fill="#F4EFE6"/>
+        <polygon points="-5,74 5,74 7,124 0,134 -7,124" fill="#D4943A"/>
+        <polygon points="-24,60 -34,104 -14,126 0,126" fill="#1D2B3B"/>
+        <polygon points="24,60 34,104 14,126 0,126" fill="#1D2B3B"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-8 C-30,-30 -16,-42 4,-41 C24,-40 31,-26 29,-6 C23,-20 12,-25 -6,-23 C-18,-22 -24,-15 -29,-8 Z" fill="#1F242D"/>
+        <path d="M-29,-6 L-24,-14 L-23,-4 Z" fill="#A9B1BC"/>
+        <path d="M29,-6 L24,-14 L23,-4 Z" fill="#A9B1BC"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-18,-18 L-4,-13" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-13 L18,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-10,16 L10,16" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+        <g stroke="#1B2432" stroke-width="2.4" fill="rgba(244,239,230,0.16)">
+          <rect x="-22" y="-12" width="19" height="12" rx="3"/>
+          <rect x="3" y="-12" width="19" height="12" rx="3"/>
+          <line x1="-3" y1="-6" x2="3" y2="-6"/>
+        </g>
+        
+      </g>
+      
+        <path d="M-52,92 Q-68,136 -16,148 L36,144" stroke="#1D2B3B" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q68,136 16,152 L-34,146" stroke="#2B3E54" stroke-width="23" stroke-linecap="round" fill="none"/>
+        
+    </g>
+    
+    <g id="amrit_praised" class="anim-char" transform="translate(356.0,540.0) scale(1.1,1.1)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#4A6B5D"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#365045" opacity="0.38"/>
+      
+        <polygon points="-18,58 0,88 18,58" fill="#F4EFE6"/>
+        <path d="M-20,58 L0,90 L20,58" fill="none" stroke="#365045" stroke-width="3.5"/>
+        <line x1="0" y1="90" x2="0" y2="230" stroke="#365045" stroke-width="2" opacity="0.35"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-6 C-33,-26 -20,-44 2,-43 C18,-42 32,-32 30,-8 C24,-19 14,-27 -2,-25 C-14,-24 -22,-16 -29,-6 Z" fill="#1F242D"/>
+        <path d="M-16,-36 Q2,-45 18,-34" stroke="#3B4554" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-17,-18 Q-10,-23 -4,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-18 Q10,-23 17,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-10,13 Q0,22 10,13" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-72,140 -36,158 L10,152" stroke="#365045" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q78,136 52,156 L22,152" stroke="#4A6B5D" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <rect x="-18" y="94" width="122" height="84" rx="10" fill="#1B2432" stroke="#D4943A" stroke-width="4"/>
+        <rect x="-8" y="104" width="102" height="64" rx="5" fill="#F4EFE6"/>
+        <line x1="6" y1="120" x2="72" y2="120" stroke="#1B2432" stroke-width="5" stroke-linecap="round"/>
+        <path d="M8,154 L32,138 L54,146 L82,124" stroke="#4A6B5D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="82" cy="124" r="5" fill="#D4943A"/>
+        <ellipse cx="14" cy="154" rx="11" ry="8" fill="#C99670"/>
+        <ellipse cx="48" cy="154" rx="11" ry="8" fill="#C99670"/>
+        
+    </g>
+    
+    <g id="meera_happy" class="anim-char" transform="translate(574.0,554.0) scale(-1.06,1.06)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#B85D43"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#924631" opacity="0.38"/>
+      
+        <path d="M-20,60 Q0,88 20,60 Z" fill="#F4EFE6"/>
+        <path d="M-24,60 L-16,134 L0,116 L16,134 L24,60" fill="none" stroke="#924631" stroke-width="4"/>
+        <circle cx="-28" cy="10" r="3.5" fill="#F2C166"/>
+        <circle cx="28" cy="10" r="3.5" fill="#F2C166"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        <circle cx="-27" cy="10" r="15" fill="#1F242D"/>
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-2 C-31,-28 -16,-42 2,-42 C22,-42 30,-26 29,-2 C22,-18 10,-25 -4,-23 C-18,-21 -24,-12 -29,-2 Z" fill="#1F242D"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-17,-18 Q-10,-23 -4,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-18 Q10,-23 17,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-10,13 Q0,22 10,13" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-72,148 -46,192" stroke="#924631" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q90,98 118,56" stroke="#B85D43" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <circle cx="122" cy="50" r="11" fill="#C99670"/>
+        
+    </g>
+    
+          <polygon points="34,784 686,784 720,860 0,860" fill="#9A714C"/>
+          <rect x="0" y="860" width="720" height="420" fill="#775436"/>
+          <rect x="116" y="796" width="112" height="16" rx="3" fill="#F4EFE6"/>
+          <rect x="492" y="798" width="110" height="15" rx="3" fill="#1B2432"/>
+        </svg>
+        </div>
+              </div>
+              <div class="py-wm py-wm--light" data-layout-ignore="true"><span class="py-wm-dot">◆</span> Pythonist</div>
+            </section>
+            
+            <section id="s5_split_top" class="clip py-scene py-split" data-start="23.551" data-duration="2.304" data-track-index="0">
+              <div class="py-wm py-wm--light" data-layout-ignore="true"><span class="py-wm-dot">◆</span> Pythonist</div>
+              <div class="py-split-panel py-split-panel--active" id="s5_split_top_top"><div class="py-panel-chip">Amrit · Took the Spotlight</div><div class="py-cam" id="s5_split_top_top_cam" data-layout-allow-overflow="true">
+        <svg viewBox="0 0 656 380" width="656" height="380" xmlns="http://www.w3.org/2000/svg">
+          
+    <defs>
+      <linearGradient id="amberLampGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F7DC9F" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#D4943A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#D4943A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="laptopGlow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F2C166" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#F2C166" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9D8E4"/>
+        <stop offset="100%" stop-color="#F2ECE2"/>
+      </linearGradient>
+    </defs>
+    
+          <rect width="656" height="380" fill="#EAE0D0"/>
+          <rect x="0" y="286" width="656" height="94" fill="#243447"/>
+          <rect x="0" y="281" width="656" height="5" fill="#D4943A"/>
+          
+    <g id="sp_amrit" class="anim-char" transform="translate(238.0,148.0) scale(1.16,1.16)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#4A6B5D"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#365045" opacity="0.38"/>
+      
+        <polygon points="-18,58 0,88 18,58" fill="#F4EFE6"/>
+        <path d="M-20,58 L0,90 L20,58" fill="none" stroke="#365045" stroke-width="3.5"/>
+        <line x1="0" y1="90" x2="0" y2="230" stroke="#365045" stroke-width="2" opacity="0.35"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-6 C-33,-26 -20,-44 2,-43 C18,-42 32,-32 30,-8 C24,-19 14,-27 -2,-25 C-14,-24 -22,-16 -29,-6 Z" fill="#1F242D"/>
+        <path d="M-16,-36 Q2,-45 18,-34" stroke="#3B4554" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-17,-18 Q-10,-23 -4,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-18 Q10,-23 17,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-10,13 Q0,22 10,13" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-72,140 -36,158 L10,152" stroke="#365045" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q78,136 52,156 L22,152" stroke="#4A6B5D" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <rect x="-18" y="94" width="122" height="84" rx="10" fill="#1B2432" stroke="#D4943A" stroke-width="4"/>
+        <rect x="-8" y="104" width="102" height="64" rx="5" fill="#F4EFE6"/>
+        <line x1="6" y1="120" x2="72" y2="120" stroke="#1B2432" stroke-width="5" stroke-linecap="round"/>
+        <path d="M8,154 L32,138 L54,146 L82,124" stroke="#4A6B5D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="82" cy="124" r="5" fill="#D4943A"/>
+        <ellipse cx="14" cy="154" rx="11" ry="8" fill="#C99670"/>
+        <ellipse cx="48" cy="154" rx="11" ry="8" fill="#C99670"/>
+        
+    </g>
+    
+    <g id="sp_meera" class="anim-char" transform="translate(472.0,156.0) scale(-1.12,1.12)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#B85D43"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#924631" opacity="0.38"/>
+      
+        <path d="M-20,60 Q0,88 20,60 Z" fill="#F4EFE6"/>
+        <path d="M-24,60 L-16,134 L0,116 L16,134 L24,60" fill="none" stroke="#924631" stroke-width="4"/>
+        <circle cx="-28" cy="10" r="3.5" fill="#F2C166"/>
+        <circle cx="28" cy="10" r="3.5" fill="#F2C166"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        <circle cx="-27" cy="10" r="15" fill="#1F242D"/>
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-2 C-31,-28 -16,-42 2,-42 C22,-42 30,-26 29,-2 C22,-18 10,-25 -4,-23 C-18,-21 -24,-12 -29,-2 Z" fill="#1F242D"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-17,-18 Q-10,-23 -4,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-18 Q10,-23 17,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-10,13 Q0,22 10,13" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-66,152 -52,208" stroke="#924631" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q66,152 52,208" stroke="#B85D43" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <circle cx="-52" cy="214" r="10" fill="#C99670"/>
+        <circle cx="52" cy="214" r="10" fill="#C99670"/>
+        
+    </g>
+    
+          
+        </svg>
+        </div></div>
+              <div class="py-split-panel py-split-panel--dim" id="s5_split_top_bot"><div class="py-panel-chip">Prakash · Felt Threatened</div><div class="py-cam" id="s5_split_top_bot_cam" data-layout-allow-overflow="true">
+        <svg viewBox="0 0 656 380" width="656" height="380" xmlns="http://www.w3.org/2000/svg">
+          
+    <defs>
+      <linearGradient id="amberLampGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F7DC9F" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#D4943A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#D4943A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="laptopGlow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F2C166" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#F2C166" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9D8E4"/>
+        <stop offset="100%" stop-color="#F2ECE2"/>
+      </linearGradient>
+    </defs>
+    
+          <rect width="656" height="380" fill="#D9CFC1"/>
+          <rect x="0" y="286" width="656" height="94" fill="#1B2432"/>
+          <rect x="0" y="281" width="656" height="5" fill="#D4943A"/>
+          
+    <g id="sp_prakash" class="anim-char" transform="translate(332.0,144.0) scale(1.22,1.22)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#2B3E54"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#1D2B3B" opacity="0.38"/>
+      
+        <polygon points="-24,60 0,126 24,60" fill="#F4EFE6"/>
+        <polygon points="-5,74 5,74 7,124 0,134 -7,124" fill="#D4943A"/>
+        <polygon points="-24,60 -34,104 -14,126 0,126" fill="#1D2B3B"/>
+        <polygon points="24,60 34,104 14,126 0,126" fill="#1D2B3B"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-8 C-30,-30 -16,-42 4,-41 C24,-40 31,-26 29,-6 C23,-20 12,-25 -6,-23 C-18,-22 -24,-15 -29,-8 Z" fill="#1F242D"/>
+        <path d="M-29,-6 L-24,-14 L-23,-4 Z" fill="#A9B1BC"/>
+        <path d="M29,-6 L24,-14 L23,-4 Z" fill="#A9B1BC"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-18,-18 L-4,-13" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-13 L18,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-10,16 L10,16" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+        <g stroke="#1B2432" stroke-width="2.4" fill="rgba(244,239,230,0.16)">
+          <rect x="-22" y="-12" width="19" height="12" rx="3"/>
+          <rect x="3" y="-12" width="19" height="12" rx="3"/>
+          <line x1="-3" y1="-6" x2="3" y2="-6"/>
+        </g>
+        
+      </g>
+      
+        <path d="M-52,92 Q-68,136 -16,148 L36,144" stroke="#1D2B3B" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q68,136 16,152 L-34,146" stroke="#2B3E54" stroke-width="23" stroke-linecap="round" fill="none"/>
+        
+    </g>
+    
+          <rect width="656" height="380" fill="rgba(18,24,34,0.14)"/>
+        </svg>
+        </div></div>
+            </section>
+            
+            <section id="s6_split_bottom" class="clip py-scene py-split" data-start="25.855" data-duration="3.42" data-track-index="0">
+              <div class="py-wm py-wm--light" data-layout-ignore="true"><span class="py-wm-dot">◆</span> Pythonist</div>
+              <div class="py-split-panel py-split-panel--dim" id="s6_split_bottom_top"><div class="py-panel-chip">Amrit · Took the Spotlight</div><div class="py-cam" id="s6_split_bottom_top_cam" data-layout-allow-overflow="true">
+        <svg viewBox="0 0 656 380" width="656" height="380" xmlns="http://www.w3.org/2000/svg">
+          
+    <defs>
+      <linearGradient id="amberLampGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F7DC9F" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#D4943A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#D4943A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="laptopGlow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F2C166" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#F2C166" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9D8E4"/>
+        <stop offset="100%" stop-color="#F2ECE2"/>
+      </linearGradient>
+    </defs>
+    
+          <rect width="656" height="380" fill="#EAE0D0"/>
+          <rect x="0" y="286" width="656" height="94" fill="#243447"/>
+          <rect x="0" y="281" width="656" height="5" fill="#D4943A"/>
+          
+    <g id="sp_amrit2" class="anim-char" transform="translate(238.0,148.0) scale(1.16,1.16)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#4A6B5D"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#365045" opacity="0.38"/>
+      
+        <polygon points="-18,58 0,88 18,58" fill="#F4EFE6"/>
+        <path d="M-20,58 L0,90 L20,58" fill="none" stroke="#365045" stroke-width="3.5"/>
+        <line x1="0" y1="90" x2="0" y2="230" stroke="#365045" stroke-width="2" opacity="0.35"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-6 C-33,-26 -20,-44 2,-43 C18,-42 32,-32 30,-8 C24,-19 14,-27 -2,-25 C-14,-24 -22,-16 -29,-6 Z" fill="#1F242D"/>
+        <path d="M-16,-36 Q2,-45 18,-34" stroke="#3B4554" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-17,-18 Q-10,-23 -4,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-18 Q10,-23 17,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-10,13 Q0,22 10,13" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-72,140 -36,158 L10,152" stroke="#365045" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q78,136 52,156 L22,152" stroke="#4A6B5D" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <rect x="-18" y="94" width="122" height="84" rx="10" fill="#1B2432" stroke="#D4943A" stroke-width="4"/>
+        <rect x="-8" y="104" width="102" height="64" rx="5" fill="#F4EFE6"/>
+        <line x1="6" y1="120" x2="72" y2="120" stroke="#1B2432" stroke-width="5" stroke-linecap="round"/>
+        <path d="M8,154 L32,138 L54,146 L82,124" stroke="#4A6B5D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="82" cy="124" r="5" fill="#D4943A"/>
+        <ellipse cx="14" cy="154" rx="11" ry="8" fill="#C99670"/>
+        <ellipse cx="48" cy="154" rx="11" ry="8" fill="#C99670"/>
+        
+    </g>
+    
+    <g id="sp_meera2" class="anim-char" transform="translate(472.0,156.0) scale(-1.12,1.12)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#B85D43"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#924631" opacity="0.38"/>
+      
+        <path d="M-20,60 Q0,88 20,60 Z" fill="#F4EFE6"/>
+        <path d="M-24,60 L-16,134 L0,116 L16,134 L24,60" fill="none" stroke="#924631" stroke-width="4"/>
+        <circle cx="-28" cy="10" r="3.5" fill="#F2C166"/>
+        <circle cx="28" cy="10" r="3.5" fill="#F2C166"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        <circle cx="-27" cy="10" r="15" fill="#1F242D"/>
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-2 C-31,-28 -16,-42 2,-42 C22,-42 30,-26 29,-2 C22,-18 10,-25 -4,-23 C-18,-21 -24,-12 -29,-2 Z" fill="#1F242D"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-17,-18 Q-10,-23 -4,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-18 Q10,-23 17,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-10,13 Q0,22 10,13" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-66,152 -52,208" stroke="#924631" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q66,152 52,208" stroke="#B85D43" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <circle cx="-52" cy="214" r="10" fill="#C99670"/>
+        <circle cx="52" cy="214" r="10" fill="#C99670"/>
+        
+    </g>
+    
+          
+        </svg>
+        </div></div>
+              <div class="py-split-panel py-split-panel--active" id="s6_split_bottom_bot"><div class="py-panel-chip">Prakash · Felt Threatened</div><div class="py-cam" id="s6_split_bottom_bot_cam" data-layout-allow-overflow="true">
+        <svg viewBox="0 0 656 380" width="656" height="380" xmlns="http://www.w3.org/2000/svg">
+          
+    <defs>
+      <linearGradient id="amberLampGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F7DC9F" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#D4943A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#D4943A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="laptopGlow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F2C166" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#F2C166" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9D8E4"/>
+        <stop offset="100%" stop-color="#F2ECE2"/>
+      </linearGradient>
+    </defs>
+    
+          <rect width="656" height="380" fill="#D9CFC1"/>
+          <rect x="0" y="286" width="656" height="94" fill="#1B2432"/>
+          <rect x="0" y="281" width="656" height="5" fill="#D4943A"/>
+          
+    <g id="sp_prakash2" class="anim-char" transform="translate(332.0,144.0) scale(1.22,1.22)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#2B3E54"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#1D2B3B" opacity="0.38"/>
+      
+        <polygon points="-24,60 0,126 24,60" fill="#F4EFE6"/>
+        <polygon points="-5,74 5,74 7,124 0,134 -7,124" fill="#D4943A"/>
+        <polygon points="-24,60 -34,104 -14,126 0,126" fill="#1D2B3B"/>
+        <polygon points="24,60 34,104 14,126 0,126" fill="#1D2B3B"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-8 C-30,-30 -16,-42 4,-41 C24,-40 31,-26 29,-6 C23,-20 12,-25 -6,-23 C-18,-22 -24,-15 -29,-8 Z" fill="#1F242D"/>
+        <path d="M-29,-6 L-24,-14 L-23,-4 Z" fill="#A9B1BC"/>
+        <path d="M29,-6 L24,-14 L23,-4 Z" fill="#A9B1BC"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-18,-18 L-4,-13" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-13 L18,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-10,16 L10,16" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+        <g stroke="#1B2432" stroke-width="2.4" fill="rgba(244,239,230,0.16)">
+          <rect x="-22" y="-12" width="19" height="12" rx="3"/>
+          <rect x="3" y="-12" width="19" height="12" rx="3"/>
+          <line x1="-3" y1="-6" x2="3" y2="-6"/>
+        </g>
+        
+      </g>
+      
+        <path d="M-52,92 Q-68,136 -16,148 L36,144" stroke="#1D2B3B" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q68,136 16,152 L-34,146" stroke="#2B3E54" stroke-width="23" stroke-linecap="round" fill="none"/>
+        
+    </g>
+    
+          <rect width="656" height="380" fill="rgba(18,24,34,0.14)"/>
+        </svg>
+        </div></div>
+            </section>
+            
+            <section id="s7_consequence" class="clip py-scene py-day" data-start="29.275" data-duration="3.871" data-track-index="0">
+              <div class="py-day-frame">
+                <div class="py-cam" id="s7_consequence_cam" data-layout-allow-overflow="true">
+        <svg viewBox="0 0 720 1280" width="720" height="1280" xmlns="http://www.w3.org/2000/svg">
+          
+    <defs>
+      <linearGradient id="amberLampGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F7DC9F" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#D4943A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#D4943A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="laptopGlow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F2C166" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#F2C166" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9D8E4"/>
+        <stop offset="100%" stop-color="#F2ECE2"/>
+      </linearGradient>
+    </defs>
+    
+          <rect width="720" height="1280" fill="#DFD8CE"/>
+          <rect x="0" y="830" width="720" height="450" fill="#243447"/>
+          <rect x="0" y="824" width="720" height="6" fill="#D4943A"/>
+          <g transform="translate(82, 142)">
+            <rect width="246" height="190" rx="10" fill="#F9F6F0" stroke="#2B3E54" stroke-width="6"/>
+            <rect x="26" y="28" width="146" height="14" rx="4" fill="#1B2432"/>
+            <rect x="26" y="68" width="16" height="16" rx="4" fill="#D4943A"/>
+            <rect x="54" y="71" width="134" height="10" rx="3" fill="#7D8694"/>
+            <rect x="26" y="104" width="16" height="16" rx="4" fill="#D4943A"/>
+            <rect x="54" y="107" width="116" height="10" rx="3" fill="#7D8694"/>
+            <rect x="26" y="140" width="16" height="16" rx="4" fill="#B85D43"/>
+            <rect x="54" y="143" width="88" height="10" rx="3" fill="#B85D43" opacity="0.55"/>
+          </g>
+          
+    <g transform="translate(556,214)">
+      <circle cx="0" cy="0" r="50" fill="#F4EFE6" stroke="#1B2432" stroke-width="4.5"/>
+      <circle cx="0" cy="0" r="45" fill="none" stroke="#D4943A" stroke-width="1.2" opacity="0.6"/>
+      <line x1="0" y1="-44" x2="0" y2="-38" stroke="#1B2432" stroke-width="2.4" transform="rotate(0)"/><line x1="0" y1="-44" x2="0" y2="-38" stroke="#1B2432" stroke-width="2.4" transform="rotate(90)"/><line x1="0" y1="-44" x2="0" y2="-38" stroke="#1B2432" stroke-width="2.4" transform="rotate(180)"/><line x1="0" y1="-44" x2="0" y2="-38" stroke="#1B2432" stroke-width="2.4" transform="rotate(270)"/>
+      <line x1="0" y1="2" x2="0" y2="-23.0" stroke="#1B2432" stroke-width="4" stroke-linecap="round" transform="rotate(150.0)"/>
+      <line x1="0" y1="3" x2="0" y2="-34.0" stroke="#D4943A" stroke-width="2.6" stroke-linecap="round" transform="rotate(0.0)"/>
+      <circle cx="0" cy="0" r="3.5" fill="#1B2432"/>
+    </g>
+    
+          
+    <g id="amrit_sad" class="anim-char" transform="translate(360.0,496.0) scale(1.82,1.82)">
+      <path d="M-60,234 L-54,90 C-54,66 -32,58 0,58 C32,58 54,66 54,90 L60,234 Z" fill="#4A6B5D"/>
+      <path d="M-54,90 C-54,66 -32,58 -12,58 L-16,234 L-60,234 Z" fill="#365045" opacity="0.38"/>
+      
+        <polygon points="-18,58 0,88 18,58" fill="#F4EFE6"/>
+        <path d="M-20,58 L0,90 L20,58" fill="none" stroke="#365045" stroke-width="3.5"/>
+        <line x1="0" y1="90" x2="0" y2="230" stroke="#365045" stroke-width="2" opacity="0.35"/>
+        
+      <rect x="-12" y="30" width="24" height="34" rx="10" fill="#AE7B57"/>
+      <rect x="-10" y="26" width="20" height="30" rx="8" fill="#C99670"/>
+      <g class="anim-head" transform="translate(0, 0)">
+        
+        <ellipse cx="-29" cy="0" rx="5.5" ry="8.5" fill="#AE7B57"/>
+        <ellipse cx="29" cy="0" rx="5.5" ry="8.5" fill="#C99670"/>
+        <path d="M-28,-8 C-28,-28 -16,-36 0,-36 C16,-36 28,-28 28,-8 C28,14 16,32 0,34 C-16,32 -28,14 -28,-8 Z" fill="#C99670"/>
+        <path d="M-28,-8 C-28,14 -16,32 0,34 L0,-36 C-16,-36 -28,-28 -28,-8 Z" fill="#AE7B57" opacity="0.14"/>
+        
+        <path d="M-29,-6 C-33,-26 -20,-44 2,-43 C18,-42 32,-32 30,-8 C24,-19 14,-27 -2,-25 C-14,-24 -22,-16 -29,-6 Z" fill="#1F242D"/>
+        <path d="M-16,-36 Q2,-45 18,-34" stroke="#3B4554" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+        
+        <g class="anim-eyes">
+          <ellipse cx="-11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <ellipse cx="11" cy="-6" rx="4.4" ry="3.4" fill="#FAF8F4"/>
+          <circle cx="-10" cy="-6" r="2.4" fill="#1B2432"/>
+          <circle cx="12" cy="-6" r="2.4" fill="#1B2432"/>
+        </g>
+        <path d="M-18,-14 Q-11,-20 -4,-18" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M4,-18 Q11,-20 18,-14" stroke="#1F242D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M0,-6 L-2,7 L4,8" stroke="#7A523B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M-9,18 Q0,13 9,18" stroke="#6B3C2B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        
+      </g>
+      
+        <path d="M-52,92 Q-68,136 -16,148 L36,144" stroke="#365045" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M52,92 Q68,136 16,152 L-34,146" stroke="#4A6B5D" stroke-width="23" stroke-linecap="round" fill="none"/>
+        
+    </g>
+    
+          <rect x="0" y="968" width="720" height="312" fill="#775436"/>
+          <rect x="0" y="962" width="720" height="12" fill="#9A714C"/>
+          <rect x="242" y="982" width="236" height="140" rx="8" fill="#F9F6F0" transform="rotate(-3 360 1052)"/>
+          <line x1="274" y1="1014" x2="430" y2="1006" stroke="#1B2432" stroke-width="6" stroke-linecap="round"/>
+          <line x1="278" y1="1044" x2="412" y2="1036" stroke="#9AA3AE" stroke-width="5" stroke-linecap="round"/>
+          <line x1="282" y1="1074" x2="394" y2="1066" stroke="#9AA3AE" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        </div>
+              </div>
+              <div class="py-wm py-wm--light" data-layout-ignore="true"><span class="py-wm-dot">◆</span> Pythonist</div>
+            </section>
+            
+            <section id="s8_chapter" class="clip py-scene py-dark" data-start="33.146" data-duration="4.478" data-track-index="0">
+              <div class="py-arch-frame"></div>
+              <div class="py-wm py-wm--indigo" data-layout-ignore="true"><span class="py-wm-dot">◆</span> Pythonist</div>
+              <div class="py-chapter-card" id="s8_chapter_card">
+                <div class="py-diamond-rule"><span>◆</span></div>
+                <div class="py-eyebrow">LAW 01</div>
+                <h1 class="py-chapter-title">NEVER OUTSHINE THE MASTER</h1>
+                
+                <div class="py-diamond-rule"><span>◆</span></div>
+                <div class="py-chapter-source">The 48 Laws of Power</div>
+                <div class="py-chapter-author">ROBERT GREENE</div>
+              </div>
+            </section>
+            
+            <section id="s9_diagram" class="clip py-scene py-dark" data-start="37.624" data-duration="5.538" data-track-index="0">
+              <div class="py-arch-frame"></div>
+              <div class="py-wm py-wm--indigo" data-layout-ignore="true"><span class="py-wm-dot">◆</span> Pythonist</div>
+              <div class="py-top-meta" data-layout-ignore="true">LAW 01 · ROBERT GREENE · THE 48 LAWS OF POWER</div>
+              <div class="py-diagram-wrap" id="s9_diagram_wrap">
+                
+    <svg class="py-diagram-svg" id="s9_diagram_svg" viewBox="0 0 560 340" width="780" height="474" fill="none">
+      <g class="anim-diag-orbit" transform-origin="280 170">
+        <circle cx="280" cy="170" r="136" stroke="#D4943A" stroke-width="1.6" stroke-dasharray="6 8" opacity="0.55"/>
+        <circle cx="144" cy="170" r="9" fill="#D4943A"/>
+        <circle cx="416" cy="170" r="9" fill="#D4943A"/>
+      </g>
+      <circle cx="280" cy="170" r="90" stroke="#F6F3EC" stroke-width="1.5" opacity="0.28"/>
+      <circle cx="280" cy="170" r="50" fill="#1B2432" stroke="#D4943A" stroke-width="2.6"/>
+      <path d="M254,180 L260,156 L280,168 L300,156 L306,180 Z" stroke="#F2C166" stroke-width="2.8" fill="rgba(212,148,58,0.18)" stroke-linejoin="round"/>
+      <line x1="160" y1="170" x2="222" y2="170" stroke="#D4943A" stroke-width="2" stroke-dasharray="5 5"/>
+      <line x1="338" y1="170" x2="400" y2="170" stroke="#D4943A" stroke-width="2" stroke-dasharray="5 5"/>
+    </svg>
+    
+                <div class="py-callout-stack"><div class="py-callout-card" id="s9_diagram_c1"><span class="py-callout-mark">01</span><span>Make those above you feel comfortably superior</span></div><div class="py-callout-card" id="s9_diagram_c2"><span class="py-callout-mark">02</span><span>Frame your best ideas as building on theirs</span></div></div>
+              </div>
+            </section>
+            
+            <section id="s10_takeaway" class="clip py-scene py-takeaway" data-start="43.162" data-duration="14.01" data-track-index="0">
+              <div class="py-ivory-border"></div>
+              <div class="py-wm py-wm--light" data-layout-ignore="true"><span class="py-wm-dot">◆</span> Pythonist</div>
+              <div class="py-tk-stage" id="s10_takeaway_stage">
+                <div class="py-tk-intro" id="s10_takeaway_intro"><span id="s10_takeaway_intro_w0" class="py-tk-word">Next</span> <span id="s10_takeaway_intro_w1" class="py-tk-word">time</span> <span id="s10_takeaway_intro_w2" class="py-tk-word">you</span> <span id="s10_takeaway_intro_w3" class="py-tk-word">step</span> <span id="s10_takeaway_intro_w4" class="py-tk-word">into</span> <span id="s10_takeaway_intro_w5" class="py-tk-word">a</span> <span id="s10_takeaway_intro_w6" class="py-tk-word">room,</span> <span id="s10_takeaway_intro_w7" class="py-tk-word">remember</span> <span id="s10_takeaway_intro_w8" class="py-tk-word">three</span> <span id="s10_takeaway_intro_w9" class="py-tk-word">rules.</span></div>
+                <ol class="py-takeaway-list" id="s10_takeaway_list">
+                  <li class="py-takeaway-item" id="s10_takeaway_item1"><span class="py-sq-badge">1</span><span><span id="s10_takeaway_r1_w0" class="py-tk-word">One:</span> <span id="s10_takeaway_r1_w1" class="py-tk-word">share</span> <span id="s10_takeaway_r1_w2" class="py-tk-word">the</span> <span id="s10_takeaway_r1_w3" class="py-tk-word">spotlight.</span></span></li><li class="py-takeaway-item" id="s10_takeaway_item2"><span class="py-sq-badge">2</span><span><span id="s10_takeaway_r2_w0" class="py-tk-word">Two:</span> <span id="s10_takeaway_r2_w1" class="py-tk-word">win</span> <span id="s10_takeaway_r2_w2" class="py-tk-word">trust,</span> <span id="s10_takeaway_r2_w3" class="py-tk-word">not</span> <span id="s10_takeaway_r2_w4" class="py-tk-word">ego</span> <span id="s10_takeaway_r2_w5" class="py-tk-word">battles.</span></span></li><li class="py-takeaway-item" id="s10_takeaway_item3"><span class="py-sq-badge">3</span><span><span id="s10_takeaway_r3_w0" class="py-tk-word">Three:</span> <span id="s10_takeaway_r3_w1" class="py-tk-word">wait</span> <span id="s10_takeaway_r3_w2" class="py-tk-word">for</span> <span id="s10_takeaway_r3_w3" class="py-tk-word">your</span> <span id="s10_takeaway_r3_w4" class="py-tk-word">moment.</span></span></li>
+                </ol>
+                <div class="py-thesis-block" id="s10_takeaway_thesis">
+                  <p class="py-thesis"><span id="s10_takeaway_th_w0" class="py-tk-word">True</span> <span id="s10_takeaway_th_w1" class="py-tk-word">power</span> <span id="s10_takeaway_th_w2" class="py-tk-word">isn&#x27;t</span> <span id="s10_takeaway_th_w3" class="py-tk-word">proving</span> <span id="s10_takeaway_th_w4" class="py-tk-word">you&#x27;re</span> <span id="s10_takeaway_th_w5" class="py-tk-word">the</span> <span id="s10_takeaway_th_w6" class="py-tk-word">brightest.</span> <span id="s10_takeaway_th_w7" class="py-tk-word">It&#x27;s</span> <span id="s10_takeaway_th_w8" class="py-tk-word">knowing</span> <span id="s10_takeaway_th_w9" class="py-tk-word">when</span> <span id="s10_takeaway_th_w10" class="py-tk-word">to</span> <span id="s10_takeaway_th_w11" class="py-tk-word">let</span> <span id="s10_takeaway_th_w12" class="py-tk-word">others</span> <span id="s10_takeaway_th_w13" class="py-tk-word">shine.</span></p>
+                  <div class="py-follow-cta" id="s10_takeaway_cta">Follow for Law 2</div>
+                  <div class="py-signoff"><span class="py-wm-dot">◆</span> Pythonist · LAW 01</div>
+                </div>
+              </div>
+            </section>
+            
+      
+                <div id="cap_01_0" class="clip py-cap-wrap py-cap-hero" data-start="0.05" data-duration="2.28" data-track-index="1">
+                  <div class="py-cap-line py-cap-hero"><span id="cap_01_0_w0" class="py-w">Ever</span> <span id="cap_01_0_w1" class="py-w">notice</span> <span id="cap_01_0_w2" class="py-w">how</span> <span id="cap_01_0_w3" class="py-w">doing</span> <span id="cap_01_0_w4" class="py-w">the</span> <span id="cap_01_0_w5" class="py-w py-w-hl">best</span> <span id="cap_01_0_w6" class="py-w py-w-hl">work</span></div><div class="py-cap-line py-cap-hero"><span id="cap_01_0_w7" class="py-w">in</span> <span id="cap_01_0_w8" class="py-w">the</span> <span id="cap_01_0_w9" class="py-w">room</span> <span id="cap_01_0_w10" class="py-w">can</span> <span id="cap_01_0_w11" class="py-w">quietly</span></div>
+                </div>
+                
+                <div id="cap_01_1" class="clip py-cap-wrap" data-start="2.33" data-duration="1.299" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_01_1_w0" class="py-w">ruin</span> <span id="cap_01_1_w1" class="py-w">your</span> <span id="cap_01_1_w2" class="py-w">career?</span></div>
+                </div>
+                
+                <div id="cap_02_0" class="clip py-cap-wrap" data-start="3.729" data-duration="2.4" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_02_0_w0" class="py-w">Because</span> <span id="cap_02_0_w1" class="py-w">when</span> <span id="cap_02_0_w2" class="py-w">you</span> <span id="cap_02_0_w3" class="py-w">make</span> <span id="cap_02_0_w4" class="py-w">your</span> <span id="cap_02_0_w5" class="py-w">boss</span></div><div class="py-cap-line"><span id="cap_02_0_w6" class="py-w">look</span> <span id="cap_02_0_w7" class="py-w">small</span> <span id="cap_02_0_w8" class="py-w">in</span> <span id="cap_02_0_w9" class="py-w">public,</span></div>
+                </div>
+                
+                <div id="cap_02_1" class="clip py-cap-wrap" data-start="6.129" data-duration="1.563" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_02_1_w0" class="py-w">talent</span> <span id="cap_02_1_w1" class="py-w">stops</span> <span id="cap_02_1_w2" class="py-w py-w-hl">protecting</span> <span id="cap_02_1_w3" class="py-w">you.</span></div>
+                </div>
+                
+                <div id="cap_03_0" class="clip py-cap-wrap" data-start="7.731" data-duration="2.946" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_03_0_w0" class="py-w">Look</span> <span id="cap_03_0_w1" class="py-w">at</span> <span id="cap_03_0_w2" class="py-w">what</span> <span id="cap_03_0_w3" class="py-w">happened</span> <span id="cap_03_0_w4" class="py-w">to</span> <span id="cap_03_0_w5" class="py-w">Amrit</span></div><div class="py-cap-line"><span id="cap_03_0_w6" class="py-w">in</span> <span id="cap_03_0_w7" class="py-w">front</span> <span id="cap_03_0_w8" class="py-w">of</span> <span id="cap_03_0_w9" class="py-w">their</span> <span id="cap_03_0_w10" class="py-w">biggest</span> <span id="cap_03_0_w11" class="py-w">client,</span> <span id="cap_03_0_w12" class="py-w">Meera.</span></div>
+                </div>
+                
+                <div id="cap_04_0" class="clip py-cap-wrap" data-start="10.697" data-duration="3.463" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_04_0_w0" class="py-w">His</span> <span id="cap_04_0_w1" class="py-w">director,</span> <span id="cap_04_0_w2" class="py-w">Prakash,</span> <span id="cap_04_0_w3" class="py-w">pitched</span> <span id="cap_04_0_w4" class="py-w">his</span> <span id="cap_04_0_w5" class="py-w">own</span></div><div class="py-cap-line"><span id="cap_04_0_w6" class="py-w">plan</span> <span id="cap_04_0_w7" class="py-w">—</span> <span id="cap_04_0_w8" class="py-w">and</span> <span id="cap_04_0_w9" class="py-w">the</span> <span id="cap_04_0_w10" class="py-w">room</span> <span id="cap_04_0_w11" class="py-w">went</span> <span id="cap_04_0_w12" class="py-w py-w-hl">cold</span> <span id="cap_04_0_w13" class="py-w">.</span></div>
+                </div>
+                
+                <div id="cap_05_0" class="clip py-cap-wrap" data-start="14.34" data-duration="2.36" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_05_0_w0" class="py-w">Amrit</span> <span id="cap_05_0_w1" class="py-w">couldn&#x27;t</span> <span id="cap_05_0_w2" class="py-w">hold</span> <span id="cap_05_0_w3" class="py-w">back.</span></div><div class="py-cap-line"><span id="cap_05_0_w4" class="py-w">He</span> <span id="cap_05_0_w5" class="py-w">stood</span> <span id="cap_05_0_w6" class="py-w">up</span> <span id="cap_05_0_w7" class="py-w">mid-sentence</span> <span id="cap_05_0_w8" class="py-w">and</span> <span id="cap_05_0_w9" class="py-w">said,</span></div>
+                </div>
+                
+                <div id="cap_05_1" class="clip py-cap-wrap" data-start="16.7" data-duration="2.657" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_05_1_w0" class="py-w">Sir,</span> <span id="cap_05_1_w1" class="py-w">my</span> <span id="cap_05_1_w2" class="py-w">version</span> <span id="cap_05_1_w3" class="py-w">is</span> <span id="cap_05_1_w4" class="py-w">much</span> <span id="cap_05_1_w5" class="py-w py-w-hl">stronger</span> <span id="cap_05_1_w6" class="py-w">.</span></div>
+                </div>
+                
+                <div id="cap_06_0" class="clip py-cap-wrap" data-start="19.418" data-duration="4.093" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_06_0_w0" class="py-w">Meera</span> <span id="cap_06_0_w1" class="py-w py-w-hl">praised</span> <span id="cap_06_0_w2" class="py-w">Amrit</span> <span id="cap_06_0_w3" class="py-w">on</span> <span id="cap_06_0_w4" class="py-w">the</span> <span id="cap_06_0_w5" class="py-w">spot,</span></div><div class="py-cap-line"><span id="cap_06_0_w6" class="py-w">and</span> <span id="cap_06_0_w7" class="py-w">the</span> <span id="cap_06_0_w8" class="py-w">whole</span> <span id="cap_06_0_w9" class="py-w">table</span> <span id="cap_06_0_w10" class="py-w">applauded</span> <span id="cap_06_0_w11" class="py-w">his</span> <span id="cap_06_0_w12" class="py-w">name.</span></div>
+                </div>
+                
+                <div id="cap_07_0" class="clip py-cap-wrap" data-start="23.551" data-duration="2.284" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_07_0_w0" class="py-w">Amrit</span> <span id="cap_07_0_w1" class="py-w">thought</span> <span id="cap_07_0_w2" class="py-w">his</span> <span id="cap_07_0_w3" class="py-w">hard</span> <span id="cap_07_0_w4" class="py-w">work</span></div><div class="py-cap-line"><span id="cap_07_0_w5" class="py-w">had</span> <span id="cap_07_0_w6" class="py-w">finally</span> <span id="cap_07_0_w7" class="py-w">paid</span> <span id="cap_07_0_w8" class="py-w">off.</span></div>
+                </div>
+                
+                <div id="cap_08_0" class="clip py-cap-wrap" data-start="25.855" data-duration="3.241" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_08_0_w0" class="py-w">Yet</span> <span id="cap_08_0_w1" class="py-w">in</span> <span id="cap_08_0_w2" class="py-w">that</span> <span id="cap_08_0_w3" class="py-w">exact</span> <span id="cap_08_0_w4" class="py-w">moment,</span></div><div class="py-cap-line"><span id="cap_08_0_w5" class="py-w">Prakash&#x27;s</span> <span id="cap_08_0_w6" class="py-w">smile</span> <span id="cap_08_0_w7" class="py-w py-w-hl">vanished</span> <span id="cap_08_0_w8" class="py-w">.</span></div>
+                </div>
+                
+                <div id="cap_09_0" class="clip py-cap-wrap" data-start="29.275" data-duration="2.374" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_09_0_w0" class="py-w">A</span> <span id="cap_09_0_w1" class="py-w">month</span> <span id="cap_09_0_w2" class="py-w">later,</span> <span id="cap_09_0_w3" class="py-w">the</span> <span id="cap_09_0_w4" class="py-w">biggest</span> <span id="cap_09_0_w5" class="py-w">project</span></div><div class="py-cap-line"><span id="cap_09_0_w6" class="py-w">arrived</span> <span id="cap_09_0_w7" class="py-w">—</span> <span id="cap_09_0_w8" class="py-w">and</span> <span id="cap_09_0_w9" class="py-w">Amrit&#x27;s</span> <span id="cap_09_0_w10" class="py-w">name</span></div>
+                </div>
+                
+                <div id="cap_09_1" class="clip py-cap-wrap" data-start="31.649" data-duration="1.436" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_09_1_w0" class="py-w">wasn&#x27;t</span> <span id="cap_09_1_w1" class="py-w">even</span> <span id="cap_09_1_w2" class="py-w">on</span> <span id="cap_09_1_w3" class="py-w">the</span> <span id="cap_09_1_w4" class="py-w py-w-hl">leadership</span> <span id="cap_09_1_w5" class="py-w">list.</span></div>
+                </div>
+                
+                <div id="cap_10_0" class="clip py-cap-wrap" data-start="33.146" data-duration="2.924" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_10_0_w0" class="py-w">That</span> <span id="cap_10_0_w1" class="py-w">is</span> <span id="cap_10_0_w2" class="py-w">Law</span> <span id="cap_10_0_w3" class="py-w">1</span> <span id="cap_10_0_w4" class="py-w">of</span> <span id="cap_10_0_w5" class="py-w">the</span></div><div class="py-cap-line"><span id="cap_10_0_w6" class="py-w">48</span> <span id="cap_10_0_w7" class="py-w">Laws</span> <span id="cap_10_0_w8" class="py-w">of</span> <span id="cap_10_0_w9" class="py-w">Power.</span></div>
+                </div>
+                
+                <div id="cap_11_0" class="clip py-cap-wrap" data-start="36.07" data-duration="1.474" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_11_0_w0" class="py-w">Never</span> <span id="cap_11_0_w1" class="py-w py-w-hl">outshine</span> <span id="cap_11_0_w2" class="py-w">the</span> <span id="cap_11_0_w3" class="py-w">master.</span></div>
+                </div>
+                
+                <div id="cap_12_0" class="clip py-cap-wrap" data-start="37.624" data-duration="3.138" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_12_0_w0" class="py-w">When</span> <span id="cap_12_0_w1" class="py-w">you</span> <span id="cap_12_0_w2" class="py-w">wound</span> <span id="cap_12_0_w3" class="py-w">a</span> <span id="cap_12_0_w4" class="py-w">superior&#x27;s</span> <span id="cap_12_0_w5" class="py-w">ego</span></div><div class="py-cap-line"><span id="cap_12_0_w6" class="py-w">in</span> <span id="cap_12_0_w7" class="py-w">public,</span> <span id="cap_12_0_w8" class="py-w">you</span> <span id="cap_12_0_w9" class="py-w">don&#x27;t</span> <span id="cap_12_0_w10" class="py-w">earn</span> <span id="cap_12_0_w11" class="py-w">respect</span> <span id="cap_12_0_w12" class="py-w">—</span></div>
+                </div>
+                
+                <div id="cap_12_1" class="clip py-cap-wrap" data-start="40.762" data-duration="2.359" data-track-index="1">
+                  <div class="py-cap-line"><span id="cap_12_1_w0" class="py-w">you</span> <span id="cap_12_1_w1" class="py-w">trigger</span> <span id="cap_12_1_w2" class="py-w py-w-hl">fear</span> <span id="cap_12_1_w3" class="py-w py-w-hl">and</span> <span id="cap_12_1_w4" class="py-w py-w-hl">insecurity</span> <span id="cap_12_1_w5" class="py-w">.</span></div>
+                </div>
+                
+      <audio
+        id="narration_audio"
+        src="assets/narration_mix.mp3"
+        data-start="0"
+        data-duration="57.17"
+        data-volume="1"
+        data-track-index="2"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+            tl.set("#s1_emotional_hook_cam", { transformOrigin: "46% 43%", scale: 2.05, y: 40 }, 0.0);
+      tl.to("#s1_emotional_hook_cam", { scale: 1.02, y: 0, duration: 3.1, ease: "power2.inOut" }, 0.35);
+      tl.to("#s1_emotional_hook_cam", { scale: 1.07, y: -14, duration: 4.281, ease: "none" }, 3.45);
+      tl.to("#s1_emotional_hook .anim-lamp-cone", { opacity: 0.46, duration: 0.55, ease: "sine.inOut" }, 0.2);
+      tl.to("#s1_emotional_hook .anim-lamp-bulb", { opacity: 0.8, duration: 0.55, ease: "sine.inOut" }, 0.2);
+      tl.to("#s1_emotional_hook .anim-lamp-cone", { opacity: 0.62, duration: 0.55, ease: "sine.inOut" }, 1.15);
+      tl.to("#s1_emotional_hook .anim-lamp-bulb", { opacity: 0.96, duration: 0.55, ease: "sine.inOut" }, 1.15);
+      tl.to("#s1_emotional_hook .anim-lamp-cone", { opacity: 0.5, duration: 0.55, ease: "sine.inOut" }, 2.1);
+      tl.to("#s1_emotional_hook .anim-lamp-bulb", { opacity: 0.84, duration: 0.55, ease: "sine.inOut" }, 2.1);
+      tl.to("#s1_emotional_hook .anim-lamp-cone", { opacity: 0.65, duration: 0.55, ease: "sine.inOut" }, 3.05);
+      tl.to("#s1_emotional_hook .anim-lamp-bulb", { opacity: 0.99, duration: 0.55, ease: "sine.inOut" }, 3.05);
+      tl.to("#s1_emotional_hook .anim-lamp-cone", { opacity: 0.44, duration: 0.55, ease: "sine.inOut" }, 4.0);
+      tl.to("#s1_emotional_hook .anim-lamp-bulb", { opacity: 0.78, duration: 0.55, ease: "sine.inOut" }, 4.0);
+      tl.to("#s1_emotional_hook .anim-lamp-cone", { opacity: 0.6, duration: 0.55, ease: "sine.inOut" }, 4.95);
+      tl.to("#s1_emotional_hook .anim-lamp-bulb", { opacity: 0.94, duration: 0.55, ease: "sine.inOut" }, 4.95);
+      tl.to("#s1_emotional_hook .anim-lamp-cone", { opacity: 0.52, duration: 0.55, ease: "sine.inOut" }, 5.9);
+      tl.to("#s1_emotional_hook .anim-lamp-bulb", { opacity: 0.86, duration: 0.55, ease: "sine.inOut" }, 5.9);
+      tl.to("#s1_emotional_hook .anim-lamp-cone", { opacity: 0.64, duration: 0.55, ease: "sine.inOut" }, 6.85);
+      tl.to("#s1_emotional_hook .anim-lamp-bulb", { opacity: 0.98, duration: 0.55, ease: "sine.inOut" }, 6.85);
+      tl.to("#s1_emotional_hook .anim-eyes", { scaleY: 0.08, transformOrigin: "center center", duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 1.4);
+      tl.to("#s1_emotional_hook .anim-eyes", { scaleY: 0.08, transformOrigin: "center center", duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 4.7);
+      tl.to("#s1_emotional_hook .anim-head", { rotation: 2.0, transformOrigin: "center bottom", duration: 2.0, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.0);
+      tl.to("#cap_01_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 0.15);
+      tl.to("#cap_01_0_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 0.33);
+      tl.to("#cap_01_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 0.57);
+      tl.to("#cap_01_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 0.75);
+      tl.to("#cap_01_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 0.93);
+      tl.to("#cap_01_0_w5", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 1.09);
+      tl.to("#cap_01_0_w6", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 1.23);
+      tl.to("#cap_01_0_w7", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 1.49);
+      tl.to("#cap_01_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 1.61);
+      tl.to("#cap_01_0_w9", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 1.69);
+      tl.to("#cap_01_0_w10", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 1.87);
+      tl.to("#cap_01_0_w11", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 2.05);
+      tl.fromTo("#cap_01_0", { opacity: 0.85, y: 6 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.05);
+      tl.to("#cap_01_1_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 2.33);
+      tl.to("#cap_01_1_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 2.67);
+      tl.to("#cap_01_1_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 2.83);
+      tl.fromTo("#cap_01_1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 2.33);
+      tl.to("#cap_02_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 3.729);
+      tl.to("#cap_02_0_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 3.969);
+      tl.to("#cap_02_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 4.349);
+      tl.to("#cap_02_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 4.429);
+      tl.to("#cap_02_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 4.589);
+      tl.to("#cap_02_0_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 4.729);
+      tl.to("#cap_02_0_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 4.909);
+      tl.to("#cap_02_0_w7", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 5.129);
+      tl.to("#cap_02_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 5.389);
+      tl.to("#cap_02_0_w9", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 5.549);
+      tl.fromTo("#cap_02_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 3.729);
+      tl.to("#cap_02_1_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 6.129);
+      tl.to("#cap_02_1_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 6.249);
+      tl.to("#cap_02_1_w2", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 6.569);
+      tl.to("#cap_02_1_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 6.949);
+      tl.fromTo("#cap_02_1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 6.129);
+      tl.fromTo("#s2_day_boardroom_cam", { scale: 1.0 }, { scale: 1.055, duration: 6.609, ease: "none" }, 7.731);
+      tl.to("#s2_day_boardroom .anim-eyes", { scaleY: 0.08, transformOrigin: "center center", duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 9.131);
+      tl.to("#s2_day_boardroom .anim-eyes", { scaleY: 0.08, transformOrigin: "center center", duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 12.431);
+      tl.to("#s2_day_boardroom .anim-head", { rotation: 1.8, transformOrigin: "center bottom", duration: 2.1, yoyo: true, repeat: 3, ease: "sine.inOut" }, 7.731);
+      tl.to("#cap_03_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 7.731);
+      tl.to("#cap_03_0_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 7.851);
+      tl.to("#cap_03_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 7.951);
+      tl.to("#cap_03_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 8.051);
+      tl.to("#cap_03_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 8.251);
+      tl.to("#cap_03_0_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 8.471);
+      tl.to("#cap_03_0_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 8.751);
+      tl.to("#cap_03_0_w7", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 8.911);
+      tl.to("#cap_03_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 9.071);
+      tl.to("#cap_03_0_w9", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 9.171);
+      tl.to("#cap_03_0_w10", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 9.291);
+      tl.to("#cap_03_0_w11", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 9.491);
+      tl.to("#cap_03_0_w12", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 10.111);
+      tl.fromTo("#cap_03_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 7.731);
+      tl.to("#cap_04_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 10.697);
+      tl.to("#cap_04_0_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 10.782);
+      tl.to("#cap_04_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 11.185);
+      tl.to("#cap_04_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 11.648);
+      tl.to("#cap_04_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 11.935);
+      tl.to("#cap_04_0_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 12.057);
+      tl.to("#cap_04_0_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 12.268);
+      tl.to("#cap_04_0_w7", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 12.386);
+      tl.to("#cap_04_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 12.597);
+      tl.to("#cap_04_0_w9", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 12.879);
+      tl.to("#cap_04_0_w10", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 13.063);
+      tl.to("#cap_04_0_w11", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 13.16);
+      tl.to("#cap_04_0_w12", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 13.285);
+      tl.to("#cap_04_0_w13", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 13.437);
+      tl.fromTo("#cap_04_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 10.697);
+      tl.fromTo("#s3_amrit_interrupts_cam", { scale: 1.0 }, { scale: 1.055, duration: 5.078, ease: "none" }, 14.34);
+      tl.to("#s3_amrit_interrupts .anim-eyes", { scaleY: 0.08, transformOrigin: "center center", duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 15.74);
+      tl.to("#s3_amrit_interrupts .anim-eyes", { scaleY: 0.08, transformOrigin: "center center", duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 19.04);
+      tl.to("#s3_amrit_interrupts .anim-head", { rotation: 1.8, transformOrigin: "center bottom", duration: 2.1, yoyo: true, repeat: 2, ease: "sine.inOut" }, 14.34);
+      tl.to("#cap_05_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 14.34);
+      tl.to("#cap_05_0_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 14.6);
+      tl.to("#cap_05_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 14.88);
+      tl.to("#cap_05_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 15.02);
+      tl.to("#cap_05_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 15.74);
+      tl.to("#cap_05_0_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 15.8);
+      tl.to("#cap_05_0_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 15.96);
+      tl.to("#cap_05_0_w7", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 16.08);
+      tl.to("#cap_05_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 16.24);
+      tl.to("#cap_05_0_w9", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 16.62);
+      tl.fromTo("#cap_05_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 14.34);
+      tl.to("#cap_05_1_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 16.7);
+      tl.to("#cap_05_1_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 17.18);
+      tl.to("#cap_05_1_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 17.62);
+      tl.to("#cap_05_1_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 17.74);
+      tl.to("#cap_05_1_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 17.98);
+      tl.to("#cap_05_1_w5", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 18.22);
+      tl.to("#cap_05_1_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 18.46);
+      tl.fromTo("#cap_05_1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 16.7);
+      tl.fromTo("#s4_client_praises_cam", { scale: 1.0 }, { scale: 1.055, duration: 4.133, ease: "none" }, 19.418);
+      tl.to("#s4_client_praises .anim-eyes", { scaleY: 0.08, transformOrigin: "center center", duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 20.818);
+      tl.to("#s4_client_praises .anim-head", { rotation: 1.8, transformOrigin: "center bottom", duration: 2.1, yoyo: true, repeat: 1, ease: "sine.inOut" }, 19.418);
+      tl.to("#cap_06_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 19.418);
+      tl.to("#cap_06_0_w1", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 19.758);
+      tl.to("#cap_06_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 20.078);
+      tl.to("#cap_06_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 20.478);
+      tl.to("#cap_06_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 20.658);
+      tl.to("#cap_06_0_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 20.798);
+      tl.to("#cap_06_0_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 21.438);
+      tl.to("#cap_06_0_w7", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 21.558);
+      tl.to("#cap_06_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 21.658);
+      tl.to("#cap_06_0_w9", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 21.798);
+      tl.to("#cap_06_0_w10", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 22.158);
+      tl.to("#cap_06_0_w11", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 22.498);
+      tl.to("#cap_06_0_w12", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 22.798);
+      tl.fromTo("#cap_06_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 19.418);
+      tl.fromTo("#s5_split_top_top_cam", { scale: 1.0 }, { scale: 1.055, duration: 2.304, ease: "none" }, 23.551);
+      tl.to("#s5_split_top .anim-eyes", { scaleY: 0.08, transformOrigin: "center center", duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 24.951);
+      tl.to("#s5_split_top .anim-head", { rotation: 1.8, transformOrigin: "center bottom", duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 23.551);
+      tl.to("#cap_07_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 23.551);
+      tl.to("#cap_07_0_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 23.791);
+      tl.to("#cap_07_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 23.971);
+      tl.to("#cap_07_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 24.171);
+      tl.to("#cap_07_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 24.371);
+      tl.to("#cap_07_0_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 24.591);
+      tl.to("#cap_07_0_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 24.751);
+      tl.to("#cap_07_0_w7", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 24.991);
+      tl.to("#cap_07_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 25.251);
+      tl.fromTo("#cap_07_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 23.551);
+      tl.fromTo("#s6_split_bottom_bot_cam", { scale: 1.0 }, { scale: 1.055, duration: 3.42, ease: "none" }, 25.855);
+      tl.to("#s6_split_bottom .anim-eyes", { scaleY: 0.08, transformOrigin: "center center", duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 27.255);
+      tl.to("#s6_split_bottom .anim-head", { rotation: 1.8, transformOrigin: "center bottom", duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 25.855);
+      tl.to("#cap_08_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 25.855);
+      tl.to("#cap_08_0_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 25.978);
+      tl.to("#cap_08_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 26.1);
+      tl.to("#cap_08_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 26.248);
+      tl.to("#cap_08_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 26.405);
+      tl.to("#cap_08_0_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 26.848);
+      tl.to("#cap_08_0_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 27.55);
+      tl.to("#cap_08_0_w7", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 27.92);
+      tl.to("#cap_08_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 28.095);
+      tl.fromTo("#cap_08_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 25.855);
+      tl.fromTo("#s7_consequence_cam", { scale: 1.0 }, { scale: 1.055, duration: 3.871, ease: "none" }, 29.275);
+      tl.to("#s7_consequence .anim-eyes", { scaleY: 0.08, transformOrigin: "center center", duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 30.675);
+      tl.to("#s7_consequence .anim-head", { rotation: 1.8, transformOrigin: "center bottom", duration: 2.1, yoyo: true, repeat: 1, ease: "sine.inOut" }, 29.275);
+      tl.to("#cap_09_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 29.275);
+      tl.to("#cap_09_0_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 29.35);
+      tl.to("#cap_09_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 29.46);
+      tl.to("#cap_09_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 29.832);
+      tl.to("#cap_09_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 29.945);
+      tl.to("#cap_09_0_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 30.093);
+      tl.to("#cap_09_0_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 30.33);
+      tl.to("#cap_09_0_w7", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 30.773);
+      tl.to("#cap_09_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 31.055);
+      tl.to("#cap_09_0_w9", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 31.233);
+      tl.to("#cap_09_0_w10", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 31.48);
+      tl.fromTo("#cap_09_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 29.275);
+      tl.to("#cap_09_1_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 31.649);
+      tl.to("#cap_09_1_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 31.88);
+      tl.to("#cap_09_1_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 31.978);
+      tl.to("#cap_09_1_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 32.087);
+      tl.to("#cap_09_1_w4", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 32.185);
+      tl.to("#cap_09_1_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 32.335);
+      tl.fromTo("#cap_09_1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 31.649);
+      tl.fromTo("#s8_chapter_card", { scale: 0.98 }, { scale: 1.05, duration: 4.478, ease: "none" }, 33.146);
+      tl.to("#cap_10_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 33.146);
+      tl.to("#cap_10_0_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 33.506);
+      tl.to("#cap_10_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 33.726);
+      tl.to("#cap_10_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 33.946);
+      tl.to("#cap_10_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 34.286);
+      tl.to("#cap_10_0_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 34.466);
+      tl.to("#cap_10_0_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 34.566);
+      tl.to("#cap_10_0_w7", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 34.846);
+      tl.to("#cap_10_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 35.186);
+      tl.to("#cap_10_0_w9", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 35.346);
+      tl.fromTo("#cap_10_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 33.146);
+      tl.to("#cap_11_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 36.07);
+      tl.to("#cap_11_0_w1", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 36.31);
+      tl.to("#cap_11_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 36.69);
+      tl.to("#cap_11_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 36.87);
+      tl.fromTo("#cap_11_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 36.07);
+      tl.fromTo("#s9_diagram_c1", { opacity: 0.25, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 37.624);
+      tl.fromTo("#s9_diagram_c2", { opacity: 0.25, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 38.004);
+      tl.fromTo("#s9_diagram_wrap", { scale: 1.0 }, { scale: 1.05, duration: 5.538, ease: "none" }, 37.624);
+      tl.to("#s9_diagram .anim-diag-orbit", { rotation: 24, duration: 5.538, ease: "none" }, 37.624);
+      tl.to("#cap_12_0_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 37.624);
+      tl.to("#cap_12_0_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 37.748);
+      tl.to("#cap_12_0_w2", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 37.842);
+      tl.to("#cap_12_0_w3", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 37.984);
+      tl.to("#cap_12_0_w4", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 38.144);
+      tl.to("#cap_12_0_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 38.464);
+      tl.to("#cap_12_0_w6", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 38.831);
+      tl.to("#cap_12_0_w7", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 39.0);
+      tl.to("#cap_12_0_w8", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 39.202);
+      tl.to("#cap_12_0_w9", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 39.824);
+      tl.to("#cap_12_0_w10", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 39.895);
+      tl.to("#cap_12_0_w11", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 40.122);
+      tl.to("#cap_12_0_w12", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 40.251);
+      tl.fromTo("#cap_12_0", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 37.624);
+      tl.to("#cap_12_1_w0", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 40.762);
+      tl.to("#cap_12_1_w1", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 41.162);
+      tl.to("#cap_12_1_w2", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 41.244);
+      tl.to("#cap_12_1_w3", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 41.435);
+      tl.to("#cap_12_1_w4", { opacity: 1, color: "#F2C166", y: 0, duration: 0.08, ease: "power1.out" }, 41.722);
+      tl.to("#cap_12_1_w5", { opacity: 1, color: "#FFFFFF", y: 0, duration: 0.08, ease: "power1.out" }, 42.024);
+      tl.fromTo("#cap_12_1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 40.762);
+      tl.to("#s10_takeaway_intro_w0", { color: "#1E242E", opacity: 1, duration: 0.08 }, 43.162);
+      tl.to("#s10_takeaway_intro_w1", { color: "#1E242E", opacity: 1, duration: 0.08 }, 43.342);
+      tl.to("#s10_takeaway_intro_w2", { color: "#1E242E", opacity: 1, duration: 0.08 }, 43.622);
+      tl.to("#s10_takeaway_intro_w3", { color: "#1E242E", opacity: 1, duration: 0.08 }, 43.762);
+      tl.to("#s10_takeaway_intro_w4", { color: "#1E242E", opacity: 1, duration: 0.08 }, 43.982);
+      tl.to("#s10_takeaway_intro_w5", { color: "#1E242E", opacity: 1, duration: 0.08 }, 44.182);
+      tl.to("#s10_takeaway_intro_w6", { color: "#1E242E", opacity: 1, duration: 0.08 }, 44.402);
+      tl.to("#s10_takeaway_intro_w7", { color: "#1E242E", opacity: 1, duration: 0.08 }, 44.942);
+      tl.to("#s10_takeaway_intro_w8", { color: "#1E242E", opacity: 1, duration: 0.08 }, 45.142);
+      tl.to("#s10_takeaway_intro_w9", { color: "#1E242E", opacity: 1, duration: 0.08 }, 45.682);
+      tl.to("#s10_takeaway_r1_w0", { color: "#1E242E", opacity: 1, duration: 0.08 }, 46.763);
+      tl.to("#s10_takeaway_r1_w1", { color: "#1E242E", opacity: 1, duration: 0.08 }, 47.223);
+      tl.to("#s10_takeaway_r1_w2", { color: "#1E242E", opacity: 1, duration: 0.08 }, 47.363);
+      tl.to("#s10_takeaway_r1_w3", { color: "#1E242E", opacity: 1, duration: 0.08 }, 47.483);
+      tl.to("#s10_takeaway_r2_w0", { color: "#1E242E", opacity: 1, duration: 0.08 }, 48.247);
+      tl.to("#s10_takeaway_r2_w1", { color: "#1E242E", opacity: 1, duration: 0.08 }, 48.407);
+      tl.to("#s10_takeaway_r2_w2", { color: "#1E242E", opacity: 1, duration: 0.08 }, 48.987);
+      tl.to("#s10_takeaway_r2_w3", { color: "#1E242E", opacity: 1, duration: 0.08 }, 49.687);
+      tl.to("#s10_takeaway_r2_w4", { color: "#1E242E", opacity: 1, duration: 0.08 }, 49.787);
+      tl.to("#s10_takeaway_r2_w5", { color: "#1E242E", opacity: 1, duration: 0.08 }, 50.007);
+      tl.to("#s10_takeaway_r3_w0", { color: "#1E242E", opacity: 1, duration: 0.08 }, 50.828);
+      tl.to("#s10_takeaway_r3_w1", { color: "#1E242E", opacity: 1, duration: 0.08 }, 51.368);
+      tl.to("#s10_takeaway_r3_w2", { color: "#1E242E", opacity: 1, duration: 0.08 }, 51.568);
+      tl.to("#s10_takeaway_r3_w3", { color: "#1E242E", opacity: 1, duration: 0.08 }, 51.728);
+      tl.to("#s10_takeaway_r3_w4", { color: "#1E242E", opacity: 1, duration: 0.08 }, 51.848);
+      tl.to("#s10_takeaway_th_w0", { color: "#1E242E", opacity: 1, duration: 0.08 }, 52.591);
+      tl.to("#s10_takeaway_th_w1", { color: "#1E242E", opacity: 1, duration: 0.08 }, 52.731);
+      tl.to("#s10_takeaway_th_w2", { color: "#1E242E", opacity: 1, duration: 0.08 }, 52.991);
+      tl.to("#s10_takeaway_th_w3", { color: "#1E242E", opacity: 1, duration: 0.08 }, 53.271);
+      tl.to("#s10_takeaway_th_w4", { color: "#1E242E", opacity: 1, duration: 0.08 }, 53.531);
+      tl.to("#s10_takeaway_th_w5", { color: "#1E242E", opacity: 1, duration: 0.08 }, 53.791);
+      tl.to("#s10_takeaway_th_w6", { color: "#1E242E", opacity: 1, duration: 0.08 }, 53.911);
+      tl.to("#s10_takeaway_th_w7", { color: "#1E242E", opacity: 1, duration: 0.08 }, 54.611);
+      tl.to("#s10_takeaway_th_w8", { color: "#1E242E", opacity: 1, duration: 0.08 }, 54.751);
+      tl.to("#s10_takeaway_th_w9", { color: "#1E242E", opacity: 1, duration: 0.08 }, 54.891);
+      tl.to("#s10_takeaway_th_w10", { color: "#1E242E", opacity: 1, duration: 0.08 }, 55.151);
+      tl.to("#s10_takeaway_th_w11", { color: "#1E242E", opacity: 1, duration: 0.08 }, 55.251);
+      tl.to("#s10_takeaway_th_w12", { color: "#1E242E", opacity: 1, duration: 0.08 }, 55.391);
+      tl.to("#s10_takeaway_th_w13", { color: "#1E242E", opacity: 1, duration: 0.08 }, 55.591);
+      tl.fromTo("#s10_takeaway_stage", { scale: 1.0 }, { scale: 1.048, duration: 14.01, ease: "none" }, 43.162);
+      tl.fromTo("#s10_takeaway_item1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 43.312);
+      tl.to("#s10_takeaway_item1", { x: 10, duration: 0.20, ease: "power2.out" }, 46.763);
+      tl.to("#s10_takeaway_item1", { x: 0, duration: 0.20 }, 48.247);
+      tl.fromTo("#s10_takeaway_item2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 44.012);
+      tl.to("#s10_takeaway_item2", { x: 10, duration: 0.20, ease: "power2.out" }, 48.247);
+      tl.to("#s10_takeaway_item2", { x: 0, duration: 0.20 }, 50.828);
+      tl.fromTo("#s10_takeaway_item3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 44.712);
+      tl.to("#s10_takeaway_item3", { x: 10, duration: 0.20, ease: "power2.out" }, 50.828);
+      tl.to("#s10_takeaway_item3", { x: 0, duration: 0.20 }, 52.591);
+      tl.set("#s10_takeaway_thesis", { opacity: 0, y: 20 }, 43.162);
+      tl.to(["#s10_takeaway_intro", "#s10_takeaway_list"], { opacity: 0.45, duration: 0.40, ease: "power2.out" }, 52.591);
+      tl.to("#s10_takeaway_thesis", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 52.591);
+      tl.fromTo("#s10_takeaway_cta", { scale: 0.92, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 53.091);
+      tl.set("#root", {}, 57.17);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,277 @@
+{
+  "slug": "law-05-guard-your-reputation",
+  "title": "Law 5: So Much Depends on Reputation — Guard It with Your Life",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 330,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "rohan_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Have you ever noticed how one careless whisper can undo ten years of spotless work?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Have you ever noticed how one", "careless <hl>whisper</hl> can undo"],
+            ["ten years of spotless work?"]
+          ]
+        },
+        {
+          "tts": "Because before you ever walk into a room, your reputation has already decided how people treat you.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because before you ever walk into", "a room, your <hl>reputation</hl> has already"],
+            ["decided how people treat you."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_rumor_starts",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 290,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "rohan_board", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 546, "scale": 1.08, "expression": "neutral", "pose": "holding_tablet" },
+          { "id": "marcus_board", "style": "blazer_glasses", "outfitRole": "secondary", "x": 496, "y": 546, "scale": 1.08, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Look at Rohan, a top architect whose rival started spreading quiet doubts about his reliability.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Look at Rohan, a top architect", "whose rival started spreading"],
+            ["quiet <hl>doubts</hl> about his reliability."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_rohan_ignores",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "rohan_shrug", "style": "casual_sweater", "outfitRole": "primary", "x": 240, "y": 528, "scale": 1.66, "expression": "happy", "pose": "rest" },
+          { "id": "marcus_smirk", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 548, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Rohan laughed it off and said, My work speaks for itself. He never answered a single rumor.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Rohan laughed it off and said,", "My work speaks for itself."],
+            ["He never answered a single <hl>rumor</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_elena_guards",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_chart",
+        "characters": [
+          { "id": "elena_cu", "style": "blazer_bun", "outfitRole": "tertiary", "x": 360, "y": 484, "scale": 1.88, "expression": "neutral", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Months later, when a client questioned Elena's integrity, she didn't wait a single day.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Months later, when a client", "questioned Elena's <hl>integrity</hl>,"],
+            ["she didn't wait a single day."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_rohan",
+      "archetype": "split",
+      "labelTop": "Rohan · Ignored the Rumor",
+      "labelBottom": "Elena · Defended Her Name",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_rohan", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_elena", "style": "blazer_bun", "outfitRole": "tertiary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Rohan stayed silent while whispers quietly cost him three major contracts.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Rohan stayed silent while whispers", "quietly cost him three major contracts."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_elena",
+      "archetype": "split",
+      "labelTop": "Rohan · Ignored the Rumor",
+      "labelBottom": "Elena · Defended Her Name",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_rohan2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_elena2", "style": "blazer_bun", "outfitRole": "tertiary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Elena confronted the lie publicly with hard proof — and turned her critics into allies.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Elena confronted the lie publicly", "with <hl>hard proof</hl> — and turned"],
+            ["her critics into allies."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 05",
+      "title": "GUARD YOUR REPUTATION",
+      "subtitle": "So much depends on it",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 5 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 5 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "So much depends on reputation. Guard it with your life.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["So much depends on <hl>reputation</hl>.", "Guard it with your life."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 05 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Reputation is the cornerstone of lasting power",
+        "Answer attacks early before doubts harden into truth"
+      ],
+      "beats": [
+        {
+          "tts": "A strong reputation intimidates rivals and opens doors before you even speak a single word.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["A strong reputation <hl>intimidates</hl>", "rivals and opens doors before"],
+            ["you even speak a single word."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 05",
+      "followCta": "Follow for Law 6",
+      "beats": [
+        {
+          "tts": "Next time someone tests your name, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time someone tests your name, remember three rules."
+        },
+        {
+          "tts": "One: build a name people trust first.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: build a name people trust first."
+        },
+        {
+          "tts": "Two: crush false rumors before they spread.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: crush false rumors before they spread."
+        },
+        {
+          "tts": "Three: never gamble decades for a shortcut.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: never gamble decades for a shortcut."
+        },
+        {
+          "tts": "Talent opens the door once. Reputation keeps every door open for life.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Talent opens the door once. Reputation keeps every door open for life."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Ignoring One Rumor Can Cost Everything | Law 5",
+    "body": "Rohan let his work speak for itself—and lost three major contracts to whispers. Elena defended her name immediately.\n\nLaw 5: So Much Depends on Reputation — Guard It with Your Life (The 48 Laws of Power).\nTalent opens the door once. Reputation keeps every door open for life.\n\nFollow ◆ Pythonist for Law 6.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Reputation #Psychology #SelfImprovement #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you ignore false rumors or shut them down immediately? Comment below 👇"
+  }
+}

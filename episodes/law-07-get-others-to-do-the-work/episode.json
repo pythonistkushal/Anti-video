@@ -1,0 +1,281 @@
+{
+  "slug": "law-07-get-others-to-do-the-work",
+  "title": "Law 7: Get Others to Do the Work for You, but Always Take the Credit",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "arjun_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ever wondered why the hardest worker in the office almost never becomes the one in charge?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Ever wondered why the <hl>hardest worker</hl>", "in the office almost never"],
+            ["becomes the one in charge?"]
+          ]
+        },
+        {
+          "tts": "Because doing everything yourself proves you are busy — not that you know how to lead.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because doing everything yourself", "proves you are <hl>busy</hl> — not"],
+            ["that you know how to lead."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_arjun_grinds",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "arjun_solo", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "worried", "pose": "holding_tablet" },
+          { "id": "omar_watch", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "neutral", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Arjun refused to delegate a single task. He stayed past midnight building every chart from scratch.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Arjun refused to <hl>delegate</hl> a single", "task. He stayed past midnight"],
+            ["building every chart from scratch."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_arjun_burnout",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 165,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "arjun_tired", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "He delivered one solid project a quarter — while exhausting every hour he had.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["He delivered one solid project", "a quarter — while <hl>exhausting</hl>"],
+            ["every hour he had."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_claire_leverages",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 310,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "claire_lead", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "omar_spec", "style": "hoodie", "outfitRole": "tertiary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "exec_spec", "style": "blazer_glasses", "outfitRole": "primary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Meanwhile, Claire hired two sharp specialists, guided their best work, and owned the final vision.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Meanwhile, Claire hired two sharp", "specialists, guided their best work,"],
+            ["and owned the <hl>final vision</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_arjun",
+      "archetype": "split",
+      "labelTop": "Arjun · Did Everything Solo",
+      "labelBottom": "Claire · Leveraged Experts",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_arjun", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_claire", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Arjun traded his health for speed that only one person could sustain.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Arjun traded his health for speed", "that only one person could sustain."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_claire",
+      "archetype": "split",
+      "labelTop": "Arjun · Did Everything Solo",
+      "labelBottom": "Claire · Leveraged Experts",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_arjun2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_claire2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Claire shipped four flagship launches that same year — and earned the director seat.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Claire shipped <hl>four flagship</hl> launches", "that same year — and earned"],
+            ["the director seat."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 07",
+      "title": "GET OTHERS TO DO THE WORK",
+      "subtitle": "And always take the credit",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 7 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 7 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Get others to do the work for you, but always take the credit.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Get others to do the <hl>work</hl> for you,", "but always take the credit."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 07 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Multiply your output by leveraging skilled specialists",
+        "Stay the clear owner of strategy and final results"
+      ],
+      "beats": [
+        {
+          "tts": "Use the wisdom and effort of others to move faster, while staying the unmistakable face of the result.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Use the wisdom and effort of", "others to move faster, while staying"],
+            ["the unmistakable <hl>face</hl> of the result."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 07",
+      "followCta": "Follow for Law 8",
+      "beats": [
+        {
+          "tts": "Next time you lead a big project, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you lead a big project, remember three rules."
+        },
+        {
+          "tts": "One: delegate tasks others do better.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: delegate tasks others do better."
+        },
+        {
+          "tts": "Two: focus on direction and vision.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: focus on direction and vision."
+        },
+        {
+          "tts": "Three: own the final outcome publicly.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: own the final outcome publicly."
+        },
+        {
+          "tts": "Never waste your energy doing what someone else can do faster for you.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Never waste your energy doing what someone else can do faster for you."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why the Hardest Worker Rarely Gets Promoted | Law 7",
+    "body": "Arjun stayed past midnight doing everything solo. Claire leveraged specialists and shipped four launches.\n\nLaw 7: Get Others to Do the Work for You, but Always Take the Credit (The 48 Laws of Power).\nNever waste your energy doing what someone else can do faster for you.\n\nFollow ◆ Pythonist for Law 8.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Leadership #Leverage #CareerGrowth #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you prefer doing everything yourself or delegating fast? Comment below 👇"
+  }
+}
