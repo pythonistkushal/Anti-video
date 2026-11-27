@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Rendered videos & audio/media binaries
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+
+# Generated HyperFrames build projects & exports
+projects/
+export/
+
+# Raw recordings, voice clones & external model/tool checkouts
+Rawfootage/
+voice/
+tools/
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

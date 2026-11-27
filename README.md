@@ -1,0 +1,110 @@
+<div align="center">
+
+# ◆ Pythonist — Modular Viral Reel Engine
+
+**Automated 9:16 Full HD vertical video engine turning declarative JSON scripts into studio-grade short-form reels.**
+
+![Resolution](https://img.shields.io/badge/Resolution-1080×1920%20(9%3A16)-1B2432?style=for-the-badge)
+![Frame Rate](https://img.shields.io/badge/FPS-30%20fps-D4943A?style=for-the-badge)
+![Loudness](https://img.shields.io/badge/Mastering--16.0%20LUFS-4A6B5D?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.12-2B3E54?style=for-the-badge)
+
+</div>
+
+---
+
+## ✨ What It Does
+
+`Anti-video` powers the **◆ Pythonist** short-form series (including *The 48 Laws of Power*). From a single `episode.json` spec, the engine synthesizes expressive narration, aligns word-level timestamps, composes animated SVG scenes & concept diagrams in **HyperFrames + GSAP**, masters broadcast audio, renders `1080×1920` MP4s, and runs automated post-render QA.
+
+### Core Capabilities
+
+- **🎙️ Expressive AI Narration & Voice Cloning**
+  - **Primary:** [Chatterbox TTS](engine/audio.py) on CUDA GPU with zero-shot voice cloning (`voiceCloneRef`) and per-beat emotional delivery presets (`hook`, `intimate`, `warm`, `excited`, `tense`, `whisper`, `reveal`, `thesis`).
+  - **Fallback / Swap:** Edge-TTS (`en-US-AndrewNeural`) with optional **Seed-VC** GPU voice conversion and lossless `--remux-voice` audio replacement.
+- **🔊 Cinematic Sound Design & Mastering**
+  - Procedural ambient tension beds, `sub_drop`, `tension_swell`, and `chime` SFX, `musicDrop` silence beats, and mechanical clock-ticks (`clockTick` / `clockTickAfter`).
+  - Close-mic studio EQ, vocal presence, compression, and **-16.0 LUFS** broadcast loudness mastering.
+- **📝 Verbatim Word-Sync Captions**
+  - Word-by-word active illumination synced via `faster-whisper` timestamps with `<hl>` gold keyword highlights.
+- **🎬 Continuous-Motion SVG Scenes & Diagrams**
+  - `2.05×` zoomed face hook (`0–3s`), `5%` continuous push-in on every scene, `3.3s` eye blinks, flickering pendant lamps, animated concept diagrams (`balance_scale`, `orbit_crown`, `flow_steps`), and crisp hard cuts.
+- **✅ Automated Post-Render QA**
+  - Every render runs `qa_verify_mp4()` via `ffprobe`/`ffmpeg` + `numpy` to verify duration and guarantee **0 blank frames**.
+- **📱 TikTok Posting Kit**
+  - Automatically generates `tiktok-caption.txt` (title, caption body, hashtags, and pinned comment) alongside each episode.
+
+---
+
+## 🎨 Editorial Themes
+
+Defined in [`engine/themes.py`](engine/themes.py) and configurable per-project or per-episode:
+
+| Theme | Palette Mood | Primary Accent |
+| --- | --- | --- |
+| `pythonist_indigo` *(default)* | Deep night studio & warm ivory | `#D4943A` (Warm Gold) |
+| `emerald_parchment` | Forest slate & parchment | `#CFA04E` (Antique Gold) |
+| `obsidian_copper` | Charcoal obsidian & copper | `#D48453` (Burnished Copper) |
+
+---
+
+## 📁 Project Structure
+
+```text
+viralreel/
+├── config.json              # Global brand, resolution, TTS, theme & directory settings
+├── style-sheet.md           # 10/10 Full HD production standard & episode spec rules
+├── engine/
+│   ├── render.py            # CLI entry point, HyperFrames runner & post-render QA
+│   ├── audio.py             # Chatterbox/Edge-TTS, Seed-VC, SFX, ambient bed & -16 LUFS mix
+│   ├── composer.py          # HyperFrames HTML + GSAP timeline & word-sync caption builder
+│   ├── scenes.py            # Procedural SVG characters, studio rooms & animated diagrams
+│   └── themes.py            # Pluggable editorial color palettes
+├── episodes/
+│   └── <slug>/
+│       ├── episode.json     # Declarative script, beats, visuals & TikTok metadata
+│       ├── tiktok-caption.txt
+│       └── <slug>.mp4       # Rendered output (gitignored)
+├── projects/                # Generated HyperFrames build workspaces (gitignored)
+├── Rawfootage/              # Raw voice recordings for cloning (gitignored)
+├── voice/                   # Prepared 22s reference WAVs (gitignored)
+└── tools/                   # External tools such as Seed-VC (gitignored)
+```
+
+---
+
+## 🚀 Quickstart
+
+### Prerequisites
+
+- **Python 3.12+** (with `edge-tts`, `numpy`, `faster-whisper`, `chatterbox-tts` / PyTorch CUDA)
+- **FFmpeg & FFprobe** on `PATH`
+- **Node.js** (via `fnm`) + **HyperFrames CLI** (`hyperframes`)
+
+### CLI Usage
+
+```powershell
+# 1. Full build: audio + HTML + TikTok kit + 1080x1920 MP4 + QA check
+python -m engine.render episodes/law-01-never-outshine-the-master/episode.json
+
+# 2. Build audio, HTML & TikTok kit only (skip MP4 render)
+python -m engine.render episodes/law-01-never-outshine-the-master/episode.json --no-render
+
+# 3. Rebuild HTML only using existing timeline.json & audio
+python -m engine.render episodes/law-01-never-outshine-the-master/episode.json --html-only
+
+# 4. Skip GPU voice cloning (use clean Edge-TTS voice)
+python -m engine.render episodes/law-01-never-outshine-the-master/episode.json --no-vc
+
+# 5. Register a new voice sample as the default Seed-VC reference
+python -m engine.render --set-voice "Rawfootage/my-voice.m4a"
+
+# 6. Swap a cloned voice onto an already-rendered MP4 (no video re-render)
+python -m engine.render episodes/law-01-never-outshine-the-master/episode.json --remux-voice
+```
+
+---
+
+## 📜 Production Standard
+
+See [`style-sheet.md`](style-sheet.md) for the full **10/10 Full HD Modular English Reel** specification (target `< 70s` duration, verbatim captions, opening hook framing, and closing CTA rules).
