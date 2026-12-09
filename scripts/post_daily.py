@@ -23,6 +23,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -31,8 +32,36 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 EPISODES_DIR = ROOT_DIR / "episodes"
 POSTED_FILE = ROOT_DIR / "posted.json"
 
+TIKTOK_TOKEN_URL = "https://open.tiktokapis.com/v2/oauth/token/"
 TIKTOK_DIRECT_INIT_URL = "https://open.tiktokapis.com/v2/post/publish/video/init/"
 TIKTOK_INBOX_INIT_URL = "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/"
+
+
+def refresh_access_token(client_key: str, client_secret: str, refresh_token: str) -> str:
+    data = urllib.parse.urlencode(
+        {
+            "client_key": client_key,
+            "client_secret": client_secret,
+            "grant_type": "refresh_token",
+            "refresh_token": refresh_token,
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        TIKTOK_TOKEN_URL,
+        data=data,
+        method="POST",
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Token refresh failed HTTP {exc.code}: {err_body}") from exc
+    token = res.get("access_token", "")
+    if not token:
+        raise RuntimeError(f"Missing access_token in refresh response: {res}")
+    return token
 
 
 def load_posted() -> dict:
@@ -202,10 +231,19 @@ def main() -> None:
         return
 
     ep_dir, spec = nxt
+    token = os.environ.get("TIKTOK_ACCESS_TOKEN", "").strip()
+    client_key = os.environ.get("TIKTOK_CLIENT_KEY", "").strip()
+    client_secret = os.environ.get("TIKTOK_CLIENT_SECRET", "").strip()
+    refresh_token = os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()
+
+    if not args.dry_run and client_key and client_secret and refresh_token:
+        print("[Auth] Refreshing TikTok access token via refresh_token...")
+        token = refresh_access_token(client_key, client_secret, refresh_token)
+
     result = publish_episode(
         ep_dir,
         spec,
-        token=os.environ.get("TIKTOK_ACCESS_TOKEN", "").strip(),
+        token=token,
         media_base_url=os.environ.get("MEDIA_BASE_URL", "").strip(),
         mode=os.environ.get("TIKTOK_MODE", "inbox").strip().lower(),
         privacy_level=os.environ.get("TIKTOK_PRIVACY_LEVEL", "SELF_ONLY").strip(),
