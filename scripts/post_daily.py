@@ -157,21 +157,31 @@ def publish_episode(
     local_mp4 = ep_dir / f"{slug}.mp4"
     caption = build_caption(spec)
 
-    if media_base_url:
+    if media_base_url and os.environ.get("TIKTOK_USE_PULL_URL", "").lower() == "true":
         video_url = f"{media_base_url.rstrip('/')}/{slug}.mp4"
         source_info: dict = {"source": "PULL_FROM_URL", "video_url": video_url}
-    elif local_mp4.exists():
-        size = local_mp4.stat().st_size
-        source_info = {
-            "source": "FILE_UPLOAD",
-            "video_size": size,
-            "chunk_size": size,
-            "total_chunk_count": 1,
-        }
     else:
-        raise FileNotFoundError(
-            f"No MP4 found at {local_mp4} and MEDIA_BASE_URL is not set."
-        )
+        if not local_mp4.exists() and media_base_url:
+            video_url = f"{media_base_url.rstrip('/')}/{slug}.mp4"
+            if dry_run:
+                print(f"[Dry Run] Would download {video_url} and upload via FILE_UPLOAD")
+                source_info = {"source": "FILE_UPLOAD", "video_url": video_url}
+            else:
+                print(f"[Download] Fetching {video_url} ...")
+                local_mp4.parent.mkdir(parents=True, exist_ok=True)
+                urllib.request.urlretrieve(video_url, local_mp4)
+        if local_mp4.exists():
+            size = local_mp4.stat().st_size
+            source_info = {
+                "source": "FILE_UPLOAD",
+                "video_size": size,
+                "chunk_size": size,
+                "total_chunk_count": 1,
+            }
+        elif not dry_run:
+            raise FileNotFoundError(
+                f"No MP4 found at {local_mp4} and MEDIA_BASE_URL is not set."
+            )
 
     endpoint = TIKTOK_DIRECT_INIT_URL if mode == "direct" else TIKTOK_INBOX_INIT_URL
     payload: dict = {"source_info": source_info}
