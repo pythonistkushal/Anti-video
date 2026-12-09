@@ -1,0 +1,281 @@
+{
+  "slug": "law-11-learn-to-keep-people-dependent-on-you",
+  "title": "Law 11: Learn to Keep People Dependent on You",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "sam_night", "style": "hoodie", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do loyal employees get replaced the moment they finish training their own replacement?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do loyal employees get", "<hl>replaced</hl> the moment they finish"],
+            ["training their own replacement?"]
+          ]
+        },
+        {
+          "tts": "Because gratitude fades fast — only true indispensability keeps you protected.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because gratitude fades fast —", "only true <hl>indispensability</hl>"],
+            ["keeps you protected."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_sam_teaches",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "sam_share", "style": "hoodie", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "happy", "pose": "presenting" },
+          { "id": "boss_note", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "neutral", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sam documented every secret client relationship and handed over his entire playbook.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Sam documented every secret", "client relationship and handed"],
+            ["over his entire <hl>playbook</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_sam_cut",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 180,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "sam_cut", "style": "hoodie", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Six months later, budget cuts arrived — and management cut Sam first.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Six months later, budget cuts", "arrived — and management cut"],
+            ["Sam <hl>first</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_leila_owns_core",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 290,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "leila_core", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "exec_1", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "neutral", "pose": "rest" },
+          { "id": "exec_2", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Leila held the rarest architecture skill in the firm — and stayed the only bridge to key accounts.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Leila held the rarest <hl>skill</hl>", "in the firm — and stayed the only"],
+            ["bridge to key accounts."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_sam",
+      "archetype": "split",
+      "labelTop": "Sam · Made Himself Replaceable",
+      "labelBottom": "Leila · Owned the Bottleneck",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_sam", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_leila", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sam gave away every piece of leverage and hoped loyalty would save him.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Sam gave away every piece of", "leverage and hoped loyalty would save him."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_leila",
+      "archetype": "split",
+      "labelTop": "Sam · Made Himself Replaceable",
+      "labelBottom": "Leila · Owned the Bottleneck",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_sam2", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_leila2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When layoffs hit, leadership couldn't afford to lose Leila — and doubled her retainer.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["When layoffs hit, leadership", "couldn't afford to lose <hl>Leila</hl> —"],
+            ["and doubled her retainer."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 11",
+      "title": "KEEP PEOPLE DEPENDENT",
+      "subtitle": "Be the one they cannot replace",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 11 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 11 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Learn to keep people dependent on you.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Learn to keep people", "<hl>dependent</hl> on you."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 11 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Hold rare expertise no one else can easily copy",
+        "Make their success depend on your continued presence"
+      ],
+      "beats": [
+        {
+          "tts": "The more people rely on your unique talent, the more freedom and security you command.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["The more people rely on your", "unique <hl>talent</hl>, the more freedom"],
+            ["and security you command."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 11",
+      "followCta": "Follow for Law 12",
+      "beats": [
+        {
+          "tts": "To stay truly indispensable, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To stay truly indispensable, remember three rules."
+        },
+        {
+          "tts": "One: master a skill few can replicate.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: master a skill few can replicate."
+        },
+        {
+          "tts": "Two: own the critical client trust.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: own the critical client trust."
+        },
+        {
+          "tts": "Three: never make yourself obsolete.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: never make yourself obsolete."
+        },
+        {
+          "tts": "To maintain your independence, you must always be needed and wanted.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "To maintain your independence, you must always be needed and wanted."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Being Too Replaceable Costs You | Law 11",
+    "body": "Sam gave away his entire playbook and got cut first. Leila owned the rarest skill in the firm and doubled her retainer.\n\nLaw 11: Learn to Keep People Dependent on You (The 48 Laws of Power).\nTo maintain your independence, you must always be needed and wanted.\n\nFollow ◆ Pythonist for Law 12.",
+    "hashtags": "#48LawsOfPower #RobertGreene #CareerStrategy #Leverage #Indispensable #Pythonist #LearnOnTikTok",
+    "pinnedComment": "What's the hardest skill to replace in your field? Comment below 👇"
+  }
+}

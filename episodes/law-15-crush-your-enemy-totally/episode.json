@@ -1,0 +1,281 @@
+{
+  "slug": "law-15-crush-your-enemy-totally",
+  "title": "Law 15: Crush Your Enemy Totally",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "victor_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do half-measures against a serious threat almost always come back to haunt you?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do <hl>half-measures</hl> against a", "serious threat almost always"],
+            ["come back to haunt you?"]
+          ]
+        },
+        {
+          "tts": "Because an ember left glowing in the dark eventually rebuilds into a bigger fire.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because an <hl>ember</hl> left glowing", "in the dark eventually rebuilds"],
+            ["into a bigger fire."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_victor_compromises",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "victor_soft", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "neutral", "pose": "presenting" },
+          { "id": "rival_smirk", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Victor caught a competitor sabotaging his clients, settled quietly, and left them in the market.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Victor caught a competitor", "sabotaging his clients, <hl>settled</hl>"],
+            ["quietly, and left them in the market."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_victor_hit_back",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 170,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "victor_hit", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "A year later, that same rival returned stronger — and pushed Victor out of his own niche.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["A year later, that same rival", "returned <hl>stronger</hl> — and pushed"],
+            ["Victor out of his own niche."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_elena_finishes",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 310,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "elena_firm", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "counsel", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "neutral", "pose": "holding_tablet" },
+          { "id": "lead_dev", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When Elena faced an unfair attack, she locked down every contract and closed every loophole.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["When Elena faced an unfair attack,", "she locked down every <hl>contract</hl>"],
+            ["and closed every loophole."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_victor",
+      "archetype": "split",
+      "labelTop": "Victor · Stopped Halfway",
+      "labelBottom": "Elena · Ended the Threat",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_victor", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_elena", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Victor paused out of comfort and gave his rival time to recover.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Victor paused out of comfort", "and gave his rival time to recover."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_elena",
+      "archetype": "split",
+      "labelTop": "Victor · Stopped Halfway",
+      "labelBottom": "Elena · Ended the Threat",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_victor2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_elena2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Elena resolved the threat completely — and never had to fight that battle again.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Elena resolved the threat <hl>completely</hl> —", "and never had to fight that"],
+            ["battle again."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 15",
+      "title": "CRUSH YOUR ENEMY TOTALLY",
+      "subtitle": "Leave no embers behind",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 15 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 15 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Crush your enemy totally.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["<hl>Crush</hl> your enemy totally."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 15 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Half-measures invite future retaliation",
+        "Decisive closure protects long-term peace"
+      ],
+      "beats": [
+        {
+          "tts": "If you must remove a real threat, finish the job cleanly so it cannot grow back.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["If you must remove a real threat,", "<hl>finish</hl> the job cleanly so it"],
+            ["cannot grow back."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 15",
+      "followCta": "Follow for Law 16",
+      "beats": [
+        {
+          "tts": "When dealing with a genuine threat, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "When dealing with a genuine threat, remember three rules."
+        },
+        {
+          "tts": "One: avoid weak, temporary compromises.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: avoid weak, temporary compromises."
+        },
+        {
+          "tts": "Two: cut off the root problem.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: cut off the root problem."
+        },
+        {
+          "tts": "Three: secure your position for good.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: secure your position for good."
+        },
+        {
+          "tts": "More is lost through stopping halfway than through total, decisive action.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "More is lost through stopping halfway than through total, decisive action."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Half-Measures Always Backfire | Law 15",
+    "body": "Victor settled halfway and got pushed out a year later. Elena closed every loophole and ended the threat for good.\n\nLaw 15: Crush Your Enemy Totally (The 48 Laws of Power).\nMore is lost through stopping halfway than through total, decisive action.\n\nFollow ◆ Pythonist for Law 16.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Strategy #DecisionMaking #Mindset #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever regretted stopping halfway on a tough decision? 👇"
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "slug": "law-10-infection-avoid-the-unhappy-and-unlucky",
+  "title": "Law 10: Infection: Avoid the Unhappy and Unlucky",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 120,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "kabir_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why does trying to rescue someone in constant chaos almost always drag you down with them?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why does trying to <hl>rescue</hl> someone", "in constant chaos almost always"],
+            ["drag you down with them?"]
+          ]
+        },
+        {
+          "tts": "Because emotional states are contagious — and chronic misfortune spreads faster than help.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because emotional states are", "<hl>contagious</hl> — and chronic"],
+            ["misfortune spreads faster than help."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_kabir_helps",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "kabir_warm", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "vikram_gloom", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Kabir brought his friend Vikram onto a thriving project, hoping to lift him out of a slump.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Kabir brought his friend Vikram", "onto a thriving project, hoping"],
+            ["to <hl>lift</hl> him out of a slump."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_kabir_drained",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 240,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "kabir_drained", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Within weeks, missed deadlines and endless drama sank the client — and Kabir's reputation.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Within weeks, missed deadlines", "and endless <hl>drama</hl> sank the"],
+            ["client — and Kabir's reputation."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_zoya_curates",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 340,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "zoya_lead", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "ally_1", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "ally_2", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "excited", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Zoya guarded her circle fiercely, partnering only with steady, resourceful builders.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Zoya guarded her circle fiercely,", "partnering only with <hl>steady</hl>,"],
+            ["resourceful builders."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_kabir",
+      "archetype": "split",
+      "labelTop": "Kabir · Absorbed the Chaos",
+      "labelBottom": "Zoya · Protected Her Circle",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_kabir", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_zoya", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Kabir mistook loyalty for obligation and caught someone else's storm.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Kabir mistook loyalty for", "obligation and caught someone"],
+            ["else's storm."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_zoya",
+      "archetype": "split",
+      "labelTop": "Kabir · Absorbed the Chaos",
+      "labelBottom": "Zoya · Protected Her Circle",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_kabir2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_zoya2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Zoya's team compounded momentum year after year without a single self-made crisis.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Zoya's team compounded <hl>momentum</hl>", "year after year without a single"],
+            ["self-made crisis."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 10",
+      "title": "AVOID THE UNHAPPY & UNLUCKY",
+      "subtitle": "Misfortune is contagious",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 10 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 10 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Infection: avoid the unhappy and unlucky.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["<hl>Infection</hl>: avoid the unhappy", "and unlucky."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 10 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Spot patterns of self-sabotage early",
+        "Associate with the fortunate and optimistic"
+      ],
+      "beats": [
+        {
+          "tts": "In the game of power, the people you orbit quietly shape your luck and your focus.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["In the game of power, the people", "you <hl>orbit</hl> quietly shape your"],
+            ["luck and your focus."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 10",
+      "followCta": "Follow for Law 11",
+      "beats": [
+        {
+          "tts": "To protect your momentum, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To protect your momentum, remember three rules."
+        },
+        {
+          "tts": "One: notice who creates constant drama.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: notice who creates constant drama."
+        },
+        {
+          "tts": "Two: never tie your boat to sinking ships.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: never tie your boat to sinking ships."
+        },
+        {
+          "tts": "Three: surround yourself with high-agency peers.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: surround yourself with high-agency peers."
+        },
+        {
+          "tts": "You can die from someone else's misery; associate with the fortunate instead.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "You can die from someone else's misery; associate with the fortunate instead."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Misfortune Is Contagious | Law 10",
+    "body": "Kabir tried to rescue a chronically chaotic friend and watched his own reputation sink. Zoya guarded her circle and compounded wins.\n\nLaw 10: Infection: Avoid the Unhappy and Unlucky (The 48 Laws of Power).\nYou can die from someone else's misery; associate with the fortunate instead.\n\nFollow ◆ Pythonist for Law 11.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Mindset #Boundaries #SuccessHabits #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever noticed how one person's energy shifts an entire room? 👇"
+  }
+}

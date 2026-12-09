@@ -1,0 +1,281 @@
+{
+  "slug": "law-14-pose-as-a-friend-work-as-a-spy",
+  "title": "Law 14: Pose as a Friend, Work as a Spy",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 120,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "tariq_night", "style": "hoodie", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "tense", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do the smartest operators seem to know everyone's next move before it even happens?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do the smartest operators", "seem to know everyone's <hl>next move</hl>"],
+            ["before it even happens?"]
+          ]
+        },
+        {
+          "tts": "Because they don't interrogate people — they make others feel comfortable enough to talk.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because they don't interrogate", "people — they make others <hl>comfortable</hl>"],
+            ["enough to talk."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_ben_grills",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "ben_grill", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "rival_shut", "style": "casual_sweater", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ben asked blunt, aggressive questions at industry mixers, trying to extract insider plans.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Ben asked blunt, aggressive", "questions at mixers, trying to"],
+            ["extract <hl>insider</hl> plans."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_ben_blindsided",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 210,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "ben_blind", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Everyone clammed up around him — and a competitor quietly stole his biggest account.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Everyone clammed up around him —", "and a competitor quietly <hl>stole</hl>"],
+            ["his biggest account."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_sara_listens",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 335,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "sara_warm", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "rest" },
+          { "id": "peer_a", "style": "hoodie", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "presenting" },
+          { "id": "peer_b", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sara stayed warm, asked casual open questions, and let rivals brag until every detail slipped out.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Sara stayed warm, asked casual", "open questions, and let rivals <hl>brag</hl>"],
+            ["until every detail slipped out."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_ben",
+      "archetype": "split",
+      "labelTop": "Ben · Pushed for Answers",
+      "labelBottom": "Sara · Listened Like a Friend",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_ben", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_sara", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ben's intensity put everyone on defense.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Ben's intensity put everyone", "on defense."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_sara",
+      "archetype": "split",
+      "labelTop": "Ben · Pushed for Answers",
+      "labelBottom": "Sara · Listened Like a Friend",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_ben2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_sara2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sara gathered months of market intelligence over coffee — and beat them to the launch.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Sara gathered months of <hl>intelligence</hl>", "over coffee — and beat them"],
+            ["to the launch."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 14",
+      "title": "POSE AS A FRIEND, WORK AS A SPY",
+      "subtitle": "Information is your edge",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 14 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 14 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Pose as a friend, work as a spy.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Pose as a <hl>friend</hl>,", "work as a spy."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 14 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Ask indirect questions in relaxed settings",
+        "Observe tone, habits, and unguarded clues"
+      ],
+      "beats": [
+        {
+          "tts": "Knowing about your rival is critical — and people reveal the most when they feel completely safe.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Knowing about your rival is", "critical — and people reveal the"],
+            ["most when they feel <hl>safe</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 14",
+      "followCta": "Follow for Law 15",
+      "beats": [
+        {
+          "tts": "To read any room effortlessly, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To read any room effortlessly, remember three rules."
+        },
+        {
+          "tts": "One: keep your tone warm and casual.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: keep your tone warm and casual."
+        },
+        {
+          "tts": "Two: ask open questions and listen.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: ask open questions and listen."
+        },
+        {
+          "tts": "Three: notice what they casually reveal.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: notice what they casually reveal."
+        },
+        {
+          "tts": "In every social encounter, the sharpest listener walks away with the truth.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "In every social encounter, the sharpest listener walks away with the truth."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "How Quiet Listeners Gather Every Secret | Law 14",
+    "body": "Ben interrogated people and got shut out. Sara stayed warm, listened casually, and learned the whole playbook.\n\nLaw 14: Pose as a Friend, Work as a Spy (The 48 Laws of Power).\nIn every social encounter, the sharpest listener walks away with the truth.\n\nFollow ◆ Pythonist for Law 15.",
+    "hashtags": "#48LawsOfPower #RobertGreene #SocialSkills #Observation #Strategy #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever learned a huge secret just by staying quiet and listening? 👇"
+  }
+}

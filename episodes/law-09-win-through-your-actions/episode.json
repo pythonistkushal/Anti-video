@@ -1,0 +1,281 @@
+{
+  "slug": "law-09-win-through-your-actions",
+  "title": "Law 9: Win Through Your Actions, Never Through Argument",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 90,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "rohan_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "tense", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ever won an argument at work and somehow walked away with more enemies than before?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Ever won an <hl>argument</hl> at work", "and somehow walked away with"],
+            ["more enemies than before?"]
+          ]
+        },
+        {
+          "tts": "Because proving someone wrong with words wounds their ego — and never changes their mind.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because proving someone wrong", "with words wounds their <hl>ego</hl> —"],
+            ["and never changes their mind."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_rohan_debates",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "rohan_arg", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "vp_stiff", "style": "blazer_bun", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Rohan spent forty minutes dissecting his director's plan in front of the entire team.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Rohan spent forty minutes", "dissecting his director's <hl>plan</hl>"],
+            ["in front of the entire team."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_rohan_sidelined",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 200,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "rohan_out", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "He was technically right — and quietly excluded from every big project after that.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["He was technically right — and", "quietly <hl>excluded</hl> from every"],
+            ["big project after that."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_tara_builds",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 320,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "tara_demo", "style": "hoodie", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "vp_impressed", "style": "blazer_bun", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "rest" },
+          { "id": "peer_watch", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Tara stayed silent, built a working prototype over the weekend, and let the results speak.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Tara stayed silent, built a working", "<hl>prototype</hl> over the weekend,"],
+            ["and let the results speak."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_rohan",
+      "archetype": "split",
+      "labelTop": "Rohan · Won the Debate",
+      "labelBottom": "Tara · Showed the Proof",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_rohan", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_tara", "style": "hoodie", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Rohan humiliated a superior to win a five-minute point.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Rohan humiliated a superior", "to win a five-minute point."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_tara",
+      "archetype": "split",
+      "labelTop": "Rohan · Won the Debate",
+      "labelBottom": "Tara · Showed the Proof",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_rohan2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_tara2", "style": "hoodie", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Tara shipped undeniable proof — and the director adopted her model on the spot.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Tara shipped undeniable <hl>proof</hl> —", "and the director adopted her"],
+            ["model on the spot."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 09",
+      "title": "WIN THROUGH YOUR ACTIONS",
+      "subtitle": "Never through argument",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 9 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 9 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Win through your actions, never through argument.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Win through your <hl>actions</hl>,", "never through argument."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 09 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Skip verbal debates that bruise pride",
+        "Demonstrate the result so nobody can argue"
+      ],
+      "beats": [
+        {
+          "tts": "A visible demonstration convinces without offending, leaving zero room for resistance.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["A visible <hl>demonstration</hl> convinces", "without offending, leaving zero"],
+            ["room for resistance."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 09",
+      "followCta": "Follow for Law 10",
+      "beats": [
+        {
+          "tts": "Next time you disagree with someone in power, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you disagree with someone in power, remember three rules."
+        },
+        {
+          "tts": "One: drop the urge to debate.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: drop the urge to debate."
+        },
+        {
+          "tts": "Two: build a concrete test or demo.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: build a concrete test or demo."
+        },
+        {
+          "tts": "Three: let them discover the win.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: let them discover the win."
+        },
+        {
+          "tts": "Any victory won by argument is a Pyrrhic one; only actions truly persuade.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Any victory won by argument is a Pyrrhic one; only actions truly persuade."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Winning Arguments Hurts Your Career | Law 9",
+    "body": "Rohan won the meeting debate and lost every big project after. Tara stayed quiet, built the prototype, and won.\n\nLaw 9: Win Through Your Actions, Never Through Argument (The 48 Laws of Power).\nAny victory won by argument is a Pyrrhic one; only actions truly persuade.\n\nFollow ◆ Pythonist for Law 10.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Communication #CareerAdvice #PowerDynamics #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Team debate or team show-don't-tell? Let me know below 👇"
+  }
+}

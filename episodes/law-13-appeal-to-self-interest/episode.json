@@ -1,0 +1,281 @@
+{
+  "slug": "law-13-appeal-to-self-interest",
+  "title": "Law 13: Appeal to Self-Interest, Never to Mercy or Gratitude",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 90,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "eli_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do people suddenly forget every favor you ever did for them the moment you ask for help?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do people suddenly <hl>forget</hl>", "every favor you ever did for them"],
+            ["the moment you ask for help?"]
+          ]
+        },
+        {
+          "tts": "Because past gratitude feels like a debt — and people avoid debts while chasing future gain.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because past gratitude feels like", "a <hl>debt</hl> — and people avoid debts"],
+            ["while chasing future gain."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_eli_reminds",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "eli_plead", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "worried", "pose": "presenting" },
+          { "id": "partner_cold", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "neutral", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Eli reminded a former partner of every late night he covered for him years ago.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Eli reminded a former partner", "of every late night he <hl>covered</hl>"],
+            ["for him years ago."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_eli_ignored",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 195,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "eli_wait", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "The partner felt guilted, made polite excuses, and left Eli's message unanswered.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["The partner felt <hl>guilted</hl>, made", "polite excuses, and left Eli's"],
+            ["message unanswered."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_maya_pitches_upside",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 325,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "maya_pitch", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "partner_keen", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "holding_tablet" },
+          { "id": "advisor", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Maya never mentioned past favors — she showed him exactly how the deal grew his revenue.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Maya never mentioned past favors —", "she showed him exactly how the"],
+            ["deal grew his <hl>revenue</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_eli",
+      "archetype": "split",
+      "labelTop": "Eli · Appealed to Gratitude",
+      "labelBottom": "Maya · Appealed to Gain",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_eli", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_maya", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Eli leaned on history and got silence in return.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Eli leaned on history and got", "silence in return."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_maya",
+      "archetype": "split",
+      "labelTop": "Eli · Appealed to Gratitude",
+      "labelBottom": "Maya · Appealed to Gain",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_eli2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_maya2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Maya aligned with his self-interest — and got a signed check the next morning.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Maya aligned with his <hl>self-interest</hl> —", "and got a signed check"],
+            ["the next morning."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 13",
+      "title": "APPEAL TO SELF-INTEREST",
+      "subtitle": "Never to mercy or gratitude",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 13 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 13 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "When asking for help, appeal to self-interest, never to mercy or gratitude.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["When asking for help, appeal to", "<hl>self-interest</hl>, never to mercy or gratitude."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 13 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Past favors create guilt, not motivation",
+        "Clear future upside creates instant action"
+      ],
+      "beats": [
+        {
+          "tts": "Show people how helping you directly advances what they already want.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Show people how helping you", "directly <hl>advances</hl> what they"],
+            ["already want."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 13",
+      "followCta": "Follow for Law 14",
+      "beats": [
+        {
+          "tts": "Next time you need someone's backing, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you need someone's backing, remember three rules."
+        },
+        {
+          "tts": "One: never bring up old favors.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never bring up old favors."
+        },
+        {
+          "tts": "Two: lead with what they gain.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: lead with what they gain."
+        },
+        {
+          "tts": "Three: make saying yes effortless.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: make saying yes effortless."
+        },
+        {
+          "tts": "Self-interest is the sharpest lever in human nature; use it openly.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Self-interest is the sharpest lever in human nature; use it openly."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Asking for Favors Backfires | Law 13",
+    "body": "Eli reminded a partner of past favors and got ghosted. Maya showed him his future upside and got a signed check.\n\nLaw 13: Appeal to Self-Interest, Never to Mercy or Gratitude (The 48 Laws of Power).\nSelf-interest is the sharpest lever in human nature; use it openly.\n\nFollow ◆ Pythonist for Law 14.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Influence #Negotiation #SelfInterest #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you frame asks around what you need or what they gain? 👇"
+  }
+}

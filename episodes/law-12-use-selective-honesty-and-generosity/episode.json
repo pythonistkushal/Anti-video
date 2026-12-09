@@ -1,0 +1,281 @@
+{
+  "slug": "law-12-use-selective-honesty-and-generosity",
+  "title": "Law 12: Use Selective Honesty and Generosity to Disarm Your Victim",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "nadia_night", "style": "blazer_bun", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do even the most suspicious people lower their guard after one unexpected act of honesty?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do even the most <hl>suspicious</hl>", "people lower their guard after one"],
+            ["unexpected act of honesty?"]
+          ]
+        },
+        {
+          "tts": "Because a well-timed truth disarms skepticism faster than a hundred polished promises.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because a well-timed <hl>truth</hl> disarms", "skepticism faster than a hundred"],
+            ["polished promises."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_omar_oversells",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "omar_sell", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "excited", "pose": "presenting" },
+          { "id": "investor_cyn", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Omar pitched a skeptical investor by claiming his startup had zero risks and zero flaws.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Omar pitched a skeptical investor", "by claiming his startup had <hl>zero</hl>"],
+            ["risks and zero flaws."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_omar_rejected",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 150,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "omar_rej", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "It sounded too rehearsed — and the investor walked out in five minutes.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["It sounded too <hl>rehearsed</hl> — and", "the investor walked out in"],
+            ["five minutes."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_nadia_disarms",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "nadia_open", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "inv_1", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "inv_2", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Nadia opened by admitting one real flaw first — then shared free research before asking for anything.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Nadia opened by admitting one", "<hl>real flaw</hl> first — then shared"],
+            ["free research before asking for anything."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_omar",
+      "archetype": "split",
+      "labelTop": "Omar · Forced Perfection",
+      "labelBottom": "Nadia · Disarmed With Candor",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_omar", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_nadia", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Omar's flawless pitch triggered instant distrust.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Omar's flawless pitch triggered", "instant distrust."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_nadia",
+      "archetype": "split",
+      "labelTop": "Omar · Forced Perfection",
+      "labelBottom": "Nadia · Disarmed With Candor",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_omar2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_nadia2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Nadia's strategic honesty lowered every wall — and closed the seed round.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Nadia's strategic <hl>honesty</hl> lowered", "every wall — and closed"],
+            ["the seed round."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 12",
+      "title": "SELECTIVE HONESTY & GENEROSITY",
+      "subtitle": "Disarm skepticism early",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 12 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 12 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Use selective honesty and generosity to disarm your victim.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Use selective <hl>honesty</hl> and", "generosity to disarm your victim."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 12 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "One sincere move neutralizes deep suspicion",
+        "Give value first before making your ask"
+      ],
+      "beats": [
+        {
+          "tts": "A single candid admission builds more trust than a dozen defensive guarantees.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["A single <hl>candid</hl> admission builds", "more trust than a dozen"],
+            ["defensive guarantees."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 12",
+      "followCta": "Follow for Law 13",
+      "beats": [
+        {
+          "tts": "When facing a guarded room, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "When facing a guarded room, remember three rules."
+        },
+        {
+          "tts": "One: admit a small flaw upfront.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: admit a small flaw upfront."
+        },
+        {
+          "tts": "Two: offer genuine value with no strings.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: offer genuine value with no strings."
+        },
+        {
+          "tts": "Three: let their own trust lower their guard.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: let their own trust lower their guard."
+        },
+        {
+          "tts": "One sincere move covers a dozen doubts and opens the door to agreement.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "One sincere move covers a dozen doubts and opens the door to agreement."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "How One Honest Flaw Wins Over Skeptics | Law 12",
+    "body": "Omar pitched perfection and got walked out on. Nadia admitted a real flaw upfront, gave free research, and closed the round.\n\nLaw 12: Use Selective Honesty and Generosity to Disarm Your Victim (The 48 Laws of Power).\nOne sincere move covers a dozen doubts and opens the door to agreement.\n\nFollow ◆ Pythonist for Law 13.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Persuasion #SalesPsychology #Trust #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Does admitting a flaw early make you trust someone more? Comment below 👇"
+  }
+}
