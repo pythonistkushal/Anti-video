@@ -1,21 +1,22 @@
 <div align="center">
 
-# ◆ Pythonist — Modular Viral Reel Engine
+# ◆ Pythonist — Modular Viral Reel Engine & Daily TikTok Publisher
 
-**Automated 9:16 Full HD vertical video engine turning declarative JSON scripts into studio-grade short-form reels.**
+**Automated 9:16 Full HD vertical video engine turning declarative JSON scripts into studio-grade short-form reels — paired with zero-intervention daily TikTok publishing via GitHub Actions.**
 
 ![Resolution](https://img.shields.io/badge/Resolution-1080×1920%20(9%3A16)-1B2432?style=for-the-badge)
 ![Frame Rate](https://img.shields.io/badge/FPS-30%20fps-D4943A?style=for-the-badge)
 ![Loudness](https://img.shields.io/badge/Mastering--16.0%20LUFS-4A6B5D?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.12-2B3E54?style=for-the-badge)
+![Automation](https://img.shields.io/badge/GitHub%20Actions-Daily%20TikTok-121822?style=for-the-badge)
 
 </div>
 
 ---
 
-## ✨ What It Does
+## ✨ Overview
 
-`Anti-video` powers the **◆ Pythonist** short-form series (including *The 48 Laws of Power*). From a single `episode.json` spec, the engine synthesizes expressive narration, aligns word-level timestamps, composes animated SVG scenes & concept diagrams in **HyperFrames + GSAP**, masters broadcast audio, renders `1080×1920` MP4s, and runs automated post-render QA.
+`Anti-video` powers the **◆ Pythonist** short-form series (*The 48 Laws of Power*, Laws 1–48). From a single `episode.json` spec, the engine synthesizes expressive narration, aligns word-level timestamps, composes animated SVG scenes & concept diagrams in **HyperFrames + GSAP**, masters broadcast audio, renders `1080×1920` MP4s, runs automated post-render QA, and publishes one episode per day to TikTok.
 
 ### Core Capabilities
 
@@ -31,8 +32,8 @@
   - `2.05×` zoomed face hook (`0–3s`), `5%` continuous push-in on every scene, `3.3s` eye blinks, flickering pendant lamps, animated concept diagrams (`balance_scale`, `orbit_crown`, `flow_steps`), and crisp hard cuts.
 - **✅ Automated Post-Render QA**
   - Every render runs `qa_verify_mp4()` via `ffprobe`/`ffmpeg` + `numpy` to verify duration and guarantee **0 blank frames**.
-- **📱 TikTok Posting Kit**
-  - Automatically generates `tiktok-caption.txt` (title, caption body, hashtags, and pinned comment) alongside each episode.
+- **📱 Daily Automated TikTok Publishing**
+  - [`.github/workflows/daily-tiktok.yml`](.github/workflows/daily-tiktok.yml) runs daily at **14:00 UTC (9:00 AM EST)**, refreshes the OAuth token automatically, downloads the next unposted MP4 from your GitHub Release, publishes it with full title + body + hashtags, and commits `posted.json`.
 
 ---
 
@@ -52,19 +53,26 @@ Defined in [`engine/themes.py`](engine/themes.py) and configurable per-project o
 
 ```text
 viralreel/
+├── .github/workflows/
+│   └── daily-tiktok.yml     # Daily 14:00 UTC TikTok publisher + manual dry-run trigger
 ├── config.json              # Global brand, resolution, TTS, theme & directory settings
 ├── style-sheet.md           # 10/10 Full HD production standard & episode spec rules
+├── posted.json              # Persistent queue state of published episode slugs
 ├── engine/
 │   ├── render.py            # CLI entry point, HyperFrames runner & post-render QA
 │   ├── audio.py             # Chatterbox/Edge-TTS, Seed-VC, SFX, ambient bed & -16 LUFS mix
 │   ├── composer.py          # HyperFrames HTML + GSAP timeline & word-sync caption builder
 │   ├── scenes.py            # Procedural SVG characters, studio rooms & animated diagrams
 │   └── themes.py            # Pluggable editorial color palettes
+├── scripts/
+│   ├── post_daily.py        # TikTok Content Posting API v2 publisher + token auto-refresh
+│   └── get_tiktok_token.py  # Local OAuth2 PKCE helper (http://localhost:3455/callback/)
+├── docs/                    # GitHub Pages (Terms, Privacy, TikTok verification, app icon)
 ├── episodes/
 │   └── <slug>/
 │       ├── episode.json     # Declarative script, beats, visuals & TikTok metadata
 │       ├── tiktok-caption.txt
-│       └── <slug>.mp4       # Rendered output (gitignored)
+│       └── <slug>.mp4       # Rendered output (gitignored; hosted in GitHub Releases)
 ├── projects/                # Generated HyperFrames build workspaces (gitignored)
 ├── Rawfootage/              # Raw voice recordings for cloning (gitignored)
 ├── voice/                   # Prepared 22s reference WAVs (gitignored)
@@ -73,7 +81,7 @@ viralreel/
 
 ---
 
-## 🚀 Quickstart
+## 🚀 Rendering Episodes Locally
 
 ### Prerequisites
 
@@ -102,6 +110,30 @@ python -m engine.render --set-voice "Rawfootage/my-voice.m4a"
 # 6. Swap a cloned voice onto an already-rendered MP4 (no video re-render)
 python -m engine.render episodes/law-01-never-outshine-the-master/episode.json --remux-voice
 ```
+
+---
+
+## 🤖 Daily TikTok Automation (GitHub Actions)
+
+1. **Host Rendered MP4s:** Attach your `episodes/*/*.mp4` files to a GitHub Release (e.g. tag `episodes-media`).
+2. **Generate OAuth Tokens:**
+   ```powershell
+   python scripts/get_tiktok_token.py
+   ```
+3. **Configure GitHub Repository Secrets** (*Settings → Secrets and variables → Actions*):
+   - `TIKTOK_CLIENT_KEY`
+   - `TIKTOK_CLIENT_SECRET`
+   - `TIKTOK_REFRESH_TOKEN`
+   - `TIKTOK_ACCESS_TOKEN`
+4. **Configure GitHub Repository Variables:**
+   - `MEDIA_BASE_URL` = `https://github.com/pythonistkushal/Anti-video/releases/download/episodes-media`
+   - `TIKTOK_MODE` = `direct` *(default)* or `inbox`
+   - `TIKTOK_PRIVACY_LEVEL` = `PUBLIC_TO_EVERYONE` *(default once Production app is approved)* or `SELF_ONLY`
+5. **Dry-Run Test:**
+   ```powershell
+   python scripts/post_daily.py --dry-run
+   ```
+   Or trigger **Actions → Daily TikTok Post → Run workflow** on GitHub.
 
 ---
 

@@ -67,8 +67,8 @@ def main() -> None:
     parser.add_argument("--client-secret", help="TikTok App Client Secret")
     parser.add_argument(
         "--scopes",
-        default="user.info.basic,video.upload",
-        help="Comma-separated scopes (default: user.info.basic,video.upload)",
+        default="user.info.basic,video.upload,video.publish",
+        help="Comma-separated scopes (default: user.info.basic,video.upload,video.publish)",
     )
     args = parser.parse_args()
 

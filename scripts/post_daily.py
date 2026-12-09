@@ -138,9 +138,10 @@ def _upload_mp4_binary(upload_url: str, mp4_path: Path) -> None:
 def build_caption(spec: dict) -> str:
     tk = spec["tiktok"]
     title = tk.get("title", "").strip()
+    body = tk.get("body", "").strip()
     hashtags = tk.get("hashtags", "").strip()
-    # TikTok post title max ~150-2200 chars depending on endpoint; keep concise & rich
-    return f"{title}\n\n{hashtags}".strip()
+    parts = [p for p in (title, body, hashtags) if p]
+    return "\n\n".join(parts)[:2200]
 
 
 def publish_episode(
@@ -255,8 +256,8 @@ def main() -> None:
         spec,
         token=token,
         media_base_url=os.environ.get("MEDIA_BASE_URL", "").strip(),
-        mode=os.environ.get("TIKTOK_MODE", "inbox").strip().lower(),
-        privacy_level=os.environ.get("TIKTOK_PRIVACY_LEVEL", "SELF_ONLY").strip(),
+        mode=os.environ.get("TIKTOK_MODE", "direct").strip().lower(),
+        privacy_level=os.environ.get("TIKTOK_PRIVACY_LEVEL", "PUBLIC_TO_EVERYONE").strip(),
         dry_run=args.dry_run,
     )
 

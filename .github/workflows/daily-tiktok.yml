@@ -34,8 +34,8 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
-          TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
-          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL || 'SELF_ONLY' }}
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'direct' }}
+          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL || 'PUBLIC_TO_EVERYONE' }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python scripts/post_daily.py --dry-run
