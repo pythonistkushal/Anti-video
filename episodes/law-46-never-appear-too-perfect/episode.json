@@ -1,0 +1,278 @@
+{
+  "slug": "law-46-never-appear-too-perfect",
+  "title": "Law 46: Never Appear Too Perfect",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "dev_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do people secretly root against someone who seems flawless at everything?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do people secretly root", "against someone who seems <hl>flawless</hl>", "at everything?"]
+          ]
+        },
+        {
+          "tts": "Because perfection triggers silent envy — while small harmless flaws make you relatable and safe.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because perfection triggers <hl>envy</hl> —", "while small flaws make you", "relatable and safe."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_dev_flawless",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "dev_star", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "happy", "pose": "presenting" },
+          { "id": "peer_envy", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Dev hit every target, never admitted a mistake, and polished every word until he seemed robotic.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Dev hit every target, never", "admitted a mistake, and seemed"],
+            ["almost <hl>robotic</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_dev_sabotaged",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 170,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "dev_targeted", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "His peers felt inferior around him — and started whispering behind his back to pull him down.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["His peers felt inferior — and", "started <hl>whispering</hl> behind his"],
+            ["back to pull him down."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_sara_human",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "sara_warm", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "peer_1", "style": "casual_sweater", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "peer_2", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "excited", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sara crushed big goals too — yet joked about her messy desk and asked peers for advice.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Sara crushed big goals — yet", "joked about small <hl>quirks</hl> and"],
+            ["asked peers for advice."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_dev",
+      "archetype": "split",
+      "labelTop": "Dev · Projected Perfection",
+      "labelBottom": "Sara · Stayed Human",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_dev", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_sara", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Dev's perfection invited silent resentment.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Dev's perfection invited silent", "resentment."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_sara",
+      "archetype": "split",
+      "labelTop": "Dev · Projected Perfection",
+      "labelBottom": "Sara · Stayed Human",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_dev2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_sara2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sara deflected envy completely — and had allies cheering for every promotion she won.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Sara deflected <hl>envy</hl> completely —", "and had allies cheering for"],
+            ["every win."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 46",
+      "title": "NEVER APPEAR TOO PERFECT",
+      "subtitle": "Envy creates silent enemies",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 46 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 46 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Never appear too perfect.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Never appear <hl>too perfect</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 46 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Flawlessness breeds hidden envy and sabotage",
+        "Harmless imperfections disarm jealousy fast"
+      ],
+      "beats": [
+        {
+          "tts": "Occasionally display small harmless flaws so others feel comfortable and never resent your rise.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Display small <hl>harmless flaws</hl>", "so others never resent your rise."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 46",
+      "followCta": "Follow for Law 47",
+      "beats": [
+        {
+          "tts": "To rise without triggering envy, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To rise without triggering envy, remember three rules."
+        },
+        {
+          "tts": "One: share credit generously.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: share credit generously."
+        },
+        {
+          "tts": "Two: admit small, harmless weaknesses.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: admit small, harmless weaknesses."
+        },
+        {
+          "tts": "Three: ask peers for their advice.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: ask peers for their advice."
+        },
+        {
+          "tts": "Only gods and the dead can seem perfect with impunity; stay human to stay safe.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Only gods and the dead can seem perfect with impunity; stay human to stay safe."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Looking Too Perfect Makes People Envy You | Law 46",
+    "body": "Dev seemed flawless and got pulled down by silent envy. Sara showed harmless human quirks and won allies.\n\nLaw 46: Never Appear Too Perfect (The 48 Laws of Power).\nOnly gods and the dead can seem perfect with impunity; stay human to stay safe.\n\nFollow ◆ Pythonist for Law 47.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Psychology #Envy #SocialSkills #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you think admitting small flaws makes someone more likable? 👇"
+  }
+}

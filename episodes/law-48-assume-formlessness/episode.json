@@ -1,0 +1,280 @@
+{
+  "slug": "law-48-assume-formlessness",
+  "title": "Law 48: Assume Formlessness",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "arav_night", "style": "hoodie", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do rigid empires collapse overnight while adaptable outsiders quietly take over?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do rigid <hl>empires</hl> collapse", "overnight while adaptable outsiders"],
+            ["quietly take over?"]
+          ]
+        },
+        {
+          "tts": "Because anything with a fixed shape can be attacked — while water has no form to break.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because anything with a <hl>fixed shape</hl>", "can be attacked — while water has"],
+            ["no form to break."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_arav_rigid",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "arav_stiff", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "folded" },
+          { "id": "market_shift", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "excited", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Arav locked his agency into a five-year fixed playbook and refused to touch new tools.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Arav locked his agency into a", "five-year <hl>fixed playbook</hl> and"],
+            ["refused new tools."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_arav_shattered",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 180,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "arav_broke", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When the market shifted, his rigid structure shattered — and nimble rivals took his clients.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["When the market shifted, his", "rigid structure <hl>shattered</hl> — and"],
+            ["nimble rivals took his clients."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_maya_fluid",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "maya_fluid", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "team_1", "style": "hoodie", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "team_2", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "excited", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Maya kept zero dogma, adapted every quarter, and flowed straight into every new opportunity.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Maya kept zero dogma, <hl>adapted</hl>", "every quarter, and flowed into"],
+            ["every new opportunity."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_arav",
+      "archetype": "split",
+      "labelTop": "Arav · Clung to Rigid Rules",
+      "labelBottom": "Maya · Moved Like Water",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_arav", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_maya", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Arav defended yesterday's rules and broke.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Arav defended yesterday's rules", "and broke."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_maya",
+      "archetype": "split",
+      "labelTop": "Arav · Clung to Rigid Rules",
+      "labelBottom": "Maya · Moved Like Water",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_arav2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_maya2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Maya stayed formless — and thrived through three market waves in a row.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Maya stayed <hl>formless</hl> — and", "thrived through three market waves"],
+            ["in a row."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 48",
+      "title": "ASSUME FORMLESSNESS",
+      "subtitle": "Nothing is fixed, everything adapts",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 48 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 48 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Assume formlessness.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Assume <hl>formlessness</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 48 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Avoid rigid plans that opponents can target",
+        "Stay fluid so you absorb and redirect change"
+      ],
+      "beats": [
+        {
+          "tts": "By taking a visible, rigid form, you open yourself to attack; keep yourself adaptable and fluid.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Keep yourself <hl>adaptable</hl> and", "fluid so nothing can break you."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 48",
+      "followCta": "Follow for the Next Series",
+      "beats": [
+        {
+          "tts": "For the final law of power, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "For the final law of power, remember three rules."
+        },
+        {
+          "tts": "One: never fall in love with one plan.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never fall in love with one plan."
+        },
+        {
+          "tts": "Two: adapt faster than the room shifts.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: adapt faster than the room shifts."
+        },
+        {
+          "tts": "Three: flow like water around obstacles.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: flow like water around obstacles."
+        },
+        {
+          "tts": "Nothing is permanent except change; assume formlessness and outlast everything.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Nothing is permanent except change; assume formlessness and outlast everything."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "The Final Law of Power: Move Like Water | Law 48",
+    "body": "Arav clung to a fixed playbook and shattered. Maya stayed formless and thrived through three market shifts.\n\nLaw 48: Assume Formlessness (The 48 Laws of Power).\nNothing is permanent except change; assume formlessness and outlast everything.\n\nFollow ◆ Pythonist for the next series.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Adaptability #Strategy #Mindset #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Which of all 48 Laws of Power hit you the hardest? Comment below 👇"
+  }
+}

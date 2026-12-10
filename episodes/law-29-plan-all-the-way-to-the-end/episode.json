@@ -1,0 +1,281 @@
+{
+  "slug": "law-29-plan-all-the-way-to-the-end",
+  "title": "Law 29: Plan All the Way to the End",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 90,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "max_night", "style": "hoodie", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do so many exciting launches collapse right after their biggest opening week?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do so many exciting launches", "<hl>collapse</hl> right after their"],
+            ["biggest opening week?"]
+          ]
+        },
+        {
+          "tts": "Because excitement gets you started — but only planning to the end keeps you alive.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because excitement gets you", "started — only <hl>planning</hl> to the"],
+            ["end keeps you alive."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_max_rushes",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "max_hype", "style": "hoodie", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "excited", "pose": "presenting" },
+          { "id": "ops_worried", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Max ran a massive viral promo without checking fulfillment, support, or cash-flow timing.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Max ran a massive <hl>viral</hl> promo", "without checking fulfillment,"],
+            ["support, or cash-flow timing."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_max_overwhelmed",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 210,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "max_burn", "style": "hoodie", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Orders flooded in, shipments delayed for months, and refunds wiped out the company.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Orders flooded in, shipments", "delayed, and <hl>refunds</hl> wiped out"],
+            ["the company."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_nora_maps",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 330,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "nora_plan", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "ops_lead", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "fin_lead", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Nora reverse-engineered every bottleneck from delivery back to day one before spending a dollar.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Nora mapped every <hl>bottleneck</hl>", "from delivery back to day one"],
+            ["before spending a dollar."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_max",
+      "archetype": "split",
+      "labelTop": "Max · Planned Step One",
+      "labelBottom": "Nora · Planned the Endgame",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_max", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_nora", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Max was undone by the very success he wished for.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Max was undone by the very", "success he wished for."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_nora",
+      "archetype": "split",
+      "labelTop": "Max · Planned Step One",
+      "labelBottom": "Nora · Planned the Endgame",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_max2", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_nora2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Nora scaled smoothly through peak demand — and kept every customer.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Nora scaled smoothly through", "<hl>peak demand</hl> — and kept"],
+            ["every customer."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 29",
+      "title": "PLAN ALL THE WAY TO THE END",
+      "subtitle": "The ending is everything",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 29 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 29 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Plan all the way to the end.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["<hl>Plan</hl> all the way to the end."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 29 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Anticipate second-order effects and risks",
+        "Account for every consequence before starting"
+      ],
+      "beats": [
+        {
+          "tts": "By thinking several moves ahead, fortune never catches you unprepared.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["By thinking several <hl>moves</hl>", "ahead, fortune never catches"],
+            ["you unprepared."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 29",
+      "followCta": "Follow for Law 30",
+      "beats": [
+        {
+          "tts": "Before launching your next big move, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Before launching your next big move, remember three rules."
+        },
+        {
+          "tts": "One: define the exact finish line first.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: define the exact finish line first."
+        },
+        {
+          "tts": "Two: stress-test what happens if you win.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: stress-test what happens if you win."
+        },
+        {
+          "tts": "Three: prepare contingencies for every obstacle.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: prepare contingencies for every obstacle."
+        },
+        {
+          "tts": "The ending is everything; plan all the way to it before you take step one.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "The ending is everything; plan all the way to it before you take step one."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Most Launches Collapse After Week One | Law 29",
+    "body": "Max launched without an endgame and drowned in refunds. Nora mapped every step to the finish line and scaled.\n\nLaw 29: Plan All the Way to the End (The 48 Laws of Power).\nThe ending is everything; plan all the way to it before you take step one.\n\nFollow ◆ Pythonist for Law 30.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Planning #Entrepreneurship #Strategy #Pythonist #LearnOnTikTok",
+    "pinnedComment": "How many steps ahead do you usually plan before starting? 👇"
+  }
+}

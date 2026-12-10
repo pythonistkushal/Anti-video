@@ -1,0 +1,281 @@
+{
+  "slug": "law-37-create-compelling-spectacles",
+  "title": "Law 37: Create Compelling Spectacles",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 90,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "omar_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do unforgettable visual moments stay in people's minds longer than any speech?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do unforgettable <hl>visual</hl>", "moments stay in people's minds"],
+            ["longer than any speech?"]
+          ]
+        },
+        {
+          "tts": "Because words invite debate — while striking imagery bypasses logic and hits emotion.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because words invite debate —", "while <hl>imagery</hl> bypasses logic"],
+            ["and hits emotion."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_omar_memos",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "omar_dry", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "neutral", "pose": "holding_tablet" },
+          { "id": "crowd_yawn", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Omar sent out twenty-page PDFs explaining why his product beat every rival.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Omar sent out twenty-page PDFs", "explaining why his <hl>product</hl> beat"],
+            ["every rival."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_omar_unopened",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 210,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "omar_unseen", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Nobody read past page one — and the launch faded before it began.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Nobody read past page one —", "and the launch <hl>faded</hl> before"],
+            ["it began."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_zara_stages",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 325,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "zara_show", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "excited", "pose": "presenting" },
+          { "id": "press_1", "style": "casual_sweater", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "holding_tablet" },
+          { "id": "press_2", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Zara staged a live thirty-second stress test on stage that made the whole room gasp.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Zara staged a live <hl>stress test</hl>", "on stage that made the whole"],
+            ["room gasp."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_omar",
+      "archetype": "split",
+      "labelTop": "Omar · Wrote Explanations",
+      "labelBottom": "Zara · Staged a Spectacle",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_omar", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_zara", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Omar asked busy people to read fine print.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Omar asked busy people to", "read fine print."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_zara",
+      "archetype": "split",
+      "labelTop": "Omar · Wrote Explanations",
+      "labelBottom": "Zara · Staged a Spectacle",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_omar2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_zara2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "One clip of Zara's live demo went viral — and sold out her inventory in an hour.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["One clip of Zara's live <hl>demo</hl>", "went viral — and sold out her"],
+            ["inventory in an hour."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 37",
+      "title": "CREATE COMPELLING SPECTACLES",
+      "subtitle": "Visual drama commands attention",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 37 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 37 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Create compelling spectacles.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Create compelling", "<hl>spectacles</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 37 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Turn abstract claims into vivid scenes",
+        "Symbolic visuals silence endless skepticism"
+      ],
+      "beats": [
+        {
+          "tts": "Dazzle the eye with symbols and grand gestures so no one questions your authority.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Dazzle the eye with <hl>symbols</hl>", "and gestures so no one questions"],
+            ["your authority."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 37",
+      "followCta": "Follow for Law 38",
+      "beats": [
+        {
+          "tts": "Next time you launch or present, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you launch or present, remember three rules."
+        },
+        {
+          "tts": "One: show, never just tell.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: show, never just tell."
+        },
+        {
+          "tts": "Two: design one unforgettable visual moment.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: design one unforgettable visual moment."
+        },
+        {
+          "tts": "Three: let imagery carry your message.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: let imagery carry your message."
+        },
+        {
+          "tts": "Striking imagery and grand gestures create an aura no argument can match.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Striking imagery and grand gestures create an aura no argument can match."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why One Visual Moment Beats 20 Pages of Proof | Law 37",
+    "body": "Omar sent 20-page PDFs nobody read. Zara staged one 30-second live test and sold out in an hour.\n\nLaw 37: Create Compelling Spectacles (The 48 Laws of Power).\nStriking imagery and grand gestures create an aura no argument can match.\n\nFollow ◆ Pythonist for Law 38.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Marketing #Presentation #VisualStorytelling #Pythonist #LearnOnTikTok",
+    "pinnedComment": "What's the most memorable product demo you've ever seen? 👇"
+  }
+}

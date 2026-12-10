@@ -1,0 +1,281 @@
+{
+  "slug": "law-24-play-the-perfect-courtier",
+  "title": "Law 24: Play the Perfect Courtier",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "rohit_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do people who ignore office politics almost always lose to those who master them quietly?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do people who ignore", "<hl>office politics</hl> almost always"],
+            ["lose to those who master them?"]
+          ]
+        },
+        {
+          "tts": "Because every hierarchy is a court — and clumsy honesty gets punished faster than flattery.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because every hierarchy is a", "<hl>court</hl> — and clumsy honesty"],
+            ["gets punished faster than tact."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_rohit_blunt",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "rohit_blunt", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "vp_annoyed", "style": "blazer_bun", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Rohit corrected senior executives bluntly in meetings and refused to play along with rituals.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Rohit corrected executives", "<hl>bluntly</hl> in meetings and refused"],
+            ["to play along with rituals."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_rohit_passed",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 180,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "rohit_passed", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "He delivered strong numbers — yet stayed stuck in the exact same role for four years.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["He delivered strong numbers —", "yet stayed <hl>stuck</hl> in the same"],
+            ["role for four years."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_elena_grace",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 310,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "elena_poised", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "exec_1", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "exec_2", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "excited", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Elena practiced subtle diplomacy, praised peers publicly, and never embarrassed anyone above her.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Elena practiced subtle <hl>diplomacy</hl>,", "praised peers, and never"],
+            ["embarrassed anyone above her."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_rohit",
+      "archetype": "split",
+      "labelTop": "Rohit · Fought the Court",
+      "labelBottom": "Elena · Mastered the Court",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_rohit", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_elena", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Rohit thought competence alone would protect him.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Rohit thought competence alone", "would protect him."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_elena",
+      "archetype": "split",
+      "labelTop": "Rohit · Fought the Court",
+      "labelBottom": "Elena · Mastered the Court",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_rohit2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_elena2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Elena earned sponsors in every room — and rose to vice president in eighteen months.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Elena earned <hl>sponsors</hl> in every", "room — and rose to vice president"],
+            ["in eighteen months."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 24",
+      "title": "PLAY THE PERFECT COURTIER",
+      "subtitle": "Master grace and diplomacy",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 24 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 24 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Play the perfect courtier.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Play the perfect <hl>courtier</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 24 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Practice indirection instead of blunt confrontation",
+        "Stay gracious to allies and rivals alike"
+      ],
+      "beats": [
+        {
+          "tts": "The ideal courtier thrives by reading moods, flattering subtly, and never appearing desperate.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["The ideal courtier thrives by", "<hl>reading moods</hl> and never"],
+            ["appearing desperate."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 24",
+      "followCta": "Follow for Law 25",
+      "beats": [
+        {
+          "tts": "To rise smoothly inside any organization, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To rise smoothly inside any organization, remember three rules."
+        },
+        {
+          "tts": "One: avoid bragging and blunt criticism.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: avoid bragging and blunt criticism."
+        },
+        {
+          "tts": "Two: match your style to leadership.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: match your style to leadership."
+        },
+        {
+          "tts": "Three: deliver bad news with solutions.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: deliver bad news with solutions."
+        },
+        {
+          "tts": "Grace and tact open doors that raw talent alone can never unlock.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Grace and tact open doors that raw talent alone can never unlock."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Raw Talent Still Loses to Tact | Law 24",
+    "body": "Rohit corrected executives bluntly and stayed stuck. Elena mastered diplomacy and rose to VP.\n\nLaw 24: Play the Perfect Courtier (The 48 Laws of Power).\nGrace and tact open doors that raw talent alone can never unlock.\n\nFollow ◆ Pythonist for Law 25.",
+    "hashtags": "#48LawsOfPower #RobertGreene #OfficePolitics #Leadership #CareerGrowth #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you seen tact beat raw talent in your workplace? 👇"
+  }
+}

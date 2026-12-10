@@ -1,0 +1,280 @@
+{
+  "slug": "law-38-think-as-you-like-but-behave-like-others",
+  "title": "Law 38: Think as You Like but Behave Like Others",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "dev_night", "style": "hoodie", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do outspoken rebels get pushed out before their best ideas ever get heard?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do outspoken <hl>rebels</hl> get", "pushed out before their best"],
+            ["ideas ever get heard?"]
+          ]
+        },
+        {
+          "tts": "Because flaunting how different you are makes the group feel judged — and unite against you.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because flaunting how <hl>different</hl>", "you are makes the group unite"],
+            ["against you."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_dev_mocks_norms",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "dev_rebel", "style": "hoodie", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "team_stiff", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Dev mocked his new company's traditions on day one and bragged about breaking every norm.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Dev mocked his new company's", "<hl>traditions</hl> on day one and"],
+            ["bragged about breaking norms."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_dev_isolated",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 170,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "dev_out", "style": "hoodie", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Every proposal he wrote was voted down — not on merit, but out of pure spite.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Every proposal he wrote was", "voted down — out of <hl>pure spite</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_sara_blends",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "sara_blend", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "exec_1", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "exec_2", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sara kept her radical ideas private, respected every local custom, and gained full trust first.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Sara kept her radical ideas", "private, respected <hl>customs</hl>, and"],
+            ["gained full trust first."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_dev",
+      "archetype": "split",
+      "labelTop": "Dev · Flaunted Rebellion",
+      "labelBottom": "Sara · Blended In to Lead",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_dev", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_sara", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Dev traded real influence for cheap shock value.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Dev traded real influence for", "cheap shock value."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_sara",
+      "archetype": "split",
+      "labelTop": "Dev · Flaunted Rebellion",
+      "labelBottom": "Sara · Blended In to Lead",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_dev2", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_sara2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Once promoted to lead, Sara quietly transformed the entire system from the inside.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Once promoted, Sara quietly", "<hl>transformed</hl> the entire system"],
+            ["from the inside."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 38",
+      "title": "BEHAVE LIKE OTHERS",
+      "subtitle": "Think as you like privately",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 38 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 38 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Think as you like, but behave like others.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Think as you like, but", "<hl>behave</hl> like others."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 38 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Keep unconventional views for trusted allies",
+        "Wear the common mask to earn room to act"
+      ],
+      "beats": [
+        {
+          "tts": "Share your originality only with tolerant friends; in public, blend smoothly with the crowd.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Share originality with trusted", "friends; in public, <hl>blend</hl> with"],
+            ["the crowd."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 38",
+      "followCta": "Follow for Law 39",
+      "beats": [
+        {
+          "tts": "When entering any conservative culture, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "When entering any conservative culture, remember three rules."
+        },
+        {
+          "tts": "One: respect surface customs at first.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: respect surface customs at first."
+        },
+        {
+          "tts": "Two: keep bold beliefs for private rooms.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: keep bold beliefs for private rooms."
+        },
+        {
+          "tts": "Three: change the rules after earning trust.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: change the rules after earning trust."
+        },
+        {
+          "tts": "Never make people feel inferior for their customs; blend in and stay free inside.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Never make people feel inferior for their customs; blend in and stay free inside."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Blending In Gives You More Power | Law 38",
+    "body": "Dev mocked company customs and got shut out. Sara blended in, earned trust, and changed the system from inside.\n\nLaw 38: Think as You Like but Behave Like Others (The 48 Laws of Power).\nNever make people feel inferior for their customs; blend in and stay free inside.\n\nFollow ◆ Pythonist for Law 39.",
+    "hashtags": "#48LawsOfPower #RobertGreene #SocialIntelligence #CareerStrategy #Wisdom #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you speak your mind everywhere or read the room first? 👇"
+  }
+}

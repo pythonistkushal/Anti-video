@@ -1,0 +1,280 @@
+{
+  "slug": "law-17-keep-others-in-suspended-terror",
+  "title": "Law 17: Keep Others in Suspended Terror: Cultivate an Air of Unpredictability",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 90,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "neil_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do predictable people get outmaneuvered even when they are the smartest ones in the room?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do <hl>predictable</hl> people get", "outmaneuvered even when they are"],
+            ["the smartest ones in the room?"]
+          ]
+        },
+        {
+          "tts": "Because the moment others can map your routine, they already know how to beat you.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because the moment others can", "map your <hl>routine</hl>, they already"],
+            ["know how to beat you."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_neil_routine",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "neil_clock", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "neutral", "pose": "holding_tablet" },
+          { "id": "rival_smirk", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "happy", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Neil ran the exact same pricing discount every quarter and pitched in the exact same order.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Neil ran the exact same <hl>discount</hl>", "every quarter and pitched in the"],
+            ["exact same order."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_neil_countered",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 200,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "neil_beat", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Competitors timed his moves down to the day — and undercut every launch before it started.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Competitors timed his moves", "to the day — and <hl>undercut</hl> every"],
+            ["launch before it started."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_lena_unpredictable",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 320,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "lena_sharp", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "team_a", "style": "casual_sweater", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "rest" },
+          { "id": "team_b", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Lena switched formats, dropped surprise partnerships, and never repeated the same playbook twice.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Lena switched formats, dropped", "<hl>surprise</hl> partnerships, and never"],
+            ["repeated the same playbook twice."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_neil",
+      "archetype": "split",
+      "labelTop": "Neil · Easy to Read",
+      "labelBottom": "Lena · Kept Them Guessing",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_neil", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_lena", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Neil's habits handed rivals a roadmap of his next move.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Neil's habits handed rivals a", "roadmap of his next move."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_lena",
+      "archetype": "split",
+      "labelTop": "Neil · Easy to Read",
+      "labelBottom": "Lena · Kept Them Guessing",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_neil2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_lena2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Rivals spent months reacting to Lena — and never caught up.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Rivals spent months <hl>reacting</hl>", "to Lena — and never caught up."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 17",
+      "title": "CULTIVATE UNPREDICTABILITY",
+      "subtitle": "Keep others off balance",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 17 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 17 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Keep others in suspended terror: cultivate an air of unpredictability.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Cultivate an air of", "<hl>unpredictability</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 17 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Break patterns before rivals map them",
+        "Keep opponents guessing your next move"
+      ],
+      "beats": [
+        {
+          "tts": "Humans crave patterns — break them deliberately and you seize the mental advantage.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Humans crave patterns — <hl>break</hl>", "them deliberately and you seize"],
+            ["the mental advantage."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 17",
+      "followCta": "Follow for Law 18",
+      "beats": [
+        {
+          "tts": "To stay one step ahead, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To stay one step ahead, remember three rules."
+        },
+        {
+          "tts": "One: vary your timing and tempo.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: vary your timing and tempo."
+        },
+        {
+          "tts": "Two: never telegraph your routine.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: never telegraph your routine."
+        },
+        {
+          "tts": "Three: surprise when they expect habit.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: surprise when they expect habit."
+        },
+        {
+          "tts": "Behavior that seems unpredictable keeps everyone else permanently on defense.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Behavior that seems unpredictable keeps everyone else permanently on defense."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Being Predictable Makes You Easy to Beat | Law 17",
+    "body": "Neil ran the same playbook every quarter and got undercut. Lena broke her own patterns and kept rivals reacting.\n\nLaw 17: Keep Others in Suspended Terror: Cultivate an Air of Unpredictability (The 48 Laws of Power).\nBehavior that seems unpredictable keeps everyone else permanently on defense.\n\nFollow ◆ Pythonist for Law 18.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Strategy #Unpredictable #Competition #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Are you more routine-driven or unpredictable in how you work? 👇"
+  }
+}

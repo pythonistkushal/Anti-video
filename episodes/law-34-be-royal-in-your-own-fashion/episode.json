@@ -1,0 +1,281 @@
+{
+  "slug": "law-34-be-royal-in-your-own-fashion",
+  "title": "Law 34: Be Royal in Your Own Fashion: Act Like a King to Be Treated Like One",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "noah_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do people treat someone who acts small like a servant — even when they are talented?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do people treat someone who", "acts <hl>small</hl> like a servant — even"],
+            ["when they are talented?"]
+          ]
+        },
+        {
+          "tts": "Because the world takes you at the exact price you put on yourself.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because the world takes you at", "the exact <hl>price</hl> you put"],
+            ["on yourself."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_noah_shrinks",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "noah_humble", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "worried", "pose": "holding_tablet" },
+          { "id": "client_bossy", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Noah discounted his fees before anyone asked and thanked clients like he was begging.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Noah <hl>discounted</hl> his fees before", "anyone asked and thanked clients"],
+            ["like he was begging."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_noah_disrespected",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 165,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "noah_low", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Clients treated him as cheap labor, pushed his deadlines, and ignored his boundaries.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Clients treated him as <hl>cheap</hl>", "labor, pushed his deadlines, and"],
+            ["ignored his boundaries."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_lena_commands",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "lena_royal", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "vip_1", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "vip_2", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "excited", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Lena carried calm dignity, set firm standards, and spoke to CEOs as an equal peer.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Lena carried calm <hl>dignity</hl>, set", "firm standards, and spoke to"],
+            ["CEOs as an equal peer."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_noah",
+      "archetype": "split",
+      "labelTop": "Noah · Acted Beneath Them",
+      "labelBottom": "Lena · Carried Royal Poise",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_noah", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_lena", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Noah's self-doubt taught everyone to undervalue him.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Noah's self-doubt taught everyone", "to undervalue him."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_lena",
+      "archetype": "split",
+      "labelTop": "Noah · Acted Beneath Them",
+      "labelBottom": "Lena · Carried Royal Poise",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_noah2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_lena2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Clients paid Lena premium retainers — and apologized when they ran five minutes late.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Clients paid Lena <hl>premium</hl>", "retainers — and respected every"],
+            ["minute of her time."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 34",
+      "title": "BE ROYAL IN YOUR OWN FASHION",
+      "subtitle": "Act like a king to be treated like one",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 34 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 34 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Be royal in your own fashion: act like a king to be treated like one.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Act like a <hl>king</hl> to be", "treated like one."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 34 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Set your own standard of dignity first",
+        "Expect respect and others will mirror it"
+      ],
+      "beats": [
+        {
+          "tts": "How you carry yourself signals to every room exactly how you expect to be treated.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["How you carry yourself <hl>signals</hl>", "to every room how you expect"],
+            ["to be treated."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 34",
+      "followCta": "Follow for Law 35",
+      "beats": [
+        {
+          "tts": "To command respect anywhere you go, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To command respect anywhere you go, remember three rules."
+        },
+        {
+          "tts": "One: never grovel or over-apologize.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never grovel or over-apologize."
+        },
+        {
+          "tts": "Two: price and value yourself highly.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: price and value yourself highly."
+        },
+        {
+          "tts": "Three: hold calm, regal composure.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: hold calm, regal composure."
+        },
+        {
+          "tts": "Wear the crown of your own self-respect, and the world will adjust around you.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Wear the crown of your own self-respect, and the world will adjust around you."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why People Treat You How You Treat Yourself | Law 34",
+    "body": "Noah discounted himself and got treated like cheap labor. Lena carried regal composure and earned premium retainers.\n\nLaw 34: Be Royal in Your Own Fashion: Act Like a King to Be Treated Like One (The 48 Laws of Power).\nWear the crown of your own self-respect, and the world will adjust around you.\n\nFollow ◆ Pythonist for Law 35.",
+    "hashtags": "#48LawsOfPower #RobertGreene #SelfRespect #Confidence #Mindset #Pythonist #LearnOnTikTok",
+    "pinnedComment": "What's one boundary you raised that immediately changed how people treated you? 👇"
+  }
+}

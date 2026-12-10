@@ -1,0 +1,280 @@
+{
+  "slug": "law-32-play-to-peoples-fantasies",
+  "title": "Law 32: Play to People's Fantasies",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "kabir_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do people tune out harsh realism yet eagerly buy into an inspiring dream?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do people tune out <hl>harsh</hl>", "realism yet eagerly buy into"],
+            ["an inspiring dream?"]
+          ]
+        },
+        {
+          "tts": "Because truth is often heavy — while fantasy offers the escape everyone secretly craves.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because truth is often heavy —", "while <hl>fantasy</hl> offers the escape"],
+            ["everyone secretly craves."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_kabir_blunt",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "kabir_grind", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "buyer_tired", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Kabir pitched his fitness program by listing sore muscles, strict diets, and slow math.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Kabir pitched his program by", "listing sore muscles, strict diets,"],
+            ["and <hl>slow math</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_kabir_ignored",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 180,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "kabir_empty", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Everything he said was true — and almost nobody signed up.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Everything he said was true —", "and almost <hl>nobody</hl> signed up."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_zoya_paints",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "zoya_dream", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "guest_1", "style": "hoodie", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "rest" },
+          { "id": "guest_2", "style": "blazer_glasses", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Zoya sold the effortless energy, confidence, and transformation her clients dreamed of living.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Zoya sold the effortless <hl>energy</hl>,", "confidence, and transformation"],
+            ["her clients dreamed of living."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_kabir",
+      "archetype": "split",
+      "labelTop": "Kabir · Sold the Chore",
+      "labelBottom": "Zoya · Sold the Dream",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_kabir", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_zoya", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Kabir reminded people of the grind they already hated.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Kabir reminded people of the", "grind they already hated."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_zoya",
+      "archetype": "split",
+      "labelTop": "Kabir · Sold the Chore",
+      "labelBottom": "Zoya · Sold the Dream",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_kabir2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_zoya2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Zoya's waitlist filled in forty-eight hours — because she spoke directly to their desire.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Zoya's waitlist filled in forty-eight", "hours — because she spoke to"],
+            ["their <hl>desire</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 32",
+      "title": "PLAY TO PEOPLE'S FANTASIES",
+      "subtitle": "Sell the transformation, not the chore",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 32 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 32 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Play to people's fantasies.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Play to people's <hl>fantasies</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 32 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Harsh reality creates friction and resistance",
+        "A vivid future sparks immediate action"
+      ],
+      "beats": [
+        {
+          "tts": "Never appeal to grim duty when you can paint the romantic, exciting outcome people want.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Never appeal to grim duty when", "you can paint the <hl>exciting</hl>"],
+            ["outcome people want."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 32",
+      "followCta": "Follow for Law 33",
+      "beats": [
+        {
+          "tts": "Next time you pitch an idea, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you pitch an idea, remember three rules."
+        },
+        {
+          "tts": "One: uncover what they secretly wish for.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: uncover what they secretly wish for."
+        },
+        {
+          "tts": "Two: lead with the destination, not the chore.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: lead with the destination, not the chore."
+        },
+        {
+          "tts": "Three: keep the dream tangible and close.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: keep the dream tangible and close."
+        },
+        {
+          "tts": "Great power comes from tapping into the fantasies people hold dearest.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Great power comes from tapping into the fantasies people hold dearest."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Selling the Dream Beats Selling the Truth | Law 32",
+    "body": "Kabir sold the painful grind and got ignored. Zoya painted the transformation and filled her waitlist in 48 hours.\n\nLaw 32: Play to People's Fantasies (The 48 Laws of Power).\nGreat power comes from tapping into the fantasies people hold dearest.\n\nFollow ◆ Pythonist for Law 33.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Marketing #Storytelling #Persuasion #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you buy products for the features or the future version of yourself? 👇"
+  }
+}

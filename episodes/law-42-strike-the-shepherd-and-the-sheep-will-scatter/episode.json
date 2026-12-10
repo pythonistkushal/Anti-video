@@ -1,0 +1,280 @@
+{
+  "slug": "law-42-strike-the-shepherd-and-the-sheep-will-scatter",
+  "title": "Law 42: Strike the Shepherd and the Sheep Will Scatter",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 90,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "rohan_night", "style": "hoodie", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "tense", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do teams waste months fighting symptoms while the real instigator sits untouched?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do teams waste months", "fighting <hl>symptoms</hl> while the real"],
+            ["instigator sits untouched?"]
+          ]
+        },
+        {
+          "tts": "Because trouble almost always traces back to one single source — neutralize it and the crowd scatters.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because trouble traces back to", "one <hl>single source</hl> — neutralize it"],
+            ["and the crowd scatters."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_rohan_argues",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "rohan_tired", "style": "hoodie", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "worried", "pose": "presenting" },
+          { "id": "crowd_noise", "style": "casual_sweater", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Rohan tried to pacify an entire rebellious department with endless town halls and compromises.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Rohan tried to pacify a whole", "department with endless <hl>town halls</hl>"],
+            ["and compromises."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_rohan_exhausted",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 200,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "rohan_drained", "style": "hoodie", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Every concession only made the loudest ringleader bolder — and morale collapsed.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Every concession made the loudest", "<hl>ringleader</hl> bolder — and morale"],
+            ["collapsed."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_zara_isolates",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 325,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "zara_firm", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "hr_lead", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "neutral", "pose": "holding_tablet" },
+          { "id": "team_calm", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Zara identified the one toxic ringleader behind the chaos — and reassigned him out of the group.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Zara identified the one <hl>ringleader</hl>", "behind the chaos — and"],
+            ["removed his influence."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_rohan",
+      "archetype": "split",
+      "labelTop": "Rohan · Fought the Crowd",
+      "labelBottom": "Zara · Removed the Source",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_rohan", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_zara", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Rohan treated twenty followers instead of one leader.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Rohan treated twenty followers", "instead of one leader."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_zara",
+      "archetype": "split",
+      "labelTop": "Rohan · Fought the Crowd",
+      "labelBottom": "Zara · Removed the Source",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_rohan2", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_zara2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Without their ringleader, the rest of Zara's team returned to work peacefully overnight.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Without their ringleader, the", "team returned to work <hl>peacefully</hl>"],
+            ["overnight."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 42",
+      "title": "STRIKE THE SHEPHERD",
+      "subtitle": "And the sheep will scatter",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 42 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 42 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Strike the shepherd and the sheep will scatter.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Strike the <hl>shepherd</hl> and", "the sheep will scatter."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 42 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Trace group resistance to one agitator",
+        "Isolate the root source rather than debating the crowd"
+      ],
+      "beats": [
+        {
+          "tts": "Do not negotiate with an angry group; remove the single center of gravity holding it together.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Remove the single <hl>center</hl>", "holding the resistance together."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 42",
+      "followCta": "Follow for Law 43",
+      "beats": [
+        {
+          "tts": "When facing group resistance, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "When facing group resistance, remember three rules."
+        },
+        {
+          "tts": "One: find the single instigator.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: find the single instigator."
+        },
+        {
+          "tts": "Two: never argue with the whole crowd.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: never argue with the whole crowd."
+        },
+        {
+          "tts": "Three: isolate or remove the source.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: isolate or remove the source."
+        },
+        {
+          "tts": "Neutralize the shepherd, and the rest of the flock disperses on its own.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Neutralize the shepherd, and the rest of the flock disperses on its own."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "How to Stop Team Drama Overnight | Law 42",
+    "body": "Rohan tried to appease an entire group and failed. Zara removed the single ringleader and peace returned overnight.\n\nLaw 42: Strike the Shepherd and the Sheep Will Scatter (The 48 Laws of Power).\nNeutralize the shepherd, and the rest of the flock disperses on its own.\n\nFollow ◆ Pythonist for Law 43.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Leadership #Management #TeamCulture #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever seen one toxic person change the mood of an entire team? 👇"
+  }
+}

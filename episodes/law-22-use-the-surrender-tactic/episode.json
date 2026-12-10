@@ -1,0 +1,281 @@
+{
+  "slug": "law-22-use-the-surrender-tactic",
+  "title": "Law 22: Use the Surrender Tactic: Transform Weakness into Power",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "danny_night", "style": "hoodie", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "What do you do when you are clearly outmatched and fighting back will only destroy you?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["What do you do when you are", "clearly <hl>outmatched</hl> and fighting"],
+            ["back will only destroy you?"]
+          ]
+        },
+        {
+          "tts": "You surrender strategically — buying time to recover while your opponent relaxes.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["You <hl>surrender</hl> strategically —", "buying time to recover while"],
+            ["your opponent relaxes."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_danny_fights",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "danny_mad", "style": "hoodie", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "giant_exec", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Danny's small studio tried to sue a giant media network over a disputed contract.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Danny's small studio tried to", "<hl>sue</hl> a giant media network"],
+            ["over a disputed contract."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_danny_broke",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 170,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "danny_broke", "style": "hoodie", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "The legal fees drained his entire runway — and the studio folded in six months.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["The legal fees drained his", "entire <hl>runway</hl> — and the studio"],
+            ["folded in six months."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_ava_yields",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "ava_calm", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "giant_partner", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "counsel", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ava conceded the initial terms gracefully, kept her cash, and built inside their ecosystem.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Ava conceded the initial terms", "gracefully, kept her cash, and"],
+            ["built <hl>inside</hl> their ecosystem."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_danny",
+      "archetype": "split",
+      "labelTop": "Danny · Fought From Weakness",
+      "labelBottom": "Ava · Yielded to Regroup",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_danny", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_ava", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Danny confused pride with strength and lost everything.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Danny confused pride with", "strength and lost everything."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_ava",
+      "archetype": "split",
+      "labelTop": "Danny · Fought From Weakness",
+      "labelBottom": "Ava · Yielded to Regroup",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_danny2", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_ava2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Two years later, Ava's brand outgrew the network — and she dictated the new terms.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Two years later, Ava's brand", "<hl>outgrew</hl> the network — and she"],
+            ["dictated the new terms."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 22",
+      "title": "USE THE SURRENDER TACTIC",
+      "subtitle": "Transform weakness into power",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 22 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 22 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Use the surrender tactic: transform weakness into power.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Transform <hl>weakness</hl> into power."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 22 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Surrender removes the rival's urge to crush you",
+        "Time and patience let you rebuild unseen"
+      ],
+      "beats": [
+        {
+          "tts": "By bending instead of breaking, you deny your opponent a target and buy time to grow stronger.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["By <hl>bending</hl> instead of breaking,", "you deny your opponent a target"],
+            ["and buy time to grow stronger."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 22",
+      "followCta": "Follow for Law 23",
+      "beats": [
+        {
+          "tts": "When you are temporarily outgunned, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "When you are temporarily outgunned, remember three rules."
+        },
+        {
+          "tts": "One: never fight out of wounded pride.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never fight out of wounded pride."
+        },
+        {
+          "tts": "Two: yield visibly to stop the attack.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: yield visibly to stop the attack."
+        },
+        {
+          "tts": "Three: use the quiet time to rebuild.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: use the quiet time to rebuild."
+        },
+        {
+          "tts": "Surrender is not defeat; it is the smartest way to survive until your moment arrives.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Surrender is not defeat; it is the smartest way to survive until your moment arrives."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "When Stepping Back Is the Smartest Move | Law 22",
+    "body": "Danny fought a giant out of pride and went broke. Ava yielded early, kept her runway, and outgrew them.\n\nLaw 22: Use the Surrender Tactic: Transform Weakness into Power (The 48 Laws of Power).\nSurrender is not defeat; it is the smartest way to survive until your moment arrives.\n\nFollow ◆ Pythonist for Law 23.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Resilience #Strategy #BusinessLessons #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever taken a tactical step back that paid off later? 👇"
+  }
+}

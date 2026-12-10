@@ -1,0 +1,279 @@
+{
+  "slug": "law-39-stir-up-waters-to-catch-fish",
+  "title": "Law 39: Stir Up Waters to Catch Fish",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 120,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "arjun_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "tense", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why does the person who loses their temper first almost always lose the negotiation?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why does the person who <hl>loses</hl>", "their temper first almost always"],
+            ["lose the negotiation?"]
+          ]
+        },
+        {
+          "tts": "Because anger clouds judgment — while staying calm lets you profit from everyone else's chaos.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because anger clouds <hl>judgment</hl> —", "while staying calm lets you profit"],
+            ["from their chaos."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_arjun_snaps",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "arjun_mad", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "rival_calm", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "happy", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When a rival baited Arjun with a petty insult, Arjun blew up in front of the board.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["When a rival baited Arjun with", "a petty insult, Arjun <hl>blew up</hl>"],
+            ["in front of the board."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_arjun_blamed",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 230,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "arjun_regret", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "He revealed his weak spot, alienated neutral allies, and handed his rival the win.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["He revealed his <hl>weak spot</hl>,", "alienated allies, and handed"],
+            ["his rival the win."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_leila_poised",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 340,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "leila_ice", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "rival_hot", "style": "hoodie", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "tense", "pose": "folded" },
+          { "id": "board_member", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Leila stayed ice-calm, poked one sore topic, and watched her rival unravel on his own.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Leila stayed <hl>ice-calm</hl>, poked one", "sore topic, and watched her rival"],
+            ["unravel on his own."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_arjun",
+      "archetype": "split",
+      "labelTop": "Arjun · Took the Bait",
+      "labelBottom": "Leila · Stayed Unshakeable",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_arjun", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_leila", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Arjun got emotional and lost all credibility.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Arjun got emotional and lost", "all credibility."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_leila",
+      "archetype": "split",
+      "labelTop": "Arjun · Took the Bait",
+      "labelBottom": "Leila · Stayed Unshakeable",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_arjun2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_leila2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "While her rival ranted, Leila calmly closed the entire contract.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["While her rival ranted, Leila", "<hl>calmly</hl> closed the entire contract."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 39",
+      "title": "STIR UP WATERS TO CATCH FISH",
+      "subtitle": "Anger is always counterproductive",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 39 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 39 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Stir up waters to catch fish.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["<hl>Stir up</hl> waters to catch fish."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 39 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Never let provocation break your composure",
+        "Rattle opponents so they make the mistake"
+      ],
+      "beats": [
+        {
+          "tts": "Keep yourself calm and objective while provoking others to lose their emotional balance.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Keep yourself <hl>calm</hl> while others", "lose their emotional balance."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 39",
+      "followCta": "Follow for Law 40",
+      "beats": [
+        {
+          "tts": "In any heated confrontation, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "In any heated confrontation, remember three rules."
+        },
+        {
+          "tts": "One: never react in anger.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never react in anger."
+        },
+        {
+          "tts": "Two: spot what triggers the other side.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: spot what triggers the other side."
+        },
+        {
+          "tts": "Three: stay calm and collect the win.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: stay calm and collect the win."
+        },
+        {
+          "tts": "He who stays calm while the waters churn catches every fish in the pond.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "He who stays calm while the waters churn catches every fish in the pond."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Losing Your Temper First Always Loses | Law 39",
+    "body": "Arjun took the bait and blew up in front of the board. Leila stayed ice-calm and won the contract.\n\nLaw 39: Stir Up Waters to Catch Fish (The 48 Laws of Power).\nHe who stays calm while the waters churn catches every fish in the pond.\n\nFollow ◆ Pythonist for Law 40.",
+    "hashtags": "#48LawsOfPower #RobertGreene #EmotionalControl #Negotiation #Mindset #Pythonist #LearnOnTikTok",
+    "pinnedComment": "How do you stay calm when someone tries to provoke you? 👇"
+  }
+}

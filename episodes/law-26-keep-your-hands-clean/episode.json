@@ -1,0 +1,281 @@
+{
+  "slug": "law-26-keep-your-hands-clean",
+  "title": "Law 26: Keep Your Hands Clean",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 120,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "cole_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do top leaders stay spotless even when unpopular decisions have to be made?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do top leaders stay <hl>spotless</hl>", "even when unpopular decisions"],
+            ["have to be made?"]
+          ]
+        },
+        {
+          "tts": "Because they never do the dirty work personally — they keep their hands clean at all costs.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because they never do the <hl>dirty</hl>", "work personally — they keep"],
+            ["their hands clean at all costs."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_cole_cuts",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "cole_harsh", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "staff_hurt", "style": "casual_sweater", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Cole personally fired three team favorites and sent every harsh warning email himself.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Cole personally fired three team", "favorites and sent every <hl>harsh</hl>"],
+            ["warning email himself."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_cole_resented",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 230,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "cole_hated", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Resentment stuck to his name — and his best engineers quietly quit within three months.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Resentment stuck to his name —", "and his best engineers <hl>quit</hl>"],
+            ["within three months."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_maya_uses_auditors",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 340,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "maya_clean", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "auditor", "style": "hoodie", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "neutral", "pose": "holding_tablet" },
+          { "id": "team_lead", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Maya brought in an outside consultant to handle painful cuts — while she focused on vision.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Maya brought in an <hl>outside</hl>", "consultant to handle cuts — while"],
+            ["she focused on vision."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_cole",
+      "archetype": "split",
+      "labelTop": "Cole · Took the Blame",
+      "labelBottom": "Maya · Protected Her Aura",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_cole", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_maya", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Cole absorbed every ounce of anger in the building.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Cole absorbed every ounce of", "anger in the building."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_maya",
+      "archetype": "split",
+      "labelTop": "Cole · Took the Blame",
+      "labelBottom": "Maya · Protected Her Aura",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_cole2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_maya2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Maya kept her team's trust intact — and steered the company cleanly through the storm.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Maya kept her team's <hl>trust</hl>", "intact — and steered cleanly"],
+            ["through the storm."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 26",
+      "title": "KEEP YOUR HANDS CLEAN",
+      "subtitle": "Never be the face of harshness",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 26 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 26 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Keep your hands clean.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Keep your <hl>hands clean</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 26 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Delegate messy tasks to external buffers",
+        "Preserve your image as a model of civility"
+      ],
+      "beats": [
+        {
+          "tts": "Use others as shields and messengers whenever unpleasant work must be done.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Use others as <hl>shields</hl> and", "messengers whenever unpleasant"],
+            ["work must be done."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 26",
+      "followCta": "Follow for Law 27",
+      "beats": [
+        {
+          "tts": "To protect your reputation under pressure, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To protect your reputation under pressure, remember three rules."
+        },
+        {
+          "tts": "One: stay the face of goodwill.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: stay the face of goodwill."
+        },
+        {
+          "tts": "Two: use neutral buffers for harsh tasks.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: use neutral buffers for harsh tasks."
+        },
+        {
+          "tts": "Three: never let resentment stick to you.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: never let resentment stick to you."
+        },
+        {
+          "tts": "You must seem a paragon of civility; let others handle the messy work.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "You must seem a paragon of civility; let others handle the messy work."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Leaders Never Do the Dirty Work | Law 26",
+    "body": "Cole delivered every harsh cut personally and lost his best engineers. Maya used outside buffers and kept trust intact.\n\nLaw 26: Keep Your Hands Clean (The 48 Laws of Power).\nYou must seem a paragon of civility; let others handle the messy work.\n\nFollow ◆ Pythonist for Law 27.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Leadership #Management #Reputation #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Should leaders deliver bad news directly or use HR/buffers? 👇"
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "slug": "law-19-know-who-youre-dealing-with",
+  "title": "Law 19: Know Who You're Dealing With — Do Not Offend the Wrong Person",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "zain_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why can one careless remark to the wrong person quietly ruin years of hard work?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why can one careless <hl>remark</hl> to", "the wrong person quietly ruin"],
+            ["years of hard work?"]
+          ]
+        },
+        {
+          "tts": "Because not everyone reacts the same way to a slight — some people never forget it.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because not everyone reacts the", "same way — some people <hl>never</hl>"],
+            ["forget it."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_zain_mocks",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "zain_cocky", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "excited", "pose": "presenting" },
+          { "id": "quiet_exec", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Zain brushed off a quiet board advisor in public, assuming the man had no real pull.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Zain brushed off a quiet <hl>advisor</hl>", "in public, assuming the man"],
+            ["had no real pull."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_zain_blocked",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 180,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "zain_blocked", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "That advisor backed three major funds — and Zain's next round died without a single callback.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["That advisor backed three funds —", "and Zain's next round <hl>died</hl>"],
+            ["without a single callback."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_hana_researches",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "hana_smart", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "advisor_warm", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "partner", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Hana studied every person in the room beforehand, knew their triggers, and treated each with precision.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Hana studied every person in the", "room beforehand and treated each"],
+            ["with <hl>precision</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_zain",
+      "archetype": "split",
+      "labelTop": "Zain · Judged by Surface",
+      "labelBottom": "Hana · Read the Room",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_zain", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_hana", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Zain assumed everyone plays by the same forgiving rules.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Zain assumed everyone plays", "by the same forgiving rules."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_hana",
+      "archetype": "split",
+      "labelTop": "Zain · Judged by Surface",
+      "labelBottom": "Hana · Read the Room",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_zain2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_hana2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Hana turned that same quiet advisor into her strongest backer.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Hana turned that same quiet", "advisor into her <hl>strongest</hl> backer."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 19",
+      "title": "KNOW WHO YOU'RE DEALING WITH",
+      "subtitle": "Do not offend the wrong person",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 19 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 19 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Know who you're dealing with — do not offend the wrong person.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Know who you're <hl>dealing with</hl> —", "do not offend the wrong person."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 19 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Never judge influence by surface volume",
+        "Research character and pride before acting"
+      ],
+      "beats": [
+        {
+          "tts": "Measure the temperament, pride, and hidden reach of everyone you deal with before speaking.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Measure the temperament, pride,", "and hidden <hl>reach</hl> of everyone"],
+            ["you deal with before speaking."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 19",
+      "followCta": "Follow for Law 20",
+      "beats": [
+        {
+          "tts": "Before any high-stakes room, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Before any high-stakes room, remember three rules."
+        },
+        {
+          "tts": "One: research everyone at the table.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: research everyone at the table."
+        },
+        {
+          "tts": "Two: spot fragile egos and silent power.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: spot fragile egos and silent power."
+        },
+        {
+          "tts": "Three: never burn a bridge out of pride.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: never burn a bridge out of pride."
+        },
+        {
+          "tts": "There are many different kinds of people — never assume they all react the same.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "There are many different kinds of people — never assume they all react the same."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why You Must Never Offend the Quiet Person | Law 19",
+    "body": "Zain dismissed a quiet advisor and lost his funding round. Hana did her homework and turned him into her strongest backer.\n\nLaw 19: Know Who You're Dealing With — Do Not Offend the Wrong Person (The 48 Laws of Power).\nThere are many different kinds of people — never assume they all react the same.\n\nFollow ◆ Pythonist for Law 20.",
+    "hashtags": "#48LawsOfPower #RobertGreene #SocialIntelligence #Networking #CareerAdvice #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you research people before big meetings? Comment below 👇"
+  }
+}

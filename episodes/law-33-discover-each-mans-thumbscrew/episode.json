@@ -1,0 +1,281 @@
+{
+  "slug": "law-33-discover-each-mans-thumbscrew",
+  "title": "Law 33: Discover Each Man's Thumbscrew",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 90,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "evan_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do generic pitches bounce off tough decision-makers like rain off glass?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do generic pitches <hl>bounce off</hl>", "tough decision-makers like"],
+            ["rain off glass?"]
+          ]
+        },
+        {
+          "tts": "Because every person has one hidden insecurity or craving — and finding it unlocks everything.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because every person has one", "hidden <hl>craving</hl> — and finding it"],
+            ["unlocks everything."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_evan_guesses",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "evan_script", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "neutral", "pose": "presenting" },
+          { "id": "director_cold", "style": "blazer_bun", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Evan offered a wealthy executive a small cash bonus to back his new initiative.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Evan offered a wealthy executive", "a small <hl>cash bonus</hl> to back"],
+            ["his new initiative."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_evan_misses",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 200,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "evan_miss", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "The executive didn't care about money — and turned Evan down in thirty seconds.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["The executive didn't care about", "money — and turned Evan down"],
+            ["in <hl>thirty seconds</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_diya_listens",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 325,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "diya_sharp", "style": "hoodie", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "exec_keen", "style": "blazer_bun", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "rest" },
+          { "id": "peer", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Diya noticed the executive craved public legacy — and offered to name the flagship lab after her.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Diya noticed she craved <hl>legacy</hl> —", "and offered to name the flagship"],
+            ["lab after her."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_evan",
+      "archetype": "split",
+      "labelTop": "Evan · Pitched Generic Value",
+      "labelBottom": "Diya · Found the Exact Lever",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_evan", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_diya", "style": "hoodie", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Evan assumed everyone is motivated by the same thing.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Evan assumed everyone is", "motivated by the same thing."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_diya",
+      "archetype": "split",
+      "labelTop": "Evan · Pitched Generic Value",
+      "labelBottom": "Diya · Found the Exact Lever",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_evan2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_diya2", "style": "hoodie", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Diya pressed the exact emotional lever — and secured full funding that afternoon.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Diya pressed the exact <hl>lever</hl> —", "and secured full funding"],
+            ["that afternoon."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 33",
+      "title": "DISCOVER EACH MAN'S THUMBSCREW",
+      "subtitle": "Everyone has a hidden weakness",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 33 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 33 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Discover each man's thumbscrew.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Discover each man's", "<hl>thumbscrew</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 33 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Watch what people brag about or fear losing",
+        "Speak directly to their hidden emotional driver"
+      ],
+      "beats": [
+        {
+          "tts": "Every person has an unguarded soft spot — a vanity, a fear, or a secret pride.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Every person has a <hl>soft spot</hl> —", "a vanity, a fear, or a"],
+            ["secret pride."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 33",
+      "followCta": "Follow for Law 34",
+      "beats": [
+        {
+          "tts": "To read anyone's true motivation, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To read anyone's true motivation, remember three rules."
+        },
+        {
+          "tts": "One: listen for what they repeat often.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: listen for what they repeat often."
+        },
+        {
+          "tts": "Two: spot their hidden insecurity or pride.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: spot their hidden insecurity or pride."
+        },
+        {
+          "tts": "Three: tailor your offer to that lever.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: tailor your offer to that lever."
+        },
+        {
+          "tts": "Once you find a person's thumbscrew, you can turn them at will.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Once you find a person's thumbscrew, you can turn them at will."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "How to Find Anyone's Hidden Motivation | Law 33",
+    "body": "Evan offered cash to someone who wanted legacy and got rejected. Diya spotted her true driver and won full funding.\n\nLaw 33: Discover Each Man's Thumbscrew (The 48 Laws of Power).\nOnce you find a person's thumbscrew, you can turn them at will.\n\nFollow ◆ Pythonist for Law 34.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Psychology #Persuasion #HumanNature #Pythonist #LearnOnTikTok",
+    "pinnedComment": "What's the biggest clue that reveals what someone truly wants? 👇"
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "slug": "law-40-despise-the-free-lunch",
+  "title": "Law 40: Despise the Free Lunch",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "taran_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why is something offered for free almost always the most expensive thing you will ever accept?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why is something offered for", "<hl>free</hl> almost always the most"],
+            ["expensive thing you accept?"]
+          ]
+        },
+        {
+          "tts": "Because anything free carries a hidden obligation — and paying full price keeps you free.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because anything free carries", "a hidden <hl>obligation</hl> — paying"],
+            ["full price keeps you free."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_taran_accepts",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "taran_free", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "broker_sly", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Taran accepted free studio space and free legal favors from a slick local investor.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Taran accepted <hl>free</hl> studio", "space and legal favors from"],
+            ["a slick local investor."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_taran_indebted",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 180,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "taran_trapped", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Months later, that investor demanded twenty percent equity — and Taran couldn't say no.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Months later, the investor demanded", "<hl>twenty percent</hl> equity — and"],
+            ["Taran couldn't say no."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_nina_pays",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "nina_own", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "counsel", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "cofounder", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Nina refused every freebie, paid every bill in full, and kept one hundred percent of her company.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Nina refused every freebie, paid", "every bill in full, and kept"],
+            ["<hl>complete ownership</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_taran",
+      "archetype": "split",
+      "labelTop": "Taran · Took the Freebie",
+      "labelBottom": "Nina · Paid Full Price",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_taran", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_nina", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Taran saved pennies upfront and lost control later.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Taran saved pennies upfront", "and lost control later."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_nina",
+      "archetype": "split",
+      "labelTop": "Taran · Took the Freebie",
+      "labelBottom": "Nina · Paid Full Price",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_taran2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_nina2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Nina owed nobody a single favor — and sold her company on her own terms.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Nina owed nobody a single", "favor — and exited on her"],
+            ["<hl>own terms</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 40",
+      "title": "DESPISE THE FREE LUNCH",
+      "subtitle": "Pay your way to stay free",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 40 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 40 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Despise the free lunch.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Despise the <hl>free lunch</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 40 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Free favors come with invisible strings",
+        "Paying full price buys total independence"
+      ],
+      "beats": [
+        {
+          "tts": "What is worth having is worth paying for; by paying upfront, you owe no hidden debt.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["What is worth having is worth", "<hl>paying for</hl> — you owe no"],
+            ["hidden debt."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 40",
+      "followCta": "Follow for Law 41",
+      "beats": [
+        {
+          "tts": "To guard your independence, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To guard your independence, remember three rules."
+        },
+        {
+          "tts": "One: question every free offer.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: question every free offer."
+        },
+        {
+          "tts": "Two: pay fair value to stay clean.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: pay fair value to stay clean."
+        },
+        {
+          "tts": "Three: never trade leverage for discounts.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: never trade leverage for discounts."
+        },
+        {
+          "tts": "There are no free lunches in power; pay your own way and stay free.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "There are no free lunches in power; pay your own way and stay free."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why 'Free' Favors Are Always the Most Expensive | Law 40",
+    "body": "Taran took free favors and lost 20% of his startup. Nina paid full price and kept total control.\n\nLaw 40: Despise the Free Lunch (The 48 Laws of Power).\nThere are no free lunches in power; pay your own way and stay free.\n\nFollow ◆ Pythonist for Law 41.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Independence #BusinessTips #Entrepreneurship #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever accepted something 'free' that ended up costing way more? 👇"
+  }
+}

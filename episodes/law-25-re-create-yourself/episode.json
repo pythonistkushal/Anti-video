@@ -1,0 +1,281 @@
+{
+  "slug": "law-25-re-create-yourself",
+  "title": "Law 25: Re-Create Yourself",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 90,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "sid_night", "style": "hoodie", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do so many people stay trapped in labels that other people gave them years ago?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do so many people stay", "trapped in <hl>labels</hl> that others"],
+            ["gave them years ago?"]
+          ]
+        },
+        {
+          "tts": "Because if you don't author your own image, society will gladly cast you in a small role.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because if you don't <hl>author</hl>", "your own image, society casts"],
+            ["you in a small role."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_sid_boxed",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "sid_quiet", "style": "hoodie", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "worried", "pose": "folded" },
+          { "id": "mgr_box", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "neutral", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sid accepted being known as the quiet junior coder and never changed how he spoke or dressed.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Sid accepted being known as", "the <hl>junior</hl> coder and never"],
+            ["changed his presence."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_sid_ignored",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 200,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "sid_stuck", "style": "hoodie", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Even when he mastered architecture, leadership still saw the intern from day one.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Even when he mastered architecture,", "leadership still saw the <hl>intern</hl>"],
+            ["from day one."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_zara_reinvents",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 320,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "zara_new", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "board_1", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "rest" },
+          { "id": "board_2", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Zara switched companies, sharpened her voice, and introduced herself as a strategic founder.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Zara switched rooms, sharpened", "her voice, and introduced herself"],
+            ["as a <hl>strategic</hl> leader."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_sid",
+      "archetype": "split",
+      "labelTop": "Sid · Kept His Old Label",
+      "labelBottom": "Zara · Authored a New Persona",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_sid", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_zara", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sid let his past decide his ceiling.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Sid let his past decide", "his ceiling."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_zara",
+      "archetype": "split",
+      "labelTop": "Sid · Kept His Old Label",
+      "labelBottom": "Zara · Authored a New Persona",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_sid2", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_zara2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Zara commanded new respect on day one — because nobody knew the old version of her.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Zara commanded new <hl>respect</hl>", "on day one — because nobody"],
+            ["knew the old version of her."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 25",
+      "title": "RE-CREATE YOURSELF",
+      "subtitle": "Be the master of your own image",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 25 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 25 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Re-create yourself.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["<hl>Re-create</hl> yourself."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 25 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Reject roles others force upon you",
+        "Craft a commanding, memorable identity"
+      ],
+      "beats": [
+        {
+          "tts": "Forge a new identity that commands attention and never bores the audience.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Forge a new <hl>identity</hl> that", "commands attention and never"],
+            ["bores the audience."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 25",
+      "followCta": "Follow for Law 26",
+      "beats": [
+        {
+          "tts": "Whenever you outgrow your old reputation, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Whenever you outgrow your old reputation, remember three rules."
+        },
+        {
+          "tts": "One: drop labels that keep you small.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: drop labels that keep you small."
+        },
+        {
+          "tts": "Two: redesign your posture and message.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: redesign your posture and message."
+        },
+        {
+          "tts": "Three: enter new rooms with authority.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: enter new rooms with authority."
+        },
+        {
+          "tts": "Do not accept the roles society hands you; re-create yourself completely.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Do not accept the roles society hands you; re-create yourself completely."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why You Must Re-Create Yourself to Level Up | Law 25",
+    "body": "Sid stayed trapped in his junior label. Zara redesigned her image and commanded respect on day one.\n\nLaw 25: Re-Create Yourself (The 48 Laws of Power).\nDo not accept the roles society hands you; re-create yourself completely.\n\nFollow ◆ Pythonist for Law 26.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Reinvention #PersonalBrand #Mindset #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever reinvented yourself in a new city or job? 👇"
+  }
+}

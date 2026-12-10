@@ -1,0 +1,281 @@
+{
+  "slug": "law-27-play-on-peoples-need-to-believe",
+  "title": "Law 27: Play on People's Need to Believe to Create a Cultlike Following",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "theo_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do some brands inspire fierce loyalty while better products struggle to get noticed?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do some brands inspire", "<hl>fierce loyalty</hl> while better"],
+            ["products struggle to get noticed?"]
+          ]
+        },
+        {
+          "tts": "Because people are desperate to believe in something bigger than features and specs.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because people are desperate", "to <hl>believe</hl> in something bigger"],
+            ["than features and specs."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_theo_specs",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "theo_chart", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "neutral", "pose": "holding_tablet" },
+          { "id": "buyer_bored", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Theo launched a faster productivity app and marketed it with dry feature checklists.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Theo launched a faster app", "and marketed it with dry"],
+            ["<hl>feature</hl> checklists."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_theo_forgotten",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 165,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "theo_lost", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Users tried it once, felt zero emotional pull, and churned within a week.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Users tried it once, felt zero", "<hl>emotional pull</hl>, and churned"],
+            ["within a week."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_aria_movement",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "aria_vision", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "excited", "pose": "presenting" },
+          { "id": "fan_1", "style": "hoodie", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "fan_2", "style": "blazer_glasses", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "excited", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Aria gave her community a shared mission, clear rituals, and a banner to rally behind.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Aria gave her community a", "shared <hl>mission</hl>, clear rituals,"],
+            ["and a banner to rally behind."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_theo",
+      "archetype": "split",
+      "labelTop": "Theo · Sold Features",
+      "labelBottom": "Aria · Built a Movement",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_theo", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_aria", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Theo competed on price and vanished into noise.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Theo competed on price and", "vanished into noise."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_aria",
+      "archetype": "split",
+      "labelTop": "Theo · Sold Features",
+      "labelBottom": "Aria · Built a Movement",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_theo2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_aria2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Aria's followers defended her brand for free — turning customers into evangelists.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Aria's followers defended her", "brand for free — turning users"],
+            ["into <hl>evangelists</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 27",
+      "title": "CREATE A CULTLIKE FOLLOWING",
+      "subtitle": "Play on people's need to believe",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 27 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 27 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Play on people's need to believe to create a cultlike following.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Create a <hl>cultlike</hl> following."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 27 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "orbit_crown",
+      "callouts": [
+        "Offer a simple, hopeful cause to belong to",
+        "Use shared language, symbols, and rituals"
+      ],
+      "beats": [
+        {
+          "tts": "Give people a cause, a shared identity, and simple rituals, and they will follow fiercely.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Give people a <hl>cause</hl>, a shared", "identity, and rituals, and they"],
+            ["will follow fiercely."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 27",
+      "followCta": "Follow for Law 28",
+      "beats": [
+        {
+          "tts": "To build an unshakable audience, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To build an unshakable audience, remember three rules."
+        },
+        {
+          "tts": "One: sell a belief, not just features.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: sell a belief, not just features."
+        },
+        {
+          "tts": "Two: create clear rituals and symbols.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: create clear rituals and symbols."
+        },
+        {
+          "tts": "Three: make members feel chosen.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: make members feel chosen."
+        },
+        {
+          "tts": "People have an overwhelming desire to believe; become the focal point of their faith.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "People have an overwhelming desire to believe; become the focal point of their faith."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Movements Beat Better Products | Law 27",
+    "body": "Theo sold dry features and churned users. Aria built a shared mission and turned customers into evangelists.\n\nLaw 27: Play on People's Need to Believe to Create a Cultlike Following (The 48 Laws of Power).\nPeople have an overwhelming desire to believe; become the focal point of their faith.\n\nFollow ◆ Pythonist for Law 28.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Branding #Community #Marketing #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Which brand has the most loyal community right now? 👇"
+  }
+}

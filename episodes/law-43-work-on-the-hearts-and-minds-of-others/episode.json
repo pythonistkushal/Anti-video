@@ -1,0 +1,280 @@
+{
+  "slug": "law-43-work-on-the-hearts-and-minds-of-others",
+  "title": "Law 43: Work on the Hearts and Minds of Others",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 120,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "sam_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "tense", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do bosses who rule by force and threats always get betrayed the second they look away?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do bosses who rule by <hl>force</hl>", "always get betrayed the second"],
+            ["they look away?"]
+          ]
+        },
+        {
+          "tts": "Because coercion creates silent resentment — while winning hearts makes people want to follow.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because coercion creates <hl>resentment</hl> —", "while winning hearts makes people"],
+            ["want to follow."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_sam_demands",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "sam_boss", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "worker_cold", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sam forced his team to work weekends by threatening their bonuses and citing policy.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Sam forced his team to work", "weekends by <hl>threatening</hl> bonuses"],
+            ["and citing policy."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_sam_sabotaged",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 230,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "sam_alone", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "People obeyed on the surface — then did the bare minimum and quit right before launch.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["People obeyed on the surface —", "then did the <hl>bare minimum</hl> and"],
+            ["quit before launch."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_claire_inspires",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 340,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "claire_warm", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "eng_1", "style": "hoodie", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "holding_tablet" },
+          { "id": "eng_2", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Claire learned each teammate's career goals, shared credit generously, and made them feel valued.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Claire learned each teammate's", "goals, shared <hl>credit</hl>, and made"],
+            ["them feel genuinely valued."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_sam",
+      "archetype": "split",
+      "labelTop": "Sam · Ruled by Fear",
+      "labelBottom": "Claire · Won Their Loyalty",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_sam", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_claire", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sam got compliance for a week and rebellion for a year.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Sam got compliance for a week", "and rebellion for a year."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_claire",
+      "archetype": "split",
+      "labelTop": "Sam · Ruled by Fear",
+      "labelBottom": "Claire · Won Their Loyalty",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_sam2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_claire2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Claire's team fought harder for her vision than she ever had to ask.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Claire's team fought <hl>harder</hl> for", "her vision than she ever had"],
+            ["to ask."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 43",
+      "title": "WORK ON HEARTS AND MINDS",
+      "subtitle": "Coercion breeds backlash",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 43 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 43 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Work on the hearts and minds of others.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Work on the <hl>hearts</hl> and", "minds of others."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 43 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Force creates enemies who wait to strike",
+        "Empathy turns strangers into willing allies"
+      ],
+      "beats": [
+        {
+          "tts": "Understand each person's emotional world so they choose to move in your direction willingly.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Understand their <hl>emotional</hl> world", "so they move with you willingly."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 43",
+      "followCta": "Follow for Law 44",
+      "beats": [
+        {
+          "tts": "To earn lasting loyalty, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To earn lasting loyalty, remember three rules."
+        },
+        {
+          "tts": "One: drop threats and brute force.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: drop threats and brute force."
+        },
+        {
+          "tts": "Two: speak to what people truly care about.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: speak to what people truly care about."
+        },
+        {
+          "tts": "Three: make them feel like partners.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: make them feel like partners."
+        },
+        {
+          "tts": "Coercion works against you in the end; seduce the heart and the mind follows.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Coercion works against you in the end; seduce the heart and the mind follows."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Ruling by Fear Always Backfires | Law 43",
+    "body": "Sam threatened bonuses and watched his team quit before launch. Claire won hearts and got total commitment.\n\nLaw 43: Work on the Hearts and Minds of Others (The 48 Laws of Power).\nCoercion works against you in the end; seduce the heart and the mind follows.\n\nFollow ◆ Pythonist for Law 44.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Empathy #Leadership #EmotionalIntelligence #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Would you rather work for a strict boss or an inspiring leader? 👇"
+  }
+}

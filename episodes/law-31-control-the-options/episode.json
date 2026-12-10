@@ -1,0 +1,281 @@
+{
+  "slug": "law-31-control-the-options",
+  "title": "Law 31: Control the Options: Get Others to Play with the Cards You Deal",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 120,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "ivan_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "How do great persuaders get people to agree without ever feeling forced?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["How do great persuaders get", "people to <hl>agree</hl> without ever"],
+            ["feeling forced?"]
+          ]
+        },
+        {
+          "tts": "Because they give people the illusion of choice — where every option still wins for them.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because they give an <hl>illusion</hl>", "of choice — where every option"],
+            ["still wins for them."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_ivan_commands",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "ivan_push", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "client_rebel", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ivan gave his client a single take-it-or-leave-it contract with zero room to pick.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Ivan gave his client a single", "<hl>take-it-or-leave-it</hl> contract"],
+            ["with zero room to pick."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_ivan_rejected",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 230,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "ivan_lost", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Feeling cornered, the client pushed back hard — and chose leave it.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Feeling <hl>cornered</hl>, the client", "pushed back hard — and chose"],
+            ["leave it."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_claire_deals",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 340,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "claire_cards", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "buyer_a", "style": "casual_sweater", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "buyer_b", "style": "blazer_glasses", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Claire offered three clear packages — each structured to protect her margin no matter which they picked.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Claire offered <hl>three packages</hl> —", "each protecting her margin no"],
+            ["matter which they picked."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_ivan",
+      "archetype": "split",
+      "labelTop": "Ivan · Forced One Answer",
+      "labelBottom": "Claire · Dealt All the Cards",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_ivan", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_claire", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ivan sparked resistance by removing autonomy.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Ivan sparked resistance by", "removing autonomy."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_claire",
+      "archetype": "split",
+      "labelTop": "Ivan · Forced One Answer",
+      "labelBottom": "Claire · Dealt All the Cards",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_ivan2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_claire2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "The client happily chose Claire's middle tier — feeling completely in control.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["The client happily chose Claire's", "<hl>middle tier</hl> — feeling completely"],
+            ["in control."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 31",
+      "title": "CONTROL THE OPTIONS",
+      "subtitle": "Let them play with cards you deal",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 31 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 31 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Control the options: get others to play with the cards you deal.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["<hl>Control</hl> the options: deal", "every card on the table."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 31 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Frame two or three curated choices",
+        "Ensure every outcome serves your goal"
+      ],
+      "beats": [
+        {
+          "tts": "People feel free when they choose — even when you designed every choice on the menu.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["People feel free when they", "<hl>choose</hl> — even when you designed"],
+            ["every choice on the menu."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 31",
+      "followCta": "Follow for Law 32",
+      "beats": [
+        {
+          "tts": "Next time you propose a deal, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you propose a deal, remember three rules."
+        },
+        {
+          "tts": "One: never issue a blunt ultimatum.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never issue a blunt ultimatum."
+        },
+        {
+          "tts": "Two: offer two or three curated options.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: offer two or three curated options."
+        },
+        {
+          "tts": "Three: make every option a win for you.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: make every option a win for you."
+        },
+        {
+          "tts": "The best deceptions give the other person the comforting illusion of choice.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "The best deceptions give the other person the comforting illusion of choice."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "The Illusion of Choice in Every Deal | Law 31",
+    "body": "Ivan gave one ultimatum and got rejected. Claire dealt three curated options and won.\n\nLaw 31: Control the Options: Get Others to Play with the Cards You Deal (The 48 Laws of Power).\nThe best deceptions give the other person the comforting illusion of choice.\n\nFollow ◆ Pythonist for Law 32.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Persuasion #Pricing #Negotiation #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you offer 1 option or 3 options when pitching? 👇"
+  }
+}

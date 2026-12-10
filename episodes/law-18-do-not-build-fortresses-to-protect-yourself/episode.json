@@ -1,0 +1,281 @@
+{
+  "slug": "law-18-do-not-build-fortresses-to-protect-yourself",
+  "title": "Law 18: Do Not Build Fortresses to Protect Yourself — Isolation Is Dangerous",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 120,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "amit_night", "style": "hoodie", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why does hiding away to protect your peace often leave you blind to the biggest threats?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why does <hl>hiding away</hl> to protect", "your peace often leave you blind"],
+            ["to the biggest threats?"]
+          ]
+        },
+        {
+          "tts": "Because isolation cuts off the allies and information you need to survive.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because <hl>isolation</hl> cuts off the", "allies and information you need"],
+            ["to survive."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_amit_withdraws",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "amit_alone", "style": "hoodie", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "folded" },
+          { "id": "peer_far", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "neutral", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Amit skipped every team lunch, muted company channels, and worked behind closed doors.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Amit skipped every team lunch,", "muted channels, and worked"],
+            ["behind <hl>closed doors</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_amit_blindsided",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 230,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "amit_shock", "style": "hoodie", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When restructuring began, nobody defended him — because nobody even knew what he did.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["When restructuring began, nobody", "<hl>defended</hl> him — because nobody"],
+            ["even knew what he did."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_priya_circulates",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 340,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "priya_net", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "ally_1", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "ally_2", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Priya stayed plugged into every department, traded insights freely, and built allies everywhere.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Priya stayed plugged into every", "department, traded insights, and"],
+            ["built <hl>allies</hl> everywhere."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_amit",
+      "archetype": "split",
+      "labelTop": "Amit · Built a Fortress",
+      "labelBottom": "Priya · Stayed in the Crowd",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_amit", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_priya", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Amit's fortress felt safe until it became a trap.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Amit's fortress felt safe until", "it became a trap."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_priya",
+      "archetype": "split",
+      "labelTop": "Amit · Built a Fortress",
+      "labelBottom": "Priya · Stayed in the Crowd",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_amit2", "style": "hoodie", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_priya2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Priya heard about every shift weeks early — and stepped into a bigger role.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Priya heard about every shift", "weeks <hl>early</hl> — and stepped into"],
+            ["a bigger role."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 18",
+      "title": "DO NOT BUILD FORTRESSES",
+      "subtitle": "Isolation is dangerous",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 18 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 18 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Do not build fortresses to protect yourself — isolation is dangerous.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Do not build fortresses —", "<hl>isolation</hl> is dangerous."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 18 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Walls block incoming intelligence and support",
+        "Circulation keeps you informed and protected"
+      ],
+      "beats": [
+        {
+          "tts": "Better to mingle in the crowd, find allies, and stay close to the flow of information.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Better to mingle in the crowd,", "find <hl>allies</hl>, and stay close to"],
+            ["the flow of information."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 18",
+      "followCta": "Follow for Law 19",
+      "beats": [
+        {
+          "tts": "To avoid getting blindsided, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To avoid getting blindsided, remember three rules."
+        },
+        {
+          "tts": "One: never isolate yourself under stress.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never isolate yourself under stress."
+        },
+        {
+          "tts": "Two: keep relationships warm across teams.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: keep relationships warm across teams."
+        },
+        {
+          "tts": "Three: stay visible where decisions happen.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: stay visible where decisions happen."
+        },
+        {
+          "tts": "The crowd shields you better than any wall you can build around yourself.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "The crowd shields you better than any wall you can build around yourself."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Isolating Yourself Makes You Vulnerable | Law 18",
+    "body": "Amit hid behind closed doors and got blindsided by restructuring. Priya stayed connected and stepped into a bigger role.\n\nLaw 18: Do Not Build Fortresses to Protect Yourself — Isolation Is Dangerous (The 48 Laws of Power).\nThe crowd shields you better than any wall you can build around yourself.\n\nFollow ◆ Pythonist for Law 19.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Networking #CareerAdvice #Visibility #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you tend to pull back or reach out when things get stressful? 👇"
+  }
+}

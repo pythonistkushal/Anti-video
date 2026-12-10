@@ -1,0 +1,281 @@
+{
+  "slug": "law-23-concentrate-your-forces",
+  "title": "Law 23: Concentrate Your Forces",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 120,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "leo_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do talented people who chase five goals at once end up finishing none of them?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do talented people who chase", "<hl>five goals</hl> at once end up"],
+            ["finishing none of them?"]
+          ]
+        },
+        {
+          "tts": "Because scattered energy never breaks through — only concentrated force changes the game.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because scattered energy never", "breaks through — only <hl>concentrated</hl>"],
+            ["force changes the game."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_leo_splits",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "leo_busy", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "excited", "pose": "holding_tablet" },
+          { "id": "mentor_calm", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Leo launched a podcast, an agency, and three apps in the same year.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Leo launched a podcast, an", "agency, and <hl>three apps</hl> in"],
+            ["the same year."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_leo_stalls",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 220,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "leo_tired", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Every project got twenty percent of his focus — and every single one stalled out.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Every project got twenty percent", "of his focus — and every single"],
+            ["one <hl>stalled out</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_anya_mines",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 340,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "anya_focus", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "dev_a", "style": "hoodie", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "dev_b", "style": "blazer_glasses", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Anya said no to everything else and poured every hour into one single flagship product.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Anya said no to everything else", "and poured every hour into one"],
+            ["<hl>flagship</hl> product."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_leo",
+      "archetype": "split",
+      "labelTop": "Leo · Spread Thin",
+      "labelBottom": "Anya · Focused Deep",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_leo", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_anya", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Leo confused motion with depth and built nothing that lasted.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Leo confused motion with depth", "and built nothing that lasted."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_anya",
+      "archetype": "split",
+      "labelTop": "Leo · Spread Thin",
+      "labelBottom": "Anya · Focused Deep",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_leo2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_anya2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Anya's single product dominated its category — and funded everything that came next.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Anya's single product <hl>dominated</hl>", "its category — and funded"],
+            ["everything that came next."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 23",
+      "title": "CONCENTRATE YOUR FORCES",
+      "subtitle": "Intensity defeats dispersion",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 23 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 23 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Concentrate your forces.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["<hl>Concentrate</hl> your forces."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 23 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Find one richest mine and dig deep",
+        "Intensity always beats scattered effort"
+      ],
+      "beats": [
+        {
+          "tts": "You gain more by finding one rich vein and mining it deeply than by skimming ten shallow ones.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["You gain more by finding one", "<hl>rich vein</hl> and mining it deeply"],
+            ["than skimming ten shallow ones."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 23",
+      "followCta": "Follow for Law 24",
+      "beats": [
+        {
+          "tts": "To break through faster, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To break through faster, remember three rules."
+        },
+        {
+          "tts": "One: pick your highest-leverage target.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: pick your highest-leverage target."
+        },
+        {
+          "tts": "Two: cut every distracting side quest.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: cut every distracting side quest."
+        },
+        {
+          "tts": "Three: pour total energy into one point.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: pour total energy into one point."
+        },
+        {
+          "tts": "Intensity conquers extensity every single time.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Intensity conquers extensity every single time."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Chasing Five Goals Ruins All of Them | Law 23",
+    "body": "Leo chased five projects at once and stalled on all of them. Anya bet everything on one flagship and dominated.\n\nLaw 23: Concentrate Your Forces (The 48 Laws of Power).\nIntensity conquers extensity every single time.\n\nFollow ◆ Pythonist for Law 24.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Focus #DeepWork #Productivity #Pythonist #LearnOnTikTok",
+    "pinnedComment": "What is the ONE thing you're going all-in on right now? 👇"
+  }
+}

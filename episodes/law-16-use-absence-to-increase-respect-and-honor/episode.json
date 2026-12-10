@@ -1,0 +1,281 @@
+{
+  "slug": "law-16-use-absence-to-increase-respect-and-honor",
+  "title": "Law 16: Use Absence to Increase Respect and Honor",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "arav_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why does the person who is always available get taken for granted faster than anyone else?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why does the person who is", "<hl>always available</hl> get taken for"],
+            ["granted faster than anyone else?"]
+          ]
+        },
+        {
+          "tts": "Because constant presence lowers your perceived value — while scarcity creates instant respect.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because constant presence lowers", "your <hl>value</hl> — while scarcity"],
+            ["creates instant respect."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_arav_always_on",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "arav_yes", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "happy", "pose": "holding_tablet" },
+          { "id": "client_meh", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "neutral", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Arav answered every message in seconds and joined every optional call just to stay helpful.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Arav answered every message", "in seconds and joined every"],
+            ["<hl>optional</hl> call to stay helpful."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_arav_ignored",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 165,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "arav_wait", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Soon his ideas were brushed aside — and his rate was treated like background noise.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Soon his ideas were brushed", "aside — and his rate was treated"],
+            ["like <hl>background noise</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_clara_steps_back",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "clara_rare", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "exec_a", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "rest" },
+          { "id": "exec_b", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Clara only appeared for high-stakes reviews — and disappeared between milestones to build.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Clara only appeared for", "<hl>high-stakes</hl> reviews — and"],
+            ["disappeared between milestones."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_arav",
+      "archetype": "split",
+      "labelTop": "Arav · Always Accessible",
+      "labelBottom": "Clara · Strategically Scarce",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_arav", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_clara", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Arav's constant presence made him look replaceable.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Arav's constant presence made", "him look replaceable."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_clara",
+      "archetype": "split",
+      "labelTop": "Arav · Always Accessible",
+      "labelBottom": "Clara · Strategically Scarce",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_arav2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_clara2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When Clara walked into a room, every phone went down — and her fee doubled.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["When Clara walked into a room,", "every phone went <hl>down</hl> — and"],
+            ["her fee doubled."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 16",
+      "title": "USE ABSENCE FOR RESPECT",
+      "subtitle": "Scarcity creates value",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 16 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 16 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Use absence to increase respect and honor.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Use <hl>absence</hl> to increase", "respect and honor."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 16 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Too much circulationcheapens your aura",
+        "Planned withdrawal restores intrigue and respect"
+      ],
+      "beats": [
+        {
+          "tts": "Once your value is established, stepping back makes people notice your absence immediately.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Once your value is established,", "stepping back makes people <hl>notice</hl>"],
+            ["your absence immediately."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 16",
+      "followCta": "Follow for Law 17",
+      "beats": [
+        {
+          "tts": "To guard your perceived worth, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "To guard your perceived worth, remember three rules."
+        },
+        {
+          "tts": "One: stop being instantly reachable.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: stop being instantly reachable."
+        },
+        {
+          "tts": "Two: show up only when it counts.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: show up only when it counts."
+        },
+        {
+          "tts": "Three: let scarcity amplify your return.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: let scarcity amplify your return."
+        },
+        {
+          "tts": "The more you are seen and heard from, the more common you appear.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "The more you are seen and heard from, the more common you appear."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Being Too Available Lowers Your Value | Law 16",
+    "body": "Arav answered every ping in seconds and got ignored. Clara guarded her presence and doubled her rate.\n\nLaw 16: Use Absence to Increase Respect and Honor (The 48 Laws of Power).\nThe more you are seen and heard from, the more common you appear.\n\nFollow ◆ Pythonist for Law 17.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Scarcity #Respect #SelfWorth #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever noticed people respect you more when you step back? 👇"
+  }
+}

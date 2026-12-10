@@ -1,0 +1,280 @@
+{
+  "slug": "law-41-avoid-stepping-into-a-great-mans-shoes",
+  "title": "Law 41: Avoid Stepping into a Great Man's Shoes",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "kabir_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do people who replace a legend almost always look smaller, even when they work twice as hard?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do people who <hl>replace</hl> a", "legend almost always look smaller,"],
+            ["even working twice as hard?"]
+          ]
+        },
+        {
+          "tts": "Because stepping into someone else's shadow forces you to be judged against a myth.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because stepping into someone", "else's <hl>shadow</hl> forces you to be"],
+            ["judged against a myth."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_kabir_copies",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "kabir_copy", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "neutral", "pose": "presenting" },
+          { "id": "board_cold", "style": "blazer_bun", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Kabir took over a famous founder's desk and tried to run the exact same meetings and slogans.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Kabir took over a famous founder's", "desk and ran the <hl>exact same</hl>"],
+            ["meetings and slogans."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_kabir_compared",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 165,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "kabir_dim", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Every win was credited to the old founder — and every flaw was blamed on Kabir.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Every win was credited to the", "old founder — and every flaw"],
+            ["blamed on <hl>Kabir</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_maya_forges",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "maya_bold", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "exec_1", "style": "hoodie", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "holding_tablet" },
+          { "id": "exec_2", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Maya retired the old playbook on day one, renamed the division, and launched a fresh mission.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Maya retired the old playbook", "on day one and launched a"],
+            ["<hl>fresh mission</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_kabir",
+      "archetype": "split",
+      "labelTop": "Kabir · Walked in a Shadow",
+      "labelBottom": "Maya · Built Her Own Name",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_kabir", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_maya", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Kabir looked like a pale imitation of his predecessor.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Kabir looked like a pale", "imitation of his predecessor."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_maya",
+      "archetype": "split",
+      "labelTop": "Kabir · Walked in a Shadow",
+      "labelBottom": "Maya · Built Her Own Name",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_kabir2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_maya2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Maya broke the comparison completely — and became famous in her own right.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Maya broke the comparison", "completely — and built her"],
+            ["<hl>own name</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 41",
+      "title": "AVOID A GREAT MAN'S SHOES",
+      "subtitle": "Establish your own name",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 41 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 41 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Avoid stepping into a great man's shoes.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Avoid stepping into a", "<hl>great man's</hl> shoes."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 41 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Break visibly with the past era",
+        "Carve out a brand-new direction"
+      ],
+      "beats": [
+        {
+          "tts": "Do not get lost in a predecessor's shadow; change course boldly and make your own mark.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Change course <hl>boldly</hl> and", "make your own mark."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 41",
+      "followCta": "Follow for Law 42",
+      "beats": [
+        {
+          "tts": "Whenever you follow someone famous, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Whenever you follow someone famous, remember three rules."
+        },
+        {
+          "tts": "One: never copy their exact style.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never copy their exact style."
+        },
+        {
+          "tts": "Two: declare a clear new chapter.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: declare a clear new chapter."
+        },
+        {
+          "tts": "Three: own a territory uniquely yours.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: own a territory uniquely yours."
+        },
+        {
+          "tts": "Establish your own identity by changing course rather than walking in another's shadow.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Establish your own identity by changing course rather than walking in another's shadow."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Replacing a Legend Is a Trap | Law 41",
+    "body": "Kabir copied his predecessor and got blamed for every flaw. Maya launched a new mission and made her own name.\n\nLaw 41: Avoid Stepping into a Great Man's Shoes (The 48 Laws of Power).\nEstablish your own identity by changing course rather than walking in another's shadow.\n\nFollow ◆ Pythonist for Law 42.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Leadership #Identity #CareerTips #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever taken over a role after someone legendary? 👇"
+  }
+}

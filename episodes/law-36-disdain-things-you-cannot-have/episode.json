@@ -1,0 +1,280 @@
+{
+  "slug": "law-36-disdain-things-you-cannot-have",
+  "title": "Law 36: Disdain Things You Cannot Have: Ignoring Them Is the Best Revenge",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "kian_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "tense", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why does obsessing over a snub or a missed prize only make you look smaller?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why does <hl>obsessing</hl> over a snub", "or a missed prize only make"],
+            ["you look smaller?"]
+          ]
+        },
+        {
+          "tts": "Because whatever you fight or chase gains power over you — while indifference erases it.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because whatever you chase gains", "<hl>power</hl> over you — while"],
+            ["indifference erases it."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_kian_vents",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "kian_mad", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "peer_awk", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When Kian was left off an industry award list, he posted a furious thread calling it rigged.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["When Kian was left off an award", "list, he posted a <hl>furious</hl> thread"],
+            ["calling it rigged."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_kian_small",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 180,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "kian_bitter", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "He amplified the exact committee he hated — and looked bitter to every client watching.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["He amplified the exact committee", "he hated — and looked <hl>bitter</hl>"],
+            ["to every client watching."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_maya_ignores",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "maya_cool", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "client_1", "style": "hoodie", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "client_2", "style": "blazer_glasses", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Maya skipped the ceremony altogether, shipped her biggest launch, and acted above the whole game.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Maya skipped the ceremony,", "shipped her launch, and acted"],
+            ["<hl>above</hl> the whole game."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_kian",
+      "archetype": "split",
+      "labelTop": "Kian · Fought for Validation",
+      "labelBottom": "Maya · Outgrew the Room",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_kian", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_maya", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Kian proved the award still owned his ego.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Kian proved the award still", "owned his ego."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_maya",
+      "archetype": "split",
+      "labelTop": "Kian · Fought for Validation",
+      "labelBottom": "Maya · Outgrew the Room",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_kian2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_maya2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Maya's indifference made the award look small — and put her in a league of her own.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Maya's <hl>indifference</hl> made the", "award look small — and put her"],
+            ["in a league of her own."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 36",
+      "title": "DISDAIN WHAT YOU CANNOT HAVE",
+      "subtitle": "Ignoring them is the best revenge",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 36 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 36 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Disdain things you cannot have — ignoring them is the best revenge.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["<hl>Ignoring</hl> them is the", "best revenge."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 36 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Public anger feeds what you want to shrink",
+        "Calm indifference makes you untouchable"
+      ],
+      "beats": [
+        {
+          "tts": "By acknowledging a petty problem, you give it life; by turning away, you starve it completely.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["By turning away, you <hl>starve</hl>", "petty problems completely."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 36",
+      "followCta": "Follow for Law 37",
+      "beats": [
+        {
+          "tts": "Next time something outside your control stings, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time something outside your control stings, remember three rules."
+        },
+        {
+          "tts": "One: never react in public.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never react in public."
+        },
+        {
+          "tts": "Two: withdraw all attention immediately.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: withdraw all attention immediately."
+        },
+        {
+          "tts": "Three: pour energy into bigger wins.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: pour energy into bigger wins."
+        },
+        {
+          "tts": "The less interest you show, the more superior you appear.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "The less interest you show, the more superior you appear."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Ignoring Petty Snubs Is the Ultimate Flex | Law 36",
+    "body": "Kian ranted in public and looked bitter. Maya ignored the whole ceremony and outgrew the room.\n\nLaw 36: Disdain Things You Cannot Have: Ignoring Them Is the Best Revenge (The 48 Laws of Power).\nThe less interest you show, the more superior you appear.\n\nFollow ◆ Pythonist for Law 37.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Stoicism #Mindset #SelfControl #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever walked away silently and watched the other side regret it? 👇"
+  }
+}

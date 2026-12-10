@@ -1,0 +1,280 @@
+{
+  "slug": "law-44-disarm-and-infuriate-with-the-mirror-effect",
+  "title": "Law 44: Disarm and Infuriate with the Mirror Effect",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "nadia_night", "style": "blazer_bun", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "What happens when you calmly mirror someone's exact behavior right back at them?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["What happens when you calmly", "<hl>mirror</hl> someone's exact behavior"],
+            ["right back at them?"]
+          ]
+        },
+        {
+          "tts": "They can't complain without condemning themselves — and it drives manipulators crazy.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["They can't complain without", "<hl>condemning</hl> themselves — and it"],
+            ["drives manipulators crazy."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_ben_lectures",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "ben_mad", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "rival_smug", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "happy", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When a rival kept interrupting Ben and showing up late, Ben lectured him about respect.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["When a rival kept interrupting", "Ben, Ben <hl>lectured</hl> him about"],
+            ["professional respect."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_ben_laughed_at",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 180,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "ben_mad2", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "The rival played victim, called Ben oversensitive, and kept doing it.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["The rival played <hl>victim</hl>, called", "Ben oversensitive, and kept"],
+            ["doing it."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_nadia_mirrors",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "nadia_cool", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "rival_rattled", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "tense", "pose": "folded" },
+          { "id": "peer", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Nadia smiled and mirrored his exact late arrivals, brief replies, and interruptions word for word.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Nadia smiled and <hl>mirrored</hl> his", "exact delays and brief replies"],
+            ["move for move."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_ben",
+      "archetype": "split",
+      "labelTop": "Ben · Complained About It",
+      "labelBottom": "Nadia · Held Up a Mirror",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_ben", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_nadia", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ben gave the bully an easy emotional target.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Ben gave the bully an easy", "emotional target."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_nadia",
+      "archetype": "split",
+      "labelTop": "Ben · Complained About It",
+      "labelBottom": "Nadia · Held Up a Mirror",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_ben2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_nadia2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Seeing his own tactics reflected back, the rival snapped — and exposed himself to the room.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Seeing his own tactics <hl>reflected</hl>", "back, the rival snapped — and"],
+            ["exposed himself to the room."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 44",
+      "title": "THE MIRROR EFFECT",
+      "subtitle": "Disarm and infuriate opponents",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 44 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 44 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Disarm and infuriate with the mirror effect.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Disarm with the", "<hl>mirror effect</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 44 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Match an opponent's exact moves without anger",
+        "Force them to confront their own behavior"
+      ],
+      "beats": [
+        {
+          "tts": "When you mirror what others do, they cannot tell if you are mocking or agreeing — and lose balance.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["When you <hl>mirror</hl> what others do,", "they lose their balance."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 44",
+      "followCta": "Follow for Law 45",
+      "beats": [
+        {
+          "tts": "When someone plays games with you, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "When someone plays games with you, remember three rules."
+        },
+        {
+          "tts": "One: never complain or lecture.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never complain or lecture."
+        },
+        {
+          "tts": "Two: copy their exact pace and tone.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: copy their exact pace and tone."
+        },
+        {
+          "tts": "Three: stay polite while holding the mirror.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: stay polite while holding the mirror."
+        },
+        {
+          "tts": "The mirror reflects truth without a single word of accusation.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "The mirror reflects truth without a single word of accusation."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "How the Mirror Effect Disarms Any Bully | Law 44",
+    "body": "Ben lectured a rival and got mocked. Nadia mirrored his exact behavior politely and watched him expose himself.\n\nLaw 44: Disarm and Infuriate with the Mirror Effect (The 48 Laws of Power).\nThe mirror reflects truth without a single word of accusation.\n\nFollow ◆ Pythonist for Law 45.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Psychology #Boundaries #MirrorEffect #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever mirrored someone's energy back to them? 👇"
+  }
+}

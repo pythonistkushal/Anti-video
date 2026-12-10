@@ -1,0 +1,281 @@
+{
+  "slug": "law-21-play-a-sucker-to-catch-a-sucker",
+  "title": "Law 21: Play a Sucker to Catch a Sucker — Seem Dumber Than Your Mark",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 90,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "ray_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do people who show off how smart they are immediately make everyone else defensive?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do people who <hl>show off</hl>", "how smart they are immediately"],
+            ["make everyone else defensive?"]
+          ]
+        },
+        {
+          "tts": "Because nobody wants to feel outsmarted — so hiding your sharpness disarms every ego.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because nobody wants to feel", "<hl>outsmarted</hl> — so hiding your"],
+            ["sharpness disarms every ego."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_ray_flexes",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "ray_flex", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "excited", "pose": "presenting" },
+          { "id": "dealer_guard", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ray walked into a negotiation quoting valuation formulas to prove he knew every trick.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Ray walked into a negotiation", "quoting <hl>formulas</hl> to prove he"],
+            ["knew every trick."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_ray_walled",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 210,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "ray_wall", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "The seller got guarded, hid his real bottom line, and walked away from the table.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["The seller got guarded, hid his", "real <hl>bottom line</hl>, and walked"],
+            ["away from the table."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_mira_naive",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 325,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "mira_humble", "style": "casual_sweater", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "rest" },
+          { "id": "seller_smug", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "presenting" },
+          { "id": "witness", "style": "blazer_bun", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Mira asked simple, humble questions — letting the seller feel like the genius in the room.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Mira asked simple, humble", "questions — letting the seller feel"],
+            ["like the <hl>genius</hl> in the room."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_ray",
+      "archetype": "split",
+      "labelTop": "Ray · Showed Off His Edge",
+      "labelBottom": "Mira · Hid Her Sharpness",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_ray", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_mira", "style": "casual_sweater", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ray's ego triggered everyone else's armor.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Ray's ego triggered everyone", "else's armor."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_mira",
+      "archetype": "split",
+      "labelTop": "Ray · Showed Off His Edge",
+      "labelBottom": "Mira · Hid Her Sharpness",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_ray2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_mira2", "style": "casual_sweater", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Overconfident, the seller revealed his floor price — and Mira bought it for thirty percent less.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Overconfident, the seller revealed", "his <hl>floor price</hl> — and Mira bought"],
+            ["it for thirty percent less."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 21",
+      "title": "SEEM DUMBER THAN YOUR MARK",
+      "subtitle": "Play a sucker to catch a sucker",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 21 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 21 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Play a sucker to catch a sucker — seem dumber than your mark.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Seem <hl>dumber</hl> than your mark."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 21 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Make the other person feel smarter than you",
+        "Watch them lower their guard and overplay"
+      ],
+      "beats": [
+        {
+          "tts": "Once people believe they are smarter than you, they stop suspecting any motive at all.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Once people believe they are", "<hl>smarter</hl> than you, they stop"],
+            ["suspecting any motive at all."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 21",
+      "followCta": "Follow for Law 22",
+      "beats": [
+        {
+          "tts": "In your next tough deal, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "In your next tough deal, remember three rules."
+        },
+        {
+          "tts": "One: never flex your intelligence.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: never flex your intelligence."
+        },
+        {
+          "tts": "Two: ask naive, curious questions.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: ask naive, curious questions."
+        },
+        {
+          "tts": "Three: let their ego do the talking.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: let their ego do the talking."
+        },
+        {
+          "tts": "Hide your cleverness; the quietest mind in the room wins the deal.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Hide your cleverness; the quietest mind in the room wins the deal."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Acting Naive Wins Negotiations | Law 21",
+    "body": "Ray flexed his formulas and scared the seller off. Mira played humble and closed for 30% less.\n\nLaw 21: Play a Sucker to Catch a Sucker — Seem Dumber Than Your Mark (The 48 Laws of Power).\nHide your cleverness; the quietest mind in the room wins the deal.\n\nFollow ◆ Pythonist for Law 22.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Negotiation #Ego #Psychology #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever let someone underestimate you on purpose? 👇"
+  }
+}

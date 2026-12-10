@@ -1,0 +1,280 @@
+{
+  "slug": "law-30-make-your-accomplishments-seem-effortless",
+  "title": "Law 30: Make Your Accomplishments Seem Effortless",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 30,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "ryan_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why does showing people how hard you struggled actually make your work look less impressive?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why does showing how hard you", "<hl>struggled</hl> make your work look"],
+            ["less impressive?"]
+          ]
+        },
+        {
+          "tts": "Because visible sweat exposes your limits — while effortless execution feels like magic.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because visible sweat exposes", "your <hl>limits</hl> — while effortless"],
+            ["execution feels like magic."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_ryan_complains",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "ryan_sweat", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "tense", "pose": "presenting" },
+          { "id": "client_meh", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "neutral", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ryan presented his design by walking through every failed draft and sleepless all-nighter.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Ryan presented his design by", "showing every <hl>failed draft</hl>"],
+            ["and sleepless all-nighter."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_ryan_doubted",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 160,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "ryan_doubt", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Instead of admiring his grit, the client worried Ryan was barely keeping up.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Instead of admiring his grit,", "the client worried Ryan was"],
+            ["<hl>barely</hl> keeping up."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_nia_glides",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 295,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "nia_grace", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "client_1", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "excited", "pose": "rest" },
+          { "id": "client_2", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Nia worked just as hard behind closed doors — then walked in calm and made it look easy.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Nia worked hard behind closed", "doors — then walked in calm"],
+            ["and made it look <hl>easy</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_ryan",
+      "archetype": "split",
+      "labelTop": "Ryan · Showed the Struggle",
+      "labelBottom": "Nia · Hid the Mechanics",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_ryan", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_nia", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Ryan broke the illusion and looked strained.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Ryan broke the illusion and", "looked strained."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_nia",
+      "archetype": "split",
+      "labelTop": "Ryan · Showed the Struggle",
+      "labelBottom": "Nia · Hid the Mechanics",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_ryan2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_nia2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Nia's effortless poise convinced the board she had power to spare.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Nia's effortless poise convinced", "the board she had <hl>power</hl>"],
+            ["to spare."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 30",
+      "title": "SEEM EFFORTLESS",
+      "subtitle": "Conceal the sweat behind the work",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 30 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 30 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Make your accomplishments seem effortless.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Make your accomplishments", "seem <hl>effortless</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 30 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Keep your practice and struggle private",
+        "Present only polished, graceful results"
+      ],
+      "beats": [
+        {
+          "tts": "Never reveal the tricks, sleepless nights, or mechanics behind your mastery.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Never reveal the tricks or", "<hl>mechanics</hl> behind your mastery."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 30",
+      "followCta": "Follow for Law 31",
+      "beats": [
+        {
+          "tts": "Next time you present big work, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you present big work, remember three rules."
+        },
+        {
+          "tts": "One: keep your struggle off the stage.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: keep your struggle off the stage."
+        },
+        {
+          "tts": "Two: never give away your secret methods.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: never give away your secret methods."
+        },
+        {
+          "tts": "Three: let your calm carry the room.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: let your calm carry the room."
+        },
+        {
+          "tts": "Your actions must look natural and easy, as if you could do much more.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Your actions must look natural and easy, as if you could do much more."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why You Should Hide How Hard You Worked | Law 30",
+    "body": "Ryan showed every failed draft and looked strained. Nia kept the grind private and made mastery look effortless.\n\nLaw 30: Make Your Accomplishments Seem Effortless (The 48 Laws of Power).\nYour actions must look natural and easy, as if you could do much more.\n\nFollow ◆ Pythonist for Law 31.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Mastery #Presence #CareerTips #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Do you show your behind-the-scenes grind or only the finished win? 👇"
+  }
+}

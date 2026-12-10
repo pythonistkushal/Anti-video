@@ -1,0 +1,281 @@
+{
+  "slug": "law-28-enter-action-with-boldness",
+  "title": "Law 28: Enter Action with Boldness",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "omar_night", "style": "casual_sweater", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do hesitant people lose even when they have the better idea?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do <hl>hesitant</hl> people lose", "even when they have the"],
+            ["better idea?"]
+          ]
+        },
+        {
+          "tts": "Because timidity invites doubt — while boldness commands instant respect and momentum.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because timidity invites <hl>doubt</hl> —", "while boldness commands instant"],
+            ["respect and momentum."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_omar_apologizes",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "omar_shy", "style": "casual_sweater", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "worried", "pose": "holding_tablet" },
+          { "id": "client_doubt", "style": "blazer_glasses", "outfitRole": "secondary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Omar pitched softly, apologized for his price, and hedged every promise with maybe.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Omar pitched softly, <hl>apologized</hl>", "for his price, and hedged every"],
+            ["promise with maybe."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_omar_rejected",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 180,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "omar_cut", "style": "casual_sweater", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "The client sensed fear, questioned his competence, and walked away empty-handed.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["The client sensed <hl>fear</hl>,", "questioned his competence, and"],
+            ["walked away empty-handed."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_sara_commits",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 300,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "sara_bold", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "excited", "pose": "presenting" },
+          { "id": "exec_1", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "exec_2", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sara walked in with total conviction, named her fee without blinking, and owned the room.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Sara walked in with total", "<hl>conviction</hl>, named her fee without"],
+            ["blinking, and owned the room."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_omar",
+      "archetype": "split",
+      "labelTop": "Omar · Hedged Every Word",
+      "labelBottom": "Sara · Committed Boldly",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_omar", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_sara", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Omar's hesitation made a strong offer look weak.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Omar's hesitation made a", "strong offer look weak."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_sara",
+      "archetype": "split",
+      "labelTop": "Omar · Hedged Every Word",
+      "labelBottom": "Sara · Committed Boldly",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_omar2", "style": "casual_sweater", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_sara2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sara's boldness silenced every objection — and closed the contract on the spot.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Sara's <hl>boldness</hl> silenced every", "objection — and closed the"],
+            ["contract on the spot."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 28",
+      "title": "ENTER ACTION WITH BOLDNESS",
+      "subtitle": "Hesitation invites defeat",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 28 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 28 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Enter action with boldness.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Enter action with <hl>boldness</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 28 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Audacity hides small flaws and creates awe",
+        "Timidity magnifies every tiny mistake"
+      ],
+      "beats": [
+        {
+          "tts": "If you are unsure of a course of action, do not attempt it halfway — commit boldly or wait.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["If you are unsure, do not", "attempt it <hl>halfway</hl> — commit"],
+            ["boldly or wait."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 28",
+      "followCta": "Follow for Law 29",
+      "beats": [
+        {
+          "tts": "Next time you step up to pitch or lead, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Next time you step up to pitch or lead, remember three rules."
+        },
+        {
+          "tts": "One: eliminate apologetic language.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: eliminate apologetic language."
+        },
+        {
+          "tts": "Two: state your terms with calm certainty.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: state your terms with calm certainty."
+        },
+        {
+          "tts": "Three: move fast once you decide.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: move fast once you decide."
+        },
+        {
+          "tts": "Everyone admires the bold; no one honors the timid.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Everyone admires the bold; no one honors the timid."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Timidity Kills Good Ideas | Law 28",
+    "body": "Omar hedged every word and lost the deal. Sara named her fee with conviction and closed on the spot.\n\nLaw 28: Enter Action with Boldness (The 48 Laws of Power).\nEveryone admires the bold; no one honors the timid.\n\nFollow ◆ Pythonist for Law 29.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Confidence #Boldness #Sales #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Where in your life do you need to act 10x bolder right now? 👇"
+  }
+}

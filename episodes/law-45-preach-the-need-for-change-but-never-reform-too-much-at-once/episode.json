@@ -1,0 +1,280 @@
+{
+  "slug": "law-45-preach-the-need-for-change-but-never-reform-too-much-at-once",
+  "title": "Law 45: Preach the Need for Change, but Never Reform Too Much at Once",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 90,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "amit_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do bold reformers get overthrown by the very people they were trying to help?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do bold <hl>reformers</hl> get", "overthrown by the very people"],
+            ["they were trying to help?"]
+          ]
+        },
+        {
+          "tts": "Because people love the idea of change — yet panic when familiar habits vanish overnight.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because people love the idea of", "change — yet <hl>panic</hl> when habits"],
+            ["vanish overnight."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_amit_overhauls",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "amit_fast", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "excited", "pose": "presenting" },
+          { "id": "vet_shocked", "style": "casual_sweater", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Amit became director and scrapped every legacy tool, meeting, and title in week one.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Amit became director and", "<hl>scrapped</hl> every legacy tool and"],
+            ["title in week one."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_amit_revolt",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 210,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "amit_ousted", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Veterans panicked, stalled every rollout, and forced Amit out before quarter two.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["Veterans panicked, <hl>stalled</hl> every", "rollout, and forced Amit out"],
+            ["before quarter two."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_elena_paces",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 325,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "elena_wise", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "vet_1", "style": "casual_sweater", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "vet_2", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Elena honored the old traditions, praised the founders, and slipped in new systems one step at a time.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Elena honored old traditions and", "slipped in new systems <hl>one step</hl>"],
+            ["at a time."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_amit",
+      "archetype": "split",
+      "labelTop": "Amit · Shocked the System",
+      "labelBottom": "Elena · Evolved With Tact",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_amit", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_elena", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Amit triggered fear by changing everything at once.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Amit triggered fear by changing", "everything at once."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_elena",
+      "archetype": "split",
+      "labelTop": "Amit · Shocked the System",
+      "labelBottom": "Elena · Evolved With Tact",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_amit2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_elena2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Within a year, Elena transformed the entire company — and everyone thought it was their idea.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Within a year, Elena <hl>transformed</hl>", "the company — and everyone"],
+            ["backed the shift."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 45",
+      "title": "NEVER REFORM TOO MUCH AT ONCE",
+      "subtitle": "Preach change, pace the execution",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 45 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 45 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Preach the need for change, but never reform too much at once.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Never <hl>reform</hl> too much", "at once."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 45 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Respect familiar rituals while introducing updates",
+        "Disguise bold reform as natural evolution"
+      ],
+      "beats": [
+        {
+          "tts": "Make new ideas feel like gentle improvements on the past rather than violent breaks.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Make new ideas feel like", "<hl>gentle</hl> improvements on the past."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 45",
+      "followCta": "Follow for Law 46",
+      "beats": [
+        {
+          "tts": "When leading a big transition, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "When leading a big transition, remember three rules."
+        },
+        {
+          "tts": "One: honor what came before you.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: honor what came before you."
+        },
+        {
+          "tts": "Two: introduce changes one layer at a time.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: introduce changes one layer at a time."
+        },
+        {
+          "tts": "Three: keep familiar rituals intact.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: keep familiar rituals intact."
+        },
+        {
+          "tts": "Everyone praises change in theory; in practice, people only accept it gradually.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "Everyone praises change in theory; in practice, people only accept it gradually."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Changing Everything at Once Backfires | Law 45",
+    "body": "Amit scrapped every legacy habit in week one and got forced out. Elena paced her reforms and transformed the whole firm.\n\nLaw 45: Preach the Need for Change, but Never Reform Too Much at Once (The 48 Laws of Power).\nEveryone praises change in theory; in practice, people only accept it gradually.\n\nFollow ◆ Pythonist for Law 46.",
+    "hashtags": "#48LawsOfPower #RobertGreene #ChangeManagement #Leadership #Strategy #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you seen a new boss change too much too fast? 👇"
+  }
+}

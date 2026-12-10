@@ -1,0 +1,280 @@
+{
+  "slug": "law-47-do-not-go-past-the-mark-you-aimed-for",
+  "title": "Law 47: Do Not Go Past the Mark You Aimed For; In Victory, Learn When to Stop",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 120,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "vikram_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why is the moment right after a big win often the most dangerous moment of all?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why is the moment right after", "a <hl>big win</hl> often the most"],
+            ["dangerous moment of all?"]
+          ]
+        },
+        {
+          "tts": "Because arrogance makes you push too far — turning a clean victory into a sudden defeat.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because arrogance makes you", "<hl>push too far</hl> — turning victory"],
+            ["into a sudden defeat."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_vikram_wins",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "vikram_greed", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "excited", "pose": "presenting" },
+          { "id": "buyer_tense", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Vikram got the exact buyout price he wanted — then got greedy and demanded an extra twenty percent.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Vikram got the exact <hl>buyout</hl>", "he wanted — then demanded"],
+            ["an extra twenty percent."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_vikram_loses",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 230,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "vikram_empty", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "The buyer lost patience, pulled the offer completely, and acquired Vikram's competitor instead.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["The buyer pulled the offer", "completely — and acquired"],
+            ["Vikram's <hl>competitor</hl> instead."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_tara_stops",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 340,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "tara_smart", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "buyer_happy", "style": "blazer_glasses", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "counsel", "style": "casual_sweater", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "holding_tablet" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Tara hit her target number, shook hands immediately, and walked away while everyone was smiling.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Tara hit her target, shook hands", "immediately, and <hl>stopped</hl> while"],
+            ["everyone was smiling."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_vikram",
+      "archetype": "split",
+      "labelTop": "Vikram · Overplayed His Hand",
+      "labelBottom": "Tara · Stopped at Victory",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_vikram", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_tara", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Vikram let greed erase a done deal.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Vikram let greed erase a", "done deal."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_tara",
+      "archetype": "split",
+      "labelTop": "Vikram · Overplayed His Hand",
+      "labelBottom": "Tara · Stopped at Victory",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_vikram2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_tara2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Tara locked in her exit — and got invited back to advise the buyer's next fund.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["Tara locked in her <hl>exit</hl> — and", "got invited back to advise"],
+            ["their next fund."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 47",
+      "title": "LEARN WHEN TO STOP",
+      "subtitle": "Do not go past the mark you aimed for",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 47 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 47 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Do not go past the mark you aimed for — in victory, learn when to stop.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["In victory, learn", "<hl>when to stop</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 47 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "flow_steps",
+      "callouts": [
+        "Set your exact victory line before you begin",
+        "Pause and consolidate the moment you reach it"
+      ],
+      "beats": [
+        {
+          "tts": "Set a clear goal beforehand — and never let momentum push you past your own finish line.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Never let momentum push you", "past your own <hl>finish line</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 47",
+      "followCta": "Follow for Law 48",
+      "beats": [
+        {
+          "tts": "Right when you feel unstoppable, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "Right when you feel unstoppable, remember three rules."
+        },
+        {
+          "tts": "One: decide your exit target upfront.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: decide your exit target upfront."
+        },
+        {
+          "tts": "Two: close cleanly when you hit it.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: close cleanly when you hit it."
+        },
+        {
+          "tts": "Three: never chase one extra percent.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: never chase one extra percent."
+        },
+        {
+          "tts": "There is no substitute for knowing when to stop; victory belongs to the disciplined.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "There is no substitute for knowing when to stop; victory belongs to the disciplined."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Getting Greedy After Winning Costs Everything | Law 47",
+    "body": "Vikram got his buyout offer, pushed for 20% more, and lost the whole deal. Tara hit her target and walked away smiling.\n\nLaw 47: Do Not Go Past the Mark You Aimed For; In Victory, Learn When to Stop (The 48 Laws of Power).\nThere is no substitute for knowing when to stop; victory belongs to the disciplined.\n\nFollow ◆ Pythonist for Law 48.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Discipline #Negotiation #Greed #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever pushed for a little more and watched a deal fall apart? 👇"
+  }
+}

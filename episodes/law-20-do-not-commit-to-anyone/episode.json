@@ -1,0 +1,281 @@
+{
+  "slug": "law-20-do-not-commit-to-anyone",
+  "title": "Law 20: Do Not Commit to Anyone",
+  "theme": "pythonist_indigo",
+  "ambientMood": "tension",
+  "scenes": [
+    {
+      "id": "s1_emotional_hook",
+      "archetype": "night",
+      "zoomHook": true,
+      "sfx": "sub_drop",
+      "visual": {
+        "room": "night_office",
+        "clockHourDeg": 60,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "lucas_night", "style": "blazer_glasses", "outfitRole": "primary", "x": 334, "y": 574, "scale": 1.18, "expression": "worried", "pose": "typing" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Why do people who pick sides too early end up trapped when the real power shifts?",
+          "delivery": "hook",
+          "pauseAfter": 0.28,
+          "chunks": [
+            ["Why do people who <hl>pick sides</hl>", "too early end up trapped when"],
+            ["the real power shifts?"]
+          ]
+        },
+        {
+          "tts": "Because committing blindly makes you a pawn — while staying independent makes you sought after.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Because committing blindly makes", "you a <hl>pawn</hl> — while staying"],
+            ["independent makes you sought after."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_lucas_pledges",
+      "archetype": "day",
+      "visual": {
+        "room": "day_closeup_panels",
+        "characters": [
+          { "id": "lucas_loyal", "style": "blazer_glasses", "outfitRole": "primary", "x": 244, "y": 530, "scale": 1.66, "expression": "happy", "pose": "presenting" },
+          { "id": "faction_a", "style": "hoodie", "outfitRole": "tertiary", "x": 552, "y": 552, "scale": 1.54, "facing": -1, "expression": "neutral", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Lucas publicly backed one faction during a merger, burning bridges with the other half.",
+          "delivery": "warm",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["Lucas publicly backed one <hl>faction</hl>", "during a merger, burning bridges"],
+            ["with the other half."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3_lucas_trapped",
+      "archetype": "day",
+      "visual": {
+        "room": "day_notice_desk",
+        "clockHourDeg": 190,
+        "clockMinDeg": 0,
+        "characters": [
+          { "id": "lucas_trapped", "style": "blazer_glasses", "outfitRole": "primary", "x": 360, "y": 496, "scale": 1.82, "expression": "tense", "pose": "folded" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When the two sides made peace, Lucas was the first person both camps pushed out.",
+          "delivery": "tense",
+          "sfx": "sub_drop",
+          "clockTick": true,
+          "pauseAfter": 0.30,
+          "chunks": [
+            ["When the two sides made peace,", "Lucas was the first person both"],
+            ["camps <hl>pushed out</hl>."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_sofia_neutral",
+      "archetype": "day",
+      "visual": {
+        "room": "day_boardroom",
+        "clockHourDeg": 310,
+        "clockMinDeg": 0,
+        "sparks": true,
+        "characters": [
+          { "id": "sofia_free", "style": "blazer_bun", "outfitRole": "secondary", "x": 356, "y": 540, "scale": 1.10, "expression": "happy", "pose": "presenting" },
+          { "id": "side_1", "style": "casual_sweater", "outfitRole": "primary", "x": 152, "y": 564, "scale": 1.02, "expression": "happy", "pose": "rest" },
+          { "id": "side_2", "style": "hoodie", "outfitRole": "tertiary", "x": 576, "y": 556, "scale": 1.04, "facing": -1, "expression": "happy", "pose": "rest" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Sofia stayed warm with both sides, promised neither, and let both compete for her counsel.",
+          "delivery": "intimate",
+          "pauseAfter": 0.24,
+          "chunks": [
+            ["Sofia stayed warm with both", "sides, promised neither, and let"],
+            ["both <hl>compete</hl> for her counsel."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5_split_lucas",
+      "archetype": "split",
+      "labelTop": "Lucas · Chose a Side",
+      "labelBottom": "Sofia · Owned the Middle",
+      "activePanel": "top",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_lucas", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_sofia", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "Lucas fought someone else's war and paid the price.",
+          "delivery": "tense",
+          "pauseAfter": 0.20,
+          "chunks": [
+            ["Lucas fought someone else's war", "and paid the price."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_split_sofia",
+      "archetype": "split",
+      "labelTop": "Lucas · Chose a Side",
+      "labelBottom": "Sofia · Owned the Middle",
+      "activePanel": "bottom",
+      "visualTop": {
+        "wall": "#D9CFC1",
+        "panelColor": "#1B2432",
+        "moody": true,
+        "characters": [
+          { "id": "sp_lucas2", "style": "blazer_glasses", "outfitRole": "primary", "x": 328, "y": 146, "scale": 1.22, "expression": "worried", "pose": "folded" }
+        ]
+      },
+      "visualBottom": {
+        "characters": [
+          { "id": "sp_sofia2", "style": "blazer_bun", "outfitRole": "secondary", "x": 328, "y": 146, "scale": 1.22, "expression": "happy", "pose": "presenting" }
+        ]
+      },
+      "beats": [
+        {
+          "tts": "When the dust settled, Sofia was named head of strategy by both boards.",
+          "delivery": "reveal",
+          "clockTick": true,
+          "pauseAfter": 0.32,
+          "chunks": [
+            ["When the dust settled, Sofia", "was named head of <hl>strategy</hl>"],
+            ["by both boards."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7_chapter",
+      "archetype": "chapter",
+      "sfx": "tension_swell",
+      "eyebrow": "LAW 20",
+      "title": "DO NOT COMMIT TO ANYONE",
+      "subtitle": "Maintain your independence",
+      "source": "The 48 Laws of Power",
+      "author": "ROBERT GREENE",
+      "beats": [
+        {
+          "tts": "That is Law 20 of the 48 Laws of Power.",
+          "delivery": "intimate",
+          "sfx": "chime",
+          "pauseAfter": 0.18,
+          "chunks": [
+            ["That is Law 20 of the", "48 Laws of Power."]
+          ]
+        },
+        {
+          "tts": "Do not commit to anyone.",
+          "delivery": "reveal",
+          "musicDrop": true,
+          "pauseAfter": 0.26,
+          "chunks": [
+            ["Do not <hl>commit</hl> to anyone."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8_diagram",
+      "archetype": "diagram",
+      "topMeta": "LAW 20 · ROBERT GREENE · THE 48 LAWS OF POWER",
+      "diagramType": "balance_scale",
+      "callouts": [
+        "Avoid rushing into someone else's faction",
+        "Stay courted by keeping your independence"
+      ],
+      "beats": [
+        {
+          "tts": "By refusing to belong to any camp, you remain the prize everyone tries to win over.",
+          "delivery": "intimate",
+          "pauseAfter": 0.22,
+          "chunks": [
+            ["By refusing to belong to any", "camp, you remain the <hl>prize</hl>"],
+            ["everyone tries to win over."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_takeaway",
+      "archetype": "takeaway",
+      "signoff": "Pythonist · LAW 20",
+      "followCta": "Follow for Law 21",
+      "beats": [
+        {
+          "tts": "When factions form around you, remember three rules.",
+          "delivery": "intimate",
+          "role": "intro",
+          "pauseAfter": 0.16,
+          "text": "When factions form around you, remember three rules."
+        },
+        {
+          "tts": "One: listen warmly to every side.",
+          "delivery": "warm",
+          "role": "rule1",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "One: listen warmly to every side."
+        },
+        {
+          "tts": "Two: never fight another person's battle.",
+          "delivery": "warm",
+          "role": "rule2",
+          "sfx": "chime",
+          "pauseAfter": 0.14,
+          "text": "Two: never fight another person's battle."
+        },
+        {
+          "tts": "Three: commit only to your own goals.",
+          "delivery": "tense",
+          "role": "rule3",
+          "sfx": "chime",
+          "pauseAfter": 0.24,
+          "text": "Three: commit only to your own goals."
+        },
+        {
+          "tts": "It is the fool who rushes to take sides; the independent one becomes the master.",
+          "delivery": "thesis",
+          "role": "thesis",
+          "musicDrop": true,
+          "pauseAfter": 0.90,
+          "text": "It is the fool who rushes to take sides; the independent one becomes the master."
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "title": "Why Picking Sides Too Early Traps You | Law 20",
+    "body": "Lucas picked a faction and got pushed out when peace was made. Sofia stayed neutral and led both boards.\n\nLaw 20: Do Not Commit to Anyone (The 48 Laws of Power).\nIt is the fool who rushes to take sides; the independent one becomes the master.\n\nFollow ◆ Pythonist for Law 21.",
+    "hashtags": "#48LawsOfPower #RobertGreene #Independence #OfficePolitics #Strategy #Pythonist #LearnOnTikTok",
+    "pinnedComment": "Have you ever regretted picking sides too fast? Drop it below 👇"
+  }
+}
