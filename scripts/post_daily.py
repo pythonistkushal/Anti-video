@@ -19,6 +19,7 @@ Environment variables:
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import sys
@@ -37,7 +38,9 @@ TIKTOK_DIRECT_INIT_URL = "https://open.tiktokapis.com/v2/post/publish/video/init
 TIKTOK_INBOX_INIT_URL = "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/"
 
 
-def refresh_access_token(client_key: str, client_secret: str, refresh_token: str) -> str:
+def refresh_access_token(
+    client_key: str, client_secret: str, refresh_token: str
+) -> tuple[str, str]:
     data = urllib.parse.urlencode(
         {
             "client_key": client_key,
@@ -61,7 +64,51 @@ def refresh_access_token(client_key: str, client_secret: str, refresh_token: str
     token = res.get("access_token", "")
     if not token:
         raise RuntimeError(f"Missing access_token in refresh response: {res}")
-    return token
+    new_refresh = res.get("refresh_token") or ""
+    return token, new_refresh
+
+
+def update_github_secret(name: str, value: str) -> None:
+    pat = os.environ.get("GH_SECRETS_PAT", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if not pat or not repo or not value:
+        print(f"[Auth] Skipping secret update for {name} (missing GH_SECRETS_PAT, GITHUB_REPOSITORY, or value).")
+        return
+
+    from nacl import public
+
+    headers = {
+        "Authorization": f"Bearer {pat}",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "post-daily",
+    }
+    key_url = f"https://api.github.com/repos/{repo}/actions/secrets/public-key"
+    key_req = urllib.request.Request(key_url, method="GET", headers=headers)
+    try:
+        with urllib.request.urlopen(key_req, timeout=30) as resp:
+            key_data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Failed to fetch GitHub public key HTTP {exc.code}: {err_body}") from exc
+
+    pub_key = public.PublicKey(base64.b64decode(key_data["key"]))
+    sealed_box = public.SealedBox(pub_key)
+    encrypted_value = base64.b64encode(sealed_box.encrypt(value.encode("utf-8"))).decode("utf-8")
+
+    put_url = f"https://api.github.com/repos/{repo}/actions/secrets/{name}"
+    put_body = json.dumps({"encrypted_value": encrypted_value, "key_id": key_data["key_id"]}).encode("utf-8")
+    put_req = urllib.request.Request(
+        put_url,
+        data=put_body,
+        method="PUT",
+        headers={**headers, "Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(put_req, timeout=30) as resp:
+            print(f"[Auth] Updated secret {name} (HTTP {resp.status}).")
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Failed to update secret {name} HTTP {exc.code}: {err_body}") from exc
 
 
 def load_posted() -> dict:
@@ -249,7 +296,9 @@ def main() -> None:
 
     if not args.dry_run and client_key and client_secret and refresh_token:
         print("[Auth] Refreshing TikTok access token via refresh_token...")
-        token = refresh_access_token(client_key, client_secret, refresh_token)
+        token, new_refresh = refresh_access_token(client_key, client_secret, refresh_token)
+        if new_refresh and new_refresh != refresh_token:
+            update_github_secret("TIKTOK_REFRESH_TOKEN", new_refresh)
 
     result = publish_episode(
         ep_dir,
