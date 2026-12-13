@@ -403,7 +403,15 @@ async def build_audio_and_timeline(spec: dict, cfg: dict, proj_dir: Path, use_vc
     mood = spec.get("ambientMood") or cfg.get("ambientMood", "reflective")
 
     cb_model = None
-    if tts_engine == "chatterbox":
+    el_voice = spec.get("elevenVoice") or cfg.get("elevenVoice")
+    el_model = spec.get("elevenModel") or cfg.get("elevenModel")
+    all_beat_texts = [b["tts"] for sc in spec["scenes"] for b in sc["beats"]]
+    if tts_engine == "elevenlabs":
+        from .config import ROOT_DIR
+        from . import elevenlabs as el
+        el_cache = ROOT_DIR / ".cache" / "elevenlabs"
+        print(f"      Using ElevenLabs voice '{el_voice or el.DEFAULT_VOICE}' ({el_model or el.DEFAULT_MODEL}).")
+    elif tts_engine == "chatterbox":
         cb_model = _load_chatterbox_model()
         if vc_ref and vc_ref.exists():
             print(f"      Using cloned voice reference: {vc_ref.name}")
@@ -434,7 +442,21 @@ async def build_audio_and_timeline(spec: dict, cfg: dict, proj_dir: Path, use_vc
             wav_path = beats_dir / f"beat_{beat_counter:02d}.wav"
             delivery = beat.get("delivery", "intimate")
 
-            if cb_model is not None:
+            if tts_engine == "elevenlabs":
+                print(f"      [Beat {beat_counter:02d} · {delivery}] {beat['tts'][:56]}...")
+                mp3_path = beats_dir / f"beat_{beat_counter:02d}.mp3"
+                i = beat_counter - 1
+                el.synth_beat(
+                    beat["tts"], mp3_path, el_cache, delivery=delivery, voice=el_voice, model=el_model,
+                    previous_text=all_beat_texts[i - 1] if i > 0 else "",
+                    next_text=all_beat_texts[i + 1] if i + 1 < len(all_beat_texts) else "",
+                )
+                run_cmd([
+                    "ffmpeg", "-y", "-i", str(mp3_path),
+                    "-af", "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-46dB,areverse,silenceremove=start_periods=1:start_silence=0.08:start_threshold=-46dB,areverse",
+                    "-ar", "44100", "-ac", "2", str(wav_path),
+                ])
+            elif cb_model is not None:
                 print(f"      [Beat {beat_counter:02d} · {delivery}] {beat['tts'][:56]}...")
                 _synth_chatterbox_beat(cb_model, beat["tts"], vc_ref, wav_path, delivery=delivery)
             else:

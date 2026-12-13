@@ -333,7 +333,7 @@ function openSettings() {
     <div class="field"><div class="label">Default look for every render (overrides episode theme)</div>
       <select id="setTheme"><option value="">Use each episode's own theme</option>${s.themes.map(t => `<option value="${t.id}" ${s.themeOverride === t.id ? "selected" : ""}>${esc(t.label)}</option>`).join("")}</select></div>
     <div class="field"><div class="label">Narration engine</div>
-      <select id="setTts"><option value="chatterbox" ${s.ttsEngine === "chatterbox" ? "selected" : ""}>Chatterbox (GPU, expressive)</option><option value="edge" ${s.ttsEngine === "edge" ? "selected" : ""}>Edge-TTS (fast, cloud voice)</option></select></div>
+      <select id="setTts"><option value="chatterbox" ${s.ttsEngine === "chatterbox" ? "selected" : ""}>Chatterbox (GPU, expressive)</option><option value="edge" ${s.ttsEngine === "edge" ? "selected" : ""}>Edge-TTS (fast, cloud voice)</option><option value="elevenlabs" ${s.ttsEngine === "elevenlabs" ? "selected" : ""}>ElevenLabs (studio quality, needs API key)</option></select></div>
     <div class="field"><label class="check" style="margin:0"><input type="checkbox" id="setProg" ${s.progressBar ? "checked" : ""}/> Show retention progress bar at top of video</label></div>
     <button class="btn primary" id="saveSet">Save to config.json</button>`);
   $("#saveSet").onclick = async () => {

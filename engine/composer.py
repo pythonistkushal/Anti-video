@@ -69,6 +69,43 @@ def _add_blinks(gsap_calls: list[str], sid: str, s_start: float, s_dur: float) -
         t += 3.3
 
 
+# Varied camera moves so consecutive scenes never feel the same (from, to).
+# Every move keeps scale >= 1.06 so pans never reveal the frame edge.
+CAMERA_MOVES = [
+    ("{ scale: 1.06, x: 0, y: 0 }", "{ scale: 1.17, x: 0, y: -22 }"),          # slow push-in
+    ("{ scale: 1.18, x: 26, y: -14 }", "{ scale: 1.07, x: -6, y: 0 }"),        # pull-back reveal
+    ("{ scale: 1.11, x: -34, y: 0 }", "{ scale: 1.13, x: 34, y: -8 }"),        # pan right
+    ("{ scale: 1.11, x: 34, y: -8 }", "{ scale: 1.13, x: -34, y: 0 }"),        # pan left
+    ("{ scale: 1.09, x: 0, y: 30 }", "{ scale: 1.15, x: 0, y: -30 }"),         # tilt up
+]
+
+
+def _camera_move(gsap_calls: list[str], target: str, idx: int, s_start: float, s_dur: float) -> None:
+    frm, to = CAMERA_MOVES[idx % len(CAMERA_MOVES)]
+    to = to[:-1] + f', duration: {s_dur}, ease: "sine.inOut" }}'
+    gsap_calls.append(f'tl.fromTo("{target}", {frm}, {to}, {s_start});')
+
+
+def _scene_cut(gsap_calls: list[str], sid: str, s_start: float, has_shake: bool) -> None:
+    """Punch-in cut + accent flash on every scene change; impact shake on sub-drops."""
+    gsap_calls.append(f'tl.fromTo("#{sid}", {{ scale: 1.09 }}, {{ scale: 1, duration: 0.45, ease: "expo.out" }}, {s_start});')
+    gsap_calls.append(f'tl.fromTo("#py_flash", {{ opacity: 0.26 }}, {{ opacity: 0, duration: 0.28, ease: "power2.out", immediateRender: false }}, {s_start});')
+    if has_shake:
+        _shake(gsap_calls, f"#{sid}", s_start)
+
+
+def _shake(gsap_calls: list[str], target: str, t: float) -> None:
+    gsap_calls.append(
+        f'tl.to("{target}", {{ keyframes: {{ x: [0, -14, 12, -8, 5, -2, 0], y: [0, 8, -7, 5, -3, 1, 0] }}, duration: 0.5, ease: "none" }}, {round(t, 3)});'
+    )
+
+
+def _breathe(gsap_calls: list[str], sid: str, s_start: float, s_dur: float) -> None:
+    gsap_calls.append(
+        f'tl.to("#{sid} .anim-char", {{ scaleY: "+=0.018", y: "-=4", transformOrigin: "50% 100%", duration: 1.5, yoyo: true, repeat: {max(1, int(s_dur / 1.5))}, ease: "sine.inOut" }}, {s_start});'
+    )
+
+
 def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path) -> Path:
     w = int(spec.get("width") or cfg.get("width", 1080))
     h = int(spec.get("height") or cfg.get("height", 1920))
@@ -86,6 +123,11 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
         s_start = sc["start"]
         s_dur = sc["duration"]
         arch = sc["archetype"]
+        sub_drop = sc.get("sfx") == "sub_drop" or any(b.get("sfx") == "sub_drop" for b in sc.get("beats", []))
+        if sc_idx > 0:
+            _scene_cut(gsap_calls, sid, s_start, sub_drop)
+        elif sub_drop:
+            _shake(gsap_calls, f"#{sid}", s_start + 0.05)
 
         wm_html = ""
         if brand:
@@ -110,7 +152,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
                 if s_start + s_dur - rem_start > 0.4:
                     gsap_calls.append(f'tl.to("#{sid}_cam", {{ scale: 1.07, y: -14, duration: {round(s_start + s_dur - rem_start, 3)}, ease: "none" }}, {rem_start});')
             else:
-                gsap_calls.append(f'tl.fromTo("#{sid}_cam", {{ scale: 1.0 }}, {{ scale: 1.055, y: -12, duration: {s_dur}, ease: "none" }}, {s_start});')
+                _camera_move(gsap_calls, f"#{sid}_cam", sc_idx, s_start, s_dur)
 
             # Organic lamp glow flicker
             t_fl = s_start + 0.2
@@ -123,6 +165,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
                 t_fl += 0.95
                 fi += 1
             _add_blinks(gsap_calls, sid, s_start, s_dur)
+            _breathe(gsap_calls, sid, s_start, s_dur)
             gsap_calls.append(f'tl.to("#{sid} .anim-head", {{ rotation: 2.0, transformOrigin: "center bottom", duration: 2.0, yoyo: true, repeat: {max(1, int(s_dur / 2.0))}, ease: "sine.inOut" }}, {s_start});')
 
         elif arch == "day":
@@ -136,7 +179,8 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
             </section>
             """)
             # Continuous 5% push-in on every daylight scene
-            gsap_calls.append(f'tl.fromTo("#{sid}_cam", {{ scale: 1.0 }}, {{ scale: 1.055, duration: {s_dur}, ease: "none" }}, {s_start});')
+            _camera_move(gsap_calls, f"#{sid}_cam", sc_idx, s_start, s_dur)
+            _breathe(gsap_calls, sid, s_start, s_dur)
             _add_blinks(gsap_calls, sid, s_start, s_dur)
             gsap_calls.append(f'tl.to("#{sid} .anim-head", {{ rotation: 1.8, transformOrigin: "center bottom", duration: 2.1, yoyo: true, repeat: {max(1, int(s_dur / 2.1))}, ease: "sine.inOut" }}, {s_start});')
 
@@ -158,7 +202,10 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
             </section>
             """)
             active_cam = f"#{sid}_top_cam" if active == "top" else f"#{sid}_bot_cam"
-            gsap_calls.append(f'tl.fromTo("{active_cam}", {{ scale: 1.0 }}, {{ scale: 1.055, duration: {s_dur}, ease: "none" }}, {s_start});')
+            _camera_move(gsap_calls, active_cam, sc_idx, s_start, s_dur)
+            _breathe(gsap_calls, sid, s_start, s_dur)
+            gsap_calls.append(f'tl.fromTo("#{sid}_top", {{ x: -90 }}, {{ x: 0, duration: 0.5, ease: "expo.out" }}, {s_start});')
+            gsap_calls.append(f'tl.fromTo("#{sid}_bot", {{ x: 90 }}, {{ x: 0, duration: 0.5, ease: "expo.out" }}, {round(s_start + 0.06, 3)});')
             _add_blinks(gsap_calls, sid, s_start, s_dur)
             gsap_calls.append(f'tl.to("#{sid} .anim-head", {{ rotation: 1.8, transformOrigin: "center bottom", duration: 1.8, yoyo: true, repeat: {max(1, int(s_dur / 1.8))}, ease: "sine.inOut" }}, {s_start});')
 
@@ -170,6 +217,11 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
             source = html.escape(sc.get("source", ""))
             author = html.escape(sc.get("author", ""))
             sub_html = f'<div class="py-chapter-sub">{subtitle}</div>' if subtitle else ""
+            title_html = " ".join(f'<span class="py-tw" id="{sid}_tw{i}">{w}</span>' for i, w in enumerate(title.split()))
+            for i in range(len(title.split())):
+                gsap_calls.append(f'tl.fromTo("#{sid}_tw{i}", {{ opacity: 0.12, y: 70, rotationX: -70 }}, {{ opacity: 1, y: 0, rotationX: 0, duration: 0.55, ease: "back.out(1.7)" }}, {round(s_start + 0.12 + i * 0.09, 3)});')
+            gsap_calls.append(f'tl.fromTo("#{sid} .py-diamond-rule", {{ scaleX: 0.1 }}, {{ scaleX: 1, duration: 0.6, ease: "expo.out", stagger: 0.12 }}, {s_start});')
+            gsap_calls.append(f'tl.fromTo("#{sid} .py-eyebrow", {{ scale: 1.35, opacity: 0.3 }}, {{ scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }}, {s_start});')
             src_html = f'<div class="py-chapter-source">{source}</div>' if source else ""
             auth_html = f'<div class="py-chapter-author">{author}</div>' if author else ""
             scene_blocks.append(f"""
@@ -179,7 +231,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
               <div class="py-chapter-card" id="{sid}_card">
                 <div class="py-diamond-rule"><span>{html.escape(brand_mark)}</span></div>
                 <div class="py-eyebrow">{eyebrow}</div>
-                <h1 class="py-chapter-title">{title}</h1>
+                <h1 class="py-chapter-title">{title_html}</h1>
                 {sub_html}
                 <div class="py-diamond-rule"><span>{html.escape(brand_mark)}</span></div>
                 {src_html}
@@ -215,6 +267,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
             </section>
             """)
             gsap_calls.append(f'tl.fromTo("#{sid}_wrap", {{ scale: 1.0 }}, {{ scale: 1.05, duration: {s_dur}, ease: "none" }}, {s_start});')
+            gsap_calls.append(f'tl.fromTo("#{sid}_svg", {{ scale: 0.72, rotation: -6, opacity: 0.35 }}, {{ scale: 1, rotation: 0, opacity: 1, duration: 0.7, ease: "back.out(1.6)" }}, {s_start});')
             if dtype == "balance_scale":
                 gsap_calls.append(f'tl.fromTo("#{sid} .anim-diag-beam", {{ rotation: -3.2 }}, {{ rotation: 3.2, duration: 2.2, yoyo: true, repeat: {max(1, int(s_dur / 2.2))}, ease: "sine.inOut" }}, {s_start});')
             elif dtype == "orbit_crown":
@@ -285,6 +338,8 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
             # Rules appear 0.70s apart (< 1s!) immediately from s_start + 0.15s
             for ti, rb in enumerate(rule_bs, start=1):
                 gsap_calls.append(f'tl.fromTo("#{sid}_item{ti}", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }}, {round(s_start + 0.15 + (ti - 1) * 0.70, 3)});')
+                gsap_calls.append(f'tl.fromTo("#{sid}_item{ti} .py-sq-badge", {{ scale: 0, rotation: -140 }}, {{ scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }}, {round(s_start + 0.15 + (ti - 1) * 0.70, 3)});')
+                gsap_calls.append(f'tl.to("#{sid}_item{ti} .py-sq-badge", {{ scale: 1.22, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }}, {rb["start"]});')
                 gsap_calls.append(f'tl.to("#{sid}_item{ti}", {{ x: 10, duration: 0.20, ease: "power2.out" }}, {rb["start"]});')
                 next_t = rule_bs[ti]["start"] if ti < len(rule_bs) else th_b["start"]
                 gsap_calls.append(f'tl.to("#{sid}_item{ti}", {{ x: 0, duration: 0.20 }}, {next_t});')
@@ -294,6 +349,8 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
             gsap_calls.append(f'tl.to("#{sid}_thesis", {{ opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }}, {th_b["start"]});')
             if follow_cta:
                 gsap_calls.append(f'tl.fromTo("#{sid}_cta", {{ scale: 0.92, opacity: 0 }}, {{ scale: 1.0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }}, {round(th_b["start"] + 0.50, 3)});')
+                pulses = max(1, int((s_start + s_dur - th_b["start"] - 0.9) / 0.9))
+                gsap_calls.append(f'tl.to("#{sid}_cta", {{ scale: 1.07, duration: 0.45, yoyo: true, repeat: {pulses}, ease: "sine.inOut" }}, {round(th_b["start"] + 0.9, 3)});')
             continue
 
         # Word-by-word active captions for Scenes 1..N-1 (supports `chunks` or `lines`)
@@ -350,7 +407,8 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
                         wt0 = round(b["start"] + ch_timings[local_w][0], 3)
                         target_color = theme["accent_glow"] if is_hl else "#FFFFFF"
                         t_on = max(c_start, wt0)
-                        gsap_calls.append(f'tl.to("#{wid}", {{ opacity: 1, color: "{target_color}", y: 0, scale: {1.10 if is_hl else 1.05}, duration: 0.08, ease: "power1.out" }}, {t_on});')
+                        glow = f', textShadow: "0 0 18px rgba({theme["accent_rgb"]}, 0.6)"' if is_hl else ""
+                        gsap_calls.append(f'tl.to("#{wid}", {{ opacity: 1, color: "{target_color}"{glow}, y: 0, scale: {1.10 if is_hl else 1.05}, duration: 0.08, ease: "power1.out" }}, {t_on});')
                         gsap_calls.append(f'tl.to("#{wid}", {{ scale: 1, duration: 0.16, ease: "power2.out" }}, {round(t_on + 0.10, 3)});')
                         local_w += 1
                     line_htmls.append(f'<div class="py-cap-line{hero_cls}">{" ".join(span_parts)}</div>')
@@ -361,9 +419,9 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
                 </div>
                 """)
                 if is_opening_hook:
-                    gsap_calls.append(f'tl.fromTo("#{cid}", {{ opacity: 0.85, y: 6 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }}, {c_start});')
+                    gsap_calls.append(f'tl.fromTo("#{cid}", {{ opacity: 0.85, y: 6, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2)" }}, {c_start});')
                 else:
-                    gsap_calls.append(f'tl.fromTo("#{cid}", {{ opacity: 0, y: 8 }}, {{ opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }}, {c_start});')
+                    gsap_calls.append(f'tl.fromTo("#{cid}", {{ opacity: 0, y: 36, scale: 0.86 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)" }}, {c_start});')
 
     progress_html = ""
     if cfg.get("progressBar", True) and spec.get("progressBar", True):
@@ -616,8 +674,15 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
         opacity: 0.72;
         transform: translateY(2px);
       }}
-      .py-w.py-w-hl {{ color: var(--py-accent-glow); text-shadow: 0 0 18px rgba(var(--py-accent-rgb), 0.55); }}
+      .py-w.py-w-hl {{ color: rgba(var(--py-accent-rgb), 0.62); text-shadow: 0 0 0 rgba(var(--py-accent-rgb), 0); }}
 
+      .py-tw {{ display: inline-block; transform-origin: 50% 100%; }}
+      .py-chapter-title {{ perspective: 900px; }}
+      .py-flash {{
+        position: absolute; inset: 0; z-index: 85; pointer-events: none; opacity: 0;
+        background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.9), rgba(var(--py-accent-rgb), 0.5));
+        mix-blend-mode: screen;
+      }}
       .py-progress {{
         position: absolute; top: 0; left: 0; height: 9px; width: 100%; z-index: 90;
         background: rgba(255, 255, 255, 0.10);
@@ -641,6 +706,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
       {"".join(scene_blocks)}
       {"".join(caption_blocks)}
       {progress_html}
+      <div class="py-flash" id="py_flash" data-layout-ignore="true"></div>
       <audio
         id="narration_audio"
         src="{manifest['audioPath']}"
@@ -653,6 +719,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
     <script>
       window.__timelines = window.__timelines || {{}};
       const tl = gsap.timeline({{ paused: true }});
+      tl.set("#py_flash", {{ opacity: 0 }}, 0);
       {chr(10).join("      " + c for c in gsap_calls)}
       tl.set("#root", {{}}, {total_dur});
       window.__timelines["main"] = tl;

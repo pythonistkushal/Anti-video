@@ -387,7 +387,7 @@ class Handler(BaseHTTPRequestHandler):
                 updates["themeOverride"] = t
             if "progressBar" in body:
                 updates["progressBar"] = bool(body["progressBar"])
-            if body.get("ttsEngine") in ("chatterbox", "edge"):
+            if body.get("ttsEngine") in ("chatterbox", "edge", "elevenlabs"):
                 updates["ttsEngine"] = body["ttsEngine"]
             if updates:
                 save_config(updates)

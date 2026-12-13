@@ -42,13 +42,17 @@ The **Studio dashboard** lets you browse all episodes, watch the rendered MP4s, 
 - **🎙️ Expressive AI Narration & Voice Cloning**
   - **Primary:** [Chatterbox TTS](engine/audio.py) on CUDA GPU with zero-shot voice cloning (`voiceCloneRef`) and per-beat emotional delivery presets (`hook`, `intimate`, `warm`, `excited`, `tense`, `whisper`, `reveal`, `thesis`).
   - **Fallback / Swap:** Edge-TTS (`en-US-AndrewNeural`) with optional **Seed-VC** GPU voice conversion and lossless `--remux-voice` audio replacement.
+- **🗣️ ElevenLabs Studio Narration** *(new)*
+  - `--tts elevenlabs` (or `ttsEngine: "elevenlabs"` in `config.json`) narrates with ElevenLabs `eleven_multilingual_v2`, default voice **Brian** (`--voice brian|adam|george|daniel|bill` or any voice ID). Per-beat `delivery` maps to expressiveness, and every line is cached in `.cache/elevenlabs/` so re-renders never spend credits twice.
+  - Put your key in a gitignored `.env` file: `ELEVENLABS_API_KEY=...`. Free plan = 10,000 characters/month (~9 episodes; one episode ≈ 1,050 characters). The free plan requires attribution and has no commercial license.
 - **🔊 Cinematic Sound Design & Mastering**
   - Procedural ambient tension beds, `sub_drop`, `tension_swell`, and `chime` SFX, `musicDrop` silence beats, and mechanical clock-ticks (`clockTick` / `clockTickAfter`).
   - Close-mic studio EQ, vocal presence, compression, and **-16.0 LUFS** broadcast loudness mastering.
 - **📝 Verbatim Word-Sync Captions**
   - Word-by-word active illumination synced via `faster-whisper` timestamps with `<hl>` gold keyword highlights.
 - **🎬 Continuous-Motion SVG Scenes & Diagrams**
-  - `2.05×` zoomed face hook (`0–3s`), `5%` continuous push-in on every scene, `3.3s` eye blinks, flickering pendant lamps, animated concept diagrams (`balance_scale`, `orbit_crown`, `flow_steps`), and crisp hard cuts.
+  - Punch-in cuts with accent flash, varied camera moves per scene (push, pull-back, pans, tilt), impact shake on sub-drops, breathing characters, sliding split panels, 3D kinetic chapter titles, pop-in diagrams, spinning takeaway badges and a pulsing CTA.
+  - `2.05×` zoomed face hook (`0–3s`), continuous camera motion on every scene, `3.3s` eye blinks, flickering pendant lamps, animated concept diagrams (`balance_scale`, `orbit_crown`, `flow_steps`), and crisp hard cuts.
 - **✅ Automated Post-Render QA**
   - Every render runs `qa_verify_mp4()` via `ffprobe`/`ffmpeg` + `numpy` to verify duration and guarantee **0 blank frames**.
 - **📱 Daily Automated TikTok Publishing**
@@ -143,7 +147,10 @@ python -m engine.render episodes/law-01-never-outshine-the-master/episode.json -
 # 7. Re-render with a different look (reuses voice & timing)
 python -m engine.render episodes/law-01-never-outshine-the-master/episode.json --html-only --theme noir_crimson
 
-# 8. List all episodes with render / posted status
+# 8. Narrate with ElevenLabs (Brian voice)
+python -m engine.render episodes/law-01-never-outshine-the-master/episode.json --tts elevenlabs --voice brian
+
+# 9. List all episodes with render / posted status
 python -m engine.render --list
 ```
 

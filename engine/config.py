@@ -28,6 +28,8 @@ DEFAULTS: dict = {
     "voiceRate": "+0%",
     "voicePitch": "+0Hz",
     "voiceCloneRef": "",
+    "elevenVoice": "brian",
+    "elevenModel": "eleven_multilingual_v2",
     "ambientMood": "tension",
     "progressBar": True,
     "seedVcDir": "tools/seed-vc",

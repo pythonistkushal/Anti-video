@@ -127,6 +127,8 @@ def main() -> None:
     parser.add_argument("--remux-voice", action="store_true", help="Convert voice & swap audio onto existing MP4 losslessly")
     parser.add_argument("--theme", choices=sorted(THEMES), help="Override the episode's color theme for this render")
     parser.add_argument("--list", action="store_true", help="List all episodes with render/post status")
+    parser.add_argument("--tts", choices=["chatterbox", "edge", "elevenlabs"], help="Override the narration engine for this render")
+    parser.add_argument("--voice", help="ElevenLabs voice name (brian, adam, george, daniel, bill) or voice ID")
     args = parser.parse_args()
 
     cfg = load_config()
@@ -157,6 +159,10 @@ def main() -> None:
     slug = spec["slug"]
     if args.voice_ref:
         spec["voiceCloneRef"] = args.voice_ref
+    if args.tts:
+        spec["ttsEngine"] = args.tts
+    if args.voice:
+        spec["elevenVoice"] = args.voice
     theme_override = args.theme or cfg.get("themeOverride")
     if theme_override:
         spec["theme"] = theme_override

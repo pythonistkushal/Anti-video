@@ -60,6 +60,11 @@ def collect() -> list[dict]:
     add("Voice clone reference", (not ref) or Path(ref).exists(), ref or "none (uses default Chatterbox voice)",
         "python -m engine.render --set-voice Rawfootage/your-voice.m4a", required=False)
 
+    from . import elevenlabs as el
+    has_key = el.api_key() is not None
+    add("ElevenLabs API key", has_key, "found" if has_key else "not set",
+        "Add ELEVENLABS_API_KEY=... to .env in the repo root", required=cfg.get("ttsEngine") == "elevenlabs")
+
     eps = Path(cfg["episodesDir"])
     n = len(list(eps.glob("*/episode.json"))) if eps.exists() else 0
     add("Episodes", n > 0, f"{n} episode specs in {eps}", "Add episodes/<slug>/episode.json")
