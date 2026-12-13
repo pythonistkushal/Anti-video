@@ -33,6 +33,7 @@ DEFAULTS: dict = {
     "edgeFallbackVoice": "en-US-BrianMultilingualNeural",
     "ambientMood": "tension",
     "progressBar": True,
+    "music": True,
     "seedVcDir": "tools/seed-vc",
     "episodesDir": "episodes",
     "exportDir": "export",

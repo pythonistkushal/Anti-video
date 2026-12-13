@@ -16,5 +16,7 @@
   "episodesDir": "episodes",
   "exportDir": "export",
   "projectsDir": "projects",
-  "progressBar": true
+  "progressBar": true,
+  "themeOverride": "noir_crimson",
+  "music": true
 }
