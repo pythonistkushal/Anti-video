@@ -18,7 +18,6 @@ Usage:
 import argparse
 import asyncio
 import json
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -31,21 +30,13 @@ from .audio import (
     remux_audio_onto_mp4,
 )
 from .composer import build_composition_html
-
-ROOT_DIR = Path("d:/viralreel")
-CONFIG_PATH = ROOT_DIR / "config.json"
-
-
-def load_config() -> dict:
-    return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-
-
-def save_config(cfg: dict) -> None:
-    CONFIG_PATH.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+from .config import ROOT_DIR, load_config, load_posted, save_config
+from .themes import THEMES
+from .toolchain import run_hyperframes
 
 
 def episode_bundle_dir(spec: dict, cfg: dict) -> Path:
-    base = Path(cfg.get("episodesDir", "d:/viralreel/episodes"))
+    base = Path(cfg["episodesDir"])
     bundle = base / spec["slug"]
     bundle.mkdir(parents=True, exist_ok=True)
     return bundle
@@ -111,15 +102,18 @@ def qa_verify_mp4(mp4_path: Path) -> None:
 
 def render_mp4(proj_dir: Path, out_mp4: Path, fps: int) -> None:
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
-    ps_cmd = (
-        "$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + "
-        "[Environment]::GetEnvironmentVariable('Path','User'); "
-        "fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression; "
-        f"Set-Location '{proj_dir}'; "
-        f"hyperframes render --low-memory-mode --fps {fps} -o '{out_mp4}'"
-    )
-    subprocess.run(["powershell", "-NoProfile", "-Command", ps_cmd], check=True)
+    run_hyperframes(["render", "--low-memory-mode", "--fps", str(fps), "-o", str(out_mp4)], cwd=proj_dir)
     qa_verify_mp4(out_mp4)
+
+
+def list_episodes(cfg: dict) -> None:
+    posted = {p["slug"] for p in load_posted().get("posted", [])}
+    base = Path(cfg["episodesDir"])
+    print(f"{'#':>3}  {'STATUS':<9} {'MP4':<4} SLUG")
+    for i, ep in enumerate(sorted(d for d in base.iterdir() if (d / "episode.json").exists()), start=1):
+        status = "posted" if ep.name in posted else "queued"
+        has_mp4 = "yes" if (ep / f"{ep.name}.mp4").exists() else "-"
+        print(f"{i:>3}  {status:<9} {has_mp4:<4} {ep.name}")
 
 
 def main() -> None:
@@ -131,9 +125,15 @@ def main() -> None:
     parser.add_argument("--html-only", action="store_true", help="Reuse existing timeline.json & audio, rebuild HTML only")
     parser.add_argument("--no-render", action="store_true", help="Build audio + HTML + TikTok kit without rendering MP4")
     parser.add_argument("--remux-voice", action="store_true", help="Convert voice & swap audio onto existing MP4 losslessly")
+    parser.add_argument("--theme", choices=sorted(THEMES), help="Override the episode's color theme for this render")
+    parser.add_argument("--list", action="store_true", help="List all episodes with render/post status")
     args = parser.parse_args()
 
     cfg = load_config()
+
+    if args.list:
+        list_episodes(cfg)
+        return
 
     if args.set_voice:
         src = Path(args.set_voice).resolve()
@@ -143,7 +143,7 @@ def main() -> None:
         out_ref = ROOT_DIR / "voice" / "pythonist_en_ref.wav"
         prepare_voice_reference(src, out_ref)
         cfg["voiceCloneRef"] = str(out_ref).replace("\\", "/")
-        save_config(cfg)
+        save_config({"voiceCloneRef": cfg["voiceCloneRef"]})
         print(f"Voice reference prepared and saved to config.json -> {out_ref}")
         if not args.episode:
             return
@@ -157,8 +157,11 @@ def main() -> None:
     slug = spec["slug"]
     if args.voice_ref:
         spec["voiceCloneRef"] = args.voice_ref
+    theme_override = args.theme or cfg.get("themeOverride")
+    if theme_override:
+        spec["theme"] = theme_override
 
-    proj_dir = Path(cfg.get("projectsDir", "d:/viralreel/projects")) / slug
+    proj_dir = Path(cfg["projectsDir"]) / slug
     bundle_dir = episode_bundle_dir(spec, cfg)
     export_mp4 = bundle_dir / f"{slug}.mp4"
     ensure_hyperframes_project(proj_dir, slug)

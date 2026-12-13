@@ -529,7 +529,7 @@ async def build_audio_and_timeline(spec: dict, cfg: dict, proj_dir: Path, use_vc
     if tts_engine == "edge" and use_vc and vc_ref and vc_ref.exists():
         print(f"      Converting Edge-TTS narration into cloned voice via Seed-VC GPU...")
         voice_for_mix = convert_voice_seed_vc(
-            voice_wav, vc_ref, assets_dir / "vc_out", cfg.get("seedVcDir", "d:/viralreel/tools/seed-vc")
+            voice_wav, vc_ref, assets_dir / "vc_out", cfg["seedVcDir"]
         )
 
     bgm_wav = None

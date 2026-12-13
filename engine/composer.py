@@ -349,7 +349,9 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
                         span_parts.append(f'<span id="{wid}" class="py-w{hl_cls}">{html.escape(w_txt)}</span>')
                         wt0 = round(b["start"] + ch_timings[local_w][0], 3)
                         target_color = theme["accent_glow"] if is_hl else "#FFFFFF"
-                        gsap_calls.append(f'tl.to("#{wid}", {{ opacity: 1, color: "{target_color}", y: 0, duration: 0.08, ease: "power1.out" }}, {max(c_start, wt0)});')
+                        t_on = max(c_start, wt0)
+                        gsap_calls.append(f'tl.to("#{wid}", {{ opacity: 1, color: "{target_color}", y: 0, scale: {1.10 if is_hl else 1.05}, duration: 0.08, ease: "power1.out" }}, {t_on});')
+                        gsap_calls.append(f'tl.to("#{wid}", {{ scale: 1, duration: 0.16, ease: "power2.out" }}, {round(t_on + 0.10, 3)});')
                         local_w += 1
                     line_htmls.append(f'<div class="py-cap-line{hero_cls}">{" ".join(span_parts)}</div>')
 
@@ -362,6 +364,11 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
                     gsap_calls.append(f'tl.fromTo("#{cid}", {{ opacity: 0.85, y: 6 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }}, {c_start});')
                 else:
                     gsap_calls.append(f'tl.fromTo("#{cid}", {{ opacity: 0, y: 8 }}, {{ opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }}, {c_start});')
+
+    progress_html = ""
+    if cfg.get("progressBar", True) and spec.get("progressBar", True):
+        progress_html = '<div class="py-progress" data-layout-ignore="true"><div class="py-progress-fill" id="py_progress_fill"></div></div>'
+        gsap_calls.append(f'tl.fromTo("#py_progress_fill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {total_dur}, ease: "none" }}, 0);')
 
     html_content = f"""<!doctype html>
 <html lang="en">
@@ -391,6 +398,8 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
         --py-cream: {theme['cream']};
         --py-pill-bg: {theme['pill_bg']};
         --py-pill-border: {theme['pill_border']};
+        --py-accent-rgb: {theme['accent_rgb']};
+        --py-dark-rgb: {theme['dark_rgb']};
         --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
         --font-serif: 'Lora', Georgia, serif;
         --font-display: 'Playfair Display', 'Lora', Georgia, serif;
@@ -425,7 +434,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
       .py-day {{ background: var(--py-ivory); padding: 27px; }}
       .py-day-frame {{
         width: 100%; height: 100%; border-radius: 24px; overflow: hidden;
-        background: var(--py-sand); border: 2px solid rgba(27, 36, 50, 0.10);
+        background: var(--py-sand); border: 2px solid rgba(var(--py-dark-rgb), 0.10);
       }}
 
       .py-split {{
@@ -440,14 +449,14 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
       .py-split-panel--dim {{ opacity: 0.44; border: 4px solid transparent; }}
       .py-split-panel--active {{
         opacity: 1; border: 4px solid var(--py-accent);
-        box-shadow: 0 18px 40px rgba(27, 36, 50, 0.15);
+        box-shadow: 0 18px 40px rgba(var(--py-dark-rgb), 0.15);
       }}
       .py-panel-chip {{
         position: absolute; top: 21px; left: 24px; z-index: 6;
-        background: rgba(27, 36, 50, 0.90); color: var(--py-cream);
+        background: rgba(var(--py-dark-rgb), 0.90); color: var(--py-cream);
         font-family: var(--font-sans); font-size: 22px; font-weight: 700;
         letter-spacing: 0.12em; text-transform: uppercase;
-        padding: 8px 20px; border-radius: 9px; border: 1.5px solid rgba(212, 148, 58, 0.5);
+        padding: 8px 20px; border-radius: 9px; border: 1.5px solid rgba(var(--py-accent-rgb), 0.5);
       }}
 
       .py-dark {{
@@ -457,7 +466,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
         padding: 150px 84px 210px;
       }}
       .py-arch-frame {{
-        position: absolute; inset: 50px; border: 1.5px solid rgba(212, 148, 58, 0.26);
+        position: absolute; inset: 50px; border: 1.5px solid rgba(var(--py-accent-rgb), 0.26);
         border-radius: 20px; pointer-events: none;
       }}
       .py-chapter-card {{ display: flex; flex-direction: column; align-items: center; }}
@@ -466,7 +475,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
         margin: 22px auto; color: var(--py-accent); font-size: 20px;
       }}
       .py-diamond-rule::before, .py-diamond-rule::after {{
-        content: ""; flex: 1; height: 2px; background: rgba(212, 148, 58, 0.65);
+        content: ""; flex: 1; height: 2px; background: rgba(var(--py-accent-rgb), 0.65);
       }}
       .py-eyebrow {{
         font-family: var(--font-sans); font-size: 28px; font-weight: 700;
@@ -494,7 +503,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
       .py-top-meta {{
         position: absolute; top: 204px; left: 86px; right: 86px; text-align: left;
         font-family: var(--font-sans); font-size: 20px; font-weight: 600;
-        letter-spacing: 0.18em; text-transform: uppercase; color: rgba(212, 148, 58, 0.85);
+        letter-spacing: 0.18em; text-transform: uppercase; color: rgba(var(--py-accent-rgb), 0.85);
       }}
       .py-diagram-wrap {{
         width: 100%; display: flex; flex-direction: column;
@@ -522,7 +531,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
         align-items: center; padding: 210px 84px 190px;
       }}
       .py-ivory-border {{
-        position: absolute; inset: 44px; border: 1.5px solid rgba(27, 36, 50, 0.12);
+        position: absolute; inset: 44px; border: 1.5px solid rgba(var(--py-dark-rgb), 0.12);
         border-radius: 20px; pointer-events: none;
       }}
       .py-tk-stage {{
@@ -533,7 +542,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
         font-family: var(--font-sans); font-size: 34px; font-weight: 700;
         line-height: 1.35; color: var(--py-ink); margin-bottom: 42px;
       }}
-      .py-tk-word {{ display: inline; opacity: 0.45; color: #5D6673; }}
+      .py-tk-word {{ display: inline; opacity: 0.45; color: var(--py-ink-muted); }}
       .py-takeaway-list {{
         list-style: none; display: flex; flex-direction: column;
         align-items: flex-start; gap: 36px; width: 100%;
@@ -564,11 +573,11 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
         font-family: var(--font-sans); font-size: 30px; font-weight: 800;
         letter-spacing: 0.08em; text-transform: uppercase;
         padding: 16px 42px; border-radius: 999px;
-        box-shadow: 0 12px 28px rgba(27, 36, 50, 0.22);
+        box-shadow: 0 12px 28px rgba(var(--py-dark-rgb), 0.22);
       }}
       .py-signoff {{
         margin-top: 30px; align-self: center; font-family: var(--font-sans);
-        font-size: 25px; font-weight: 700; letter-spacing: 0.18em; color: #4D5663;
+        font-size: 25px; font-weight: 700; letter-spacing: 0.18em; color: var(--py-ink-muted);
       }}
 
       .py-wm {{
@@ -578,8 +587,8 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
         display: inline-flex; align-items: center; gap: 10px;
       }}
       .py-wm-dot {{ color: var(--py-accent); font-size: 20px; }}
-      .py-wm--light {{ background: rgba(244, 239, 230, 0.90); color: var(--py-ink); border: 1.5px solid rgba(27, 36, 50, 0.14); }}
-      .py-wm--dark {{ background: rgba(19, 25, 36, 0.78); color: var(--py-cream); border: 1.5px solid rgba(212, 148, 58, 0.38); }}
+      .py-wm--light {{ background: rgba(244, 239, 230, 0.90); color: var(--py-ink); border: 1.5px solid rgba(var(--py-dark-rgb), 0.14); }}
+      .py-wm--dark {{ background: rgba(19, 25, 36, 0.78); color: var(--py-cream); border: 1.5px solid rgba(var(--py-accent-rgb), 0.38); }}
       .py-wm--indigo {{ background: transparent; padding: 0; color: var(--py-cream); }}
 
       .py-cap-wrap {{
@@ -598,16 +607,26 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
       }}
       .py-cap-line.py-cap-hero {{
         font-size: 44px; padding: 15px 30px;
-        border: 2px solid rgba(212, 148, 58, 0.60);
+        border: 2px solid rgba(var(--py-accent-rgb), 0.60);
       }}
       .py-cap-line + .py-cap-line {{ margin-top: -5px; }}
       .py-w {{
-        display: inline-block;
+        display: inline-block; transform-origin: center 70%; margin: 0 0.05em;
         color: rgba(246, 244, 239, 0.56);
         opacity: 0.72;
         transform: translateY(2px);
       }}
-      .py-w.py-w-hl {{ color: rgba(242, 193, 102, 0.68); }}
+      .py-w.py-w-hl {{ color: var(--py-accent-glow); text-shadow: 0 0 18px rgba(var(--py-accent-rgb), 0.55); }}
+
+      .py-progress {{
+        position: absolute; top: 0; left: 0; height: 9px; width: 100%; z-index: 90;
+        background: rgba(255, 255, 255, 0.10);
+      }}
+      .py-progress-fill {{
+        height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0);
+        background: linear-gradient(90deg, var(--py-accent), var(--py-accent-glow));
+        box-shadow: 0 0 14px rgba(var(--py-accent-rgb), 0.7);
+      }}
     </style>
   </head>
   <body>
@@ -621,6 +640,7 @@ def build_composition_html(spec: dict, manifest: dict, cfg: dict, proj_dir: Path
     >
       {"".join(scene_blocks)}
       {"".join(caption_blocks)}
+      {progress_html}
       <audio
         id="narration_audio"
         src="{manifest['audioPath']}"

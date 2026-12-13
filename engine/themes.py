@@ -79,8 +79,52 @@ THEMES: dict[str, dict[str, str]] = {
         "wood": "#8C6548",
         "wood_dark": "#6B4B34",
     },
+    "noir_crimson": {
+        "ivory": "#F3EEEA",
+        "sand": "#E8DFD8",
+        "dark_bg": "#1A1418",
+        "dark_bg_deep": "#0F0B0E",
+        "night_wall": "#2B2228",
+        "night_panel": "#1A1418",
+        "day_panel": "#2A1F25",
+        "accent": "#C8334A",
+        "accent_glow": "#F06A7C",
+        "badge_bg": "#A3263A",
+        "ink": "#1D171B",
+        "ink_muted": "#685D63",
+        "cream": "#F7F2EF",
+        "pill_bg": "rgba(16, 11, 14, 0.92)",
+        "pill_border": "rgba(200, 51, 74, 0.40)",
+        "pill_text": "#F7F2EF",
+        "primary_outfit": "#3D4A5C",
+        "primary_outfit_dark": "#2B3644",
+        "secondary_outfit": "#3A2C33",
+        "secondary_outfit_dark": "#271D22",
+        "tertiary_outfit": "#B5543F",
+        "tertiary_outfit_dark": "#8C3F2F",
+        "wood": "#80604A",
+        "wood_dark": "#5F4535",
+    },
 }
 
 
+THEME_LABELS: dict[str, str] = {
+    "pythonist_indigo": "Pythonist Indigo - night studio & warm gold",
+    "emerald_parchment": "Emerald Parchment - forest slate & antique gold",
+    "obsidian_copper": "Obsidian Copper - charcoal & burnished copper",
+    "noir_crimson": "Noir Crimson - black velvet & power red",
+}
+
+
+def hex_to_rgb(hex_color: str) -> str:
+    """'#D4943A' -> '212, 148, 58' for use inside CSS rgba()."""
+    h = hex_color.lstrip("#")
+    return ", ".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
+
+
 def get_theme(name: str) -> dict[str, str]:
-    return THEMES.get(name, THEMES["pythonist_indigo"])
+    theme = dict(THEMES.get(name, THEMES["pythonist_indigo"]))
+    theme.setdefault("accent_rgb", hex_to_rgb(theme["accent"]))
+    theme.setdefault("ink_rgb", hex_to_rgb(theme["ink"]))
+    theme.setdefault("dark_rgb", hex_to_rgb(theme["dark_bg"]))
+    return theme

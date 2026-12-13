@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>◆ Pythonist Studio</title>
+<style>
+  :root {
+    --bg: #0E1219; --panel: #151B25; --panel-2: #1B2330; --line: #263142;
+    --text: #EEE9E0; --muted: #8C96A5; --dim: #5E6878;
+    --accent: #D4943A; --accent-glow: #F2C166;
+    --ok: #4FB286; --warn: #E0A43A; --bad: #E05A5A; --info: #5B8DEF;
+    --radius: 14px;
+    --sans: "Segoe UI Variable", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.45 var(--sans); overflow: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .app { display: grid; grid-template-rows: 60px 1fr; height: 100vh; }
+  header {
+    display: flex; align-items: center; gap: 22px; padding: 0 22px;
+    border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #131924, #10151E);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: .02em; white-space: nowrap; }
+  .brand .mark { color: var(--accent); font-size: 14px; }
+  .brand small { color: var(--muted); font-weight: 500; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  .stats { display: flex; gap: 8px; flex: 1; overflow: hidden; }
+  .stat { display: flex; align-items: baseline; gap: 7px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); white-space: nowrap; }
+  .stat b { font-size: 15px; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .stat.next b { color: var(--accent-glow); }
+  .hbtn { display: flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); white-space: nowrap; }
+  .hbtn:hover { border-color: #39465b; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); flex-shrink: 0; }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+  .dot.bad { background: var(--bad); box-shadow: 0 0 8px var(--bad); }
+  .dot.run { background: var(--info); animation: pulse 1.1s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  .body { display: grid; grid-template-columns: 340px 1fr; min-height: 0; }
+  aside { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: #10151E; }
+  .search { padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 10px; }
+  .search input { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .seg button { padding: 5px 0; border-radius: 7px; font-size: 12px; color: var(--muted); }
+  .seg button.on { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .list { overflow-y: auto; padding: 4px 8px 16px; flex: 1; }
+  .row { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 9px 8px; border-radius: 10px; }
+  .row:hover { background: var(--panel); }
+  .row.sel { background: var(--panel-2); box-shadow: inset 3px 0 0 var(--accent); }
+  .num { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
+  .row.sel .num { color: var(--accent-glow); border-color: rgba(212,148,58,.5); }
+  .row .t { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .s { font-size: 11.5px; color: var(--muted); }
+  .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+  .tag.posted { background: rgba(79,178,134,.14); color: var(--ok); }
+  .tag.next { background: rgba(212,148,58,.16); color: var(--accent-glow); }
+  .tag.queued { background: rgba(140,150,165,.12); color: var(--muted); }
+  .tag.missing { background: rgba(224,90,90,.14); color: var(--bad); }
+
+  main { overflow-y: auto; min-height: 0; padding: 26px 30px 40px; }
+  .empty { color: var(--muted); padding: 60px; text-align: center; }
+  .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+  h1 { font-family: var(--serif); font-size: 30px; font-weight: 700; margin: 6px 0 12px; line-height: 1.2; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+  .chip b { color: var(--text); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 24px; align-items: start; }
+  .player { background: #000; border-radius: var(--radius); overflow: hidden; aspect-ratio: 9 / 16; border: 1px solid var(--line); position: relative; }
+  .player video { width: 100%; height: 100%; display: block; }
+  .player .none { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); text-align: center; padding: 30px; }
+  .meta-under { margin-top: 10px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 18px; }
+  .card h3 { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .mode { text-align: left; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel-2); }
+  .mode b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+  .mode span { font-size: 11.5px; color: var(--muted); line-height: 1.35; display: block; }
+  .mode.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .label { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .sw { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); text-align: left; font-size: 12.5px; }
+  .sw.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .sw i { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.08); }
+  .sw i::after { content: ""; position: absolute; right: 0; bottom: 0; width: 45%; height: 45%; border-top-left-radius: 6px; background: var(--c); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn { padding: 10px 18px; border-radius: 10px; font-weight: 650; background: var(--panel-2); border: 1px solid var(--line); }
+  .btn:hover:not(:disabled) { border-color: #3c4a61; }
+  .btn.primary { background: linear-gradient(180deg, var(--accent-glow), var(--accent)); color: #1A1208; border-color: transparent; }
+  .btn.danger { color: var(--bad); }
+  .check { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; margin-left: auto; cursor: pointer; }
+  .check input { accent-color: var(--accent); }
+
+  .job-head { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 10px; }
+  .job-head .lbl { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .job-head .el { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+  pre.log { background: #0A0D13; border: 1px solid var(--line); border-radius: 10px; padding: 12px; height: 230px; overflow: auto; font: 11.5px/1.5 var(--mono); color: #B9C2CF; white-space: pre-wrap; word-break: break-word; }
+  pre.log .ok { color: var(--ok); } pre.log .err { color: var(--bad); } pre.log .cmd { color: var(--dim); } pre.log .step { color: var(--accent-glow); }
+
+  .frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .frames a { display: block; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 9/16; }
+  .frames img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frames .cap { font-size: 11px; color: var(--muted); text-align: center; margin-top: 4px; font-family: var(--mono); }
+  pre.caption { white-space: pre-wrap; font: 12.5px/1.55 var(--sans); color: #CFD5DE; max-height: 260px; overflow: auto; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+
+  .drawer-bg { position: fixed; inset: 0; background: rgba(5,8,12,.6); display: none; z-index: 20; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 94vw); background: var(--panel); border-left: 1px solid var(--line); z-index: 21; transform: translateX(100%); transition: transform .22s ease; display: flex; flex-direction: column; }
+  .drawer.open { transform: none; } .drawer-bg.open { display: block; }
+  .drawer header { height: 60px; justify-content: space-between; }
+  .drawer .content { padding: 18px 22px; overflow-y: auto; }
+  .chk { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .chk .n { font-weight: 600; font-size: 13px; } .chk .d { color: var(--muted); font-size: 12px; word-break: break-word; }
+  .chk .f { color: var(--accent-glow); font-size: 12px; font-family: var(--mono); margin-top: 3px; }
+  .ico { font-weight: 800; } .ico.ok { color: var(--ok); } .ico.bad { color: var(--bad); } .ico.warn { color: var(--warn); }
+  .field { margin-bottom: 18px; } .field select { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--panel-2); border: 1px solid var(--line); padding: 10px 18px; border-radius: 10px; opacity: 0; transition: .2s; z-index: 30; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } .player { max-width: 360px; } .stats .stat:nth-child(n+3) { display: none; } }
+  ::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: #263142; border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><span class="mark">◆</span> <span id="brandName">Pythonist</span> <small>Studio</small></div>
+    <div class="stats" id="stats"></div>
+    <button class="hbtn" id="jobBtn" title="Current job"><span class="dot" id="jobDot"></span><span id="jobTxt">Idle</span></button>
+    <button class="hbtn" id="sysBtn"><span class="dot" id="sysDot"></span>System</button>
+    <button class="hbtn" id="setBtn">Settings</button>
+  </header>
+  <div class="body">
+    <aside>
+      <div class="search">
+        <input id="q" placeholder="Search laws…" autocomplete="off" />
+        <div class="seg" id="seg">
+          <button data-f="all" class="on">All</button><button data-f="queued">Queued</button>
+          <button data-f="posted">Posted</button><button data-f="missing">No MP4</button>
+        </div>
+      </div>
+      <div class="list" id="list"></div>
+    </aside>
+    <main id="main"><div class="empty">Loading episodes…</div></main>
+  </div>
+</div>
+
+<div class="drawer-bg" id="dbg"></div>
+<div class="drawer" id="drawer">
+  <header><b id="dTitle">System</b><button class="hbtn" id="dClose">Close</button></header>
+  <div class="content" id="dContent"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const api = async (url, body) => {
+  const r = await fetch(url, body ? { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok && j.message) throw new Error(j.message);
+  return j;
+};
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); };
+const fmtDur = s => s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "–";
+const fmtMB = b => b ? (b / 1048576).toFixed(1) + " MB" : "";
+
+const S = { eps: [], nextUp: null, sel: null, filter: "all", q: "", settings: null, mode: "restyle", theme: "", noVc: false, job: null, frames: {}, lastJobState: null };
+
+async function loadEpisodes() {
+  const d = await api("/api/episodes");
+  S.eps = d.episodes; S.nextUp = d.nextUp;
+  if (!S.sel) S.sel = (S.eps.find(e => e.slug === S.nextUp) || S.eps[0] || {}).slug;
+  renderStats(); renderList(); renderMain();
+}
+
+function status(e) {
+  if (e.posted) return ["posted", "Posted"];
+  if (!e.hasMp4) return ["missing", "No MP4"];
+  if (e.slug === S.nextUp) return ["next", "Next up"];
+  return ["queued", "Queued"];
+}
+
+function renderStats() {
+  const n = S.eps.length, r = S.eps.filter(e => e.hasMp4).length, p = S.eps.filter(e => e.posted).length;
+  const next = S.eps.find(e => e.slug === S.nextUp);
+  $("#stats").innerHTML = `
+    <div class="stat"><b>${n}</b><span>episodes</span></div>
+    <div class="stat"><b>${r}</b><span>rendered</span></div>
+    <div class="stat"><b>${p}</b><span>posted</span></div>
+    <div class="stat"><b>${n - p}</b><span>in queue · ${n - p} days</span></div>
+    ${next ? `<div class="stat next"><span>Next TikTok</span><b>Law ${next.law ?? "?"}</b></div>` : ""}`;
+}
+
+function renderList() {
+  const q = S.q.toLowerCase();
+  const rows = S.eps.filter(e => {
+    if (q && !(`${e.title} ${e.slug} ${e.law}`.toLowerCase().includes(q))) return false;
+    if (S.filter === "queued") return !e.posted;
+    if (S.filter === "posted") return e.posted;
+    if (S.filter === "missing") return !e.hasMp4;
+    return true;
+  });
+  $("#list").innerHTML = rows.map(e => {
+    const [cls, txt] = status(e);
+    const title = e.title.replace(/^Law \d+:\s*/, "");
+    return `<button class="row ${e.slug === S.sel ? "sel" : ""}" data-slug="${esc(e.slug)}">
+      <div class="num">${e.law ?? "•"}</div>
+      <div style="min-width:0"><div class="t">${esc(title)}</div><div class="s">${fmtDur(e.duration)} · ${esc(e.theme.replace(/_/g, " "))}</div></div>
+      <span class="tag ${cls}">${txt}</span></button>`;
+  }).join("") || `<div class="empty">No matches</div>`;
+}
+
+function renderMain() {
+  const e = S.eps.find(x => x.slug === S.sel);
+  if (!e) { $("#main").innerHTML = `<div class="empty">No episodes found in episodes/</div>`; return; }
+  const [cls, txt] = status(e);
+  const themes = S.settings ? S.settings.themes : [];
+  const theme = S.theme || "";
+  const running = S.job && S.job.state === "running";
+  const frames = S.frames[e.slug];
+  const ver = e.mp4Mtime ? Math.round(e.mp4Mtime) : 0;
+  $("#main").innerHTML = `
+    <div class="eyebrow">Law ${e.law ?? ""} · The 48 Laws of Power</div>
+    <h1>${esc(e.title.replace(/^Law \d+:\s*/, ""))}</h1>
+    <div class="chips">
+      <span class="tag ${cls}" style="padding:5px 10px">${txt}${e.postedAt ? " · " + new Date(e.postedAt).toLocaleDateString() : ""}</span>
+      <span class="chip">Duration <b>${fmtDur(e.duration)}</b></span>
+      <span class="chip">Scenes <b>${e.scenes}</b></span>
+      <span class="chip">Theme <b>${esc(e.theme.replace(/_/g, " "))}</b></span>
+      <span class="chip"><b>${esc(e.slug)}</b></span>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="player">${e.hasMp4
+          ? `<video controls preload="metadata" src="/media/${esc(e.slug)}.mp4?v=${ver}"></video>`
+          : `<div class="none">Not rendered yet.<br/>Run a Full render →</div>`}</div>
+        <div class="meta-under"><span>1080 × 1920 · 30 fps</span><span>${fmtMB(e.mp4Size)}</span></div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Render</h3>
+          <div class="modes" id="modes">
+            ${[["restyle", "Restyle", "Reuse voice & timing. New visuals in minutes."],
+               ["full", "Full render", "Regenerate voice (GPU), captions & video."],
+               ["build", "Build only", "Audio + HTML + caption kit, no MP4."]].map(([k, t, d]) =>
+              `<button class="mode ${S.mode === k ? "on" : ""}" data-mode="${k}" ${k === "restyle" && !e.hasTimeline ? "disabled" : ""}><b>${t}</b><span>${d}</span></button>`).join("")}
+          </div>
+          <div class="label">Look</div>
+          <div class="swatches" id="sw">
+            <button class="sw ${!theme ? "on" : ""}" data-theme=""><i style="background:#1B2432;--c:#D4943A"></i>Episode default</button>
+            ${themes.map(t => `<button class="sw ${theme === t.id ? "on" : ""}" data-theme="${t.id}" title="${esc(t.label)}"><i style="background:${t.bg};--c:${t.accent}"></i>${esc(t.label.split(" - ")[0])}</button>`).join("")}
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="goRender" ${running ? "disabled" : ""}>Render ${S.mode === "build" ? "kit" : "MP4"}</button>
+            <button class="btn" id="goPreview" ${running || !e.hasTimeline ? "disabled" : ""} title="Snapshot one frame per scene">Preview frames</button>
+            ${running ? `<button class="btn danger" id="goCancel">Cancel job</button>` : ""}
+            <label class="check"><input type="checkbox" id="noVc" ${S.noVc ? "checked" : ""}/> Skip voice cloning</label>
+          </div>
+        </div>
+        <div class="card">
+          <div class="job-head"><span class="dot" id="jDot"></span><span class="lbl" id="jLbl">No job running</span><span class="el" id="jEl"></span></div>
+          <pre class="log" id="log"></pre>
+        </div>
+        ${frames ? `<div class="card"><h3>Preview frames <span class="muted">${frames.theme ? esc(frames.theme.replace(/_/g, " ")) : "episode default"}</span></h3>
+          <div class="frames">${frames.frames.map((f, i) => `<div><a href="${f}" target="_blank"><img src="${f}" loading="lazy"/></a><div class="cap">${frames.times[i] ?? ""}s</div></div>`).join("")}</div></div>` : ""}
+        <div class="card"><h3>TikTok kit <button class="btn" id="copyCap" style="padding:5px 12px;font-size:12px">Copy</button></h3><pre class="caption" id="cap">Loading…</pre></div>
+      </div>
+    </div>`;
+  api(`/api/caption/${e.slug}`).then(d => {
+    const c = $("#cap"); if (c) c.textContent = d.caption || "No tiktok-caption.txt yet - build the episode to generate it.";
+    if (!S.frames[e.slug] && d.frames && d.frames.length) { S.frames[e.slug] = { frames: d.frames, times: d.times, theme: "last preview" }; if (S.sel === e.slug) renderMain(); }
+  });
+  paintJob();
+}
+
+function paintJob() {
+  const j = S.job; if (!j) return;
+  const running = j.state === "running";
+  $("#jobDot").className = "dot " + (running ? "run" : j.state === "done" ? "ok" : j.state === "failed" ? "bad" : "");
+  $("#jobTxt").textContent = running ? `Rendering… ${Math.round(j.elapsed)}s` : j.state === "idle" ? "Idle" : j.state[0].toUpperCase() + j.state.slice(1);
+  const log = $("#log"); if (!log) return;
+  $("#jDot").className = $("#jobDot").className;
+  $("#jLbl").textContent = j.label || "No job running";
+  $("#jEl").textContent = j.started ? `${j.state} · ${j.elapsed}s` : "";
+  const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+  log.innerHTML = j.log.map(l => {
+    const c = l.startsWith("$ ") ? "cmd" : /error|failed|traceback|exception/i.test(l) ? "err" : /^\[QA\]|Done!|exported/i.test(l) ? "ok" : /^\[\d\/\d\]/.test(l) ? "step" : "";
+    return c ? `<span class="${c}">${esc(l)}</span>` : esc(l);
+  }).join("\n");
+  if (atBottom) log.scrollTop = log.scrollHeight;
+}
+
+async function pollJob() {
+  try {
+    const j = await api("/api/job"); S.job = j;
+    if (S.lastJobState === "running" && j.state !== "running") {
+      toast(j.state === "done" ? "Job finished ✓" : `Job ${j.state}`);
+      if (j.state === "done" && j.kind === "preview" && j.result.frames) S.frames[j.slug] = { ...j.result, theme: S.theme };
+      await loadEpisodes();
+    } else paintJob();
+    const ab = $("#goRender"); if (ab) ab.disabled = j.state === "running";
+    if ((j.state === "running") !== !!$("#goCancel")) renderMain();
+    S.lastJobState = j.state;
+  } catch (_) {}
+  setTimeout(pollJob, S.job && S.job.state === "running" ? 900 : 2500);
+}
+
+async function loadDoctor(open) {
+  const checks = await api("/api/doctor");
+  const bad = checks.filter(c => c.required && !c.ok).length;
+  $("#sysDot").className = "dot " + (bad ? "bad" : "ok");
+  if (!open) return;
+  openDrawer("System check", `
+    <p class="muted" style="margin-bottom:10px">${bad ? `${bad} required item(s) missing - run <code>.\\setup.ps1</code>` : "Everything required is installed. Ready to render."}</p>
+    ${checks.map(c => `<div class="chk"><span class="ico ${c.ok ? "ok" : c.required ? "bad" : "warn"}">${c.ok ? "✓" : c.required ? "✕" : "!"}</span>
+      <div><div class="n">${esc(c.name)}</div><div class="d">${esc(c.detail)}</div>${!c.ok && c.fix ? `<div class="f">${esc(c.fix)}</div>` : ""}</div></div>`).join("")}
+    <div style="margin-top:16px"><button class="btn" id="reDoc">Re-check</button></div>`);
+  $("#reDoc").onclick = () => loadDoctor(true);
+}
+
+function openSettings() {
+  const s = S.settings;
+  openDrawer("Settings", `
+    <div class="field"><div class="label">Default look for every render (overrides episode theme)</div>
+      <select id="setTheme"><option value="">Use each episode's own theme</option>${s.themes.map(t => `<option value="${t.id}" ${s.themeOverride === t.id ? "selected" : ""}>${esc(t.label)}</option>`).join("")}</select></div>
+    <div class="field"><div class="label">Narration engine</div>
+      <select id="setTts"><option value="chatterbox" ${s.ttsEngine === "chatterbox" ? "selected" : ""}>Chatterbox (GPU, expressive)</option><option value="edge" ${s.ttsEngine === "edge" ? "selected" : ""}>Edge-TTS (fast, cloud voice)</option></select></div>
+    <div class="field"><label class="check" style="margin:0"><input type="checkbox" id="setProg" ${s.progressBar ? "checked" : ""}/> Show retention progress bar at top of video</label></div>
+    <button class="btn primary" id="saveSet">Save to config.json</button>`);
+  $("#saveSet").onclick = async () => {
+    await api("/api/settings", { themeOverride: $("#setTheme").value, ttsEngine: $("#setTts").value, progressBar: $("#setProg").checked });
+    S.settings = await api("/api/settings"); toast("Settings saved"); closeDrawer();
+  };
+}
+
+function openDrawer(title, html) { $("#dTitle").textContent = title; $("#dContent").innerHTML = html; $("#drawer").classList.add("open"); $("#dbg").classList.add("open"); }
+function closeDrawer() { $("#drawer").classList.remove("open"); $("#dbg").classList.remove("open"); }
+
+document.addEventListener("click", async ev => {
+  const t = ev.target.closest("button"); if (!t) return;
+  if (t.dataset.slug) { S.sel = t.dataset.slug; renderList(); renderMain(); $("main").scrollTop = 0; }
+  else if (t.dataset.f) { S.filter = t.dataset.f; document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b === t)); renderList(); }
+  else if (t.dataset.mode) { S.mode = t.dataset.mode; renderMain(); }
+  else if (t.dataset.theme !== undefined && t.classList.contains("sw")) { S.theme = t.dataset.theme; renderMain(); }
+  else if (t.id === "goRender" || t.id === "goPreview") {
+    try {
+      const body = { slug: S.sel, theme: S.theme, mode: S.mode, noVc: S.noVc };
+      await api(t.id === "goRender" ? "/api/render" : "/api/preview", body);
+      toast(t.id === "goRender" ? "Render started" : "Capturing preview frames…");
+      S.lastJobState = "running"; S.job = { ...(S.job || {}), state: "running", log: [], label: "Starting…", elapsed: 0 }; renderMain();
+    } catch (e) { toast(e.message); }
+  }
+  else if (t.id === "goCancel") { await api("/api/job/cancel", {}); toast("Cancelling…"); }
+  else if (t.id === "copyCap") { await navigator.clipboard.writeText($("#cap").textContent); toast("Caption copied"); }
+  else if (t.id === "sysBtn") loadDoctor(true);
+  else if (t.id === "setBtn") openSettings();
+  else if (t.id === "jobBtn") { const e = S.job && S.job.slug; if (e) { S.sel = e; renderList(); renderMain(); } }
+  else if (t.id === "dClose") closeDrawer();
+});
+document.addEventListener("change", ev => { if (ev.target.id === "noVc") S.noVc = ev.target.checked; });
+$("#dbg").onclick = closeDrawer;
+$("#q").oninput = ev => { S.q = ev.target.value; renderList(); };
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Escape") closeDrawer();
+  if (ev.target.tagName === "INPUT") return;
+  if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    const i = S.eps.findIndex(e => e.slug === S.sel), n = S.eps[i + (ev.key === "ArrowDown" ? 1 : -1)];
+    if (n) { ev.preventDefault(); S.sel = n.slug; renderList(); renderMain(); document.querySelector(".row.sel")?.scrollIntoView({ block: "nearest" }); }
+  }
+});
+
+(async () => {
+  S.settings = await api("/api/settings");
+  $("#brandName").textContent = S.settings.brand;
+  await loadEpisodes();
+  loadDoctor(false);
+  pollJob();
+})();
+</script>
+</body>
+</html>

@@ -14,6 +14,25 @@
 
 ---
 
+## ⚡ Quick Start (Windows)
+
+```powershell
+# 1. Install everything (Python packages, CUDA PyTorch, FFmpeg, Node 22 via fnm, HyperFrames)
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+
+# 2. Verify the environment
+python -m engine.doctor
+
+# 3. Open the studio dashboard (http://127.0.0.1:8765)
+python -m engine.dashboard
+```
+
+The **Studio dashboard** lets you browse all episodes, watch the rendered MP4s, preview one frame per scene in any theme, start renders with a live log (*Restyle* reuses the voice for fast visual re-renders), see the TikTok queue and next post, copy the caption kit, and change default settings.
+
+`setup.ps1` flags: `-Cpu` (no NVIDIA GPU) and `-Venv` (install into a local `.venv`).
+
+---
+
 ## ✨ Overview
 
 `Anti-video` powers the **◆ Pythonist** short-form series (*The 48 Laws of Power*, Laws 1–48). From a single `episode.json` spec, the engine synthesizes expressive narration, aligns word-level timestamps, composes animated SVG scenes & concept diagrams in **HyperFrames + GSAP**, masters broadcast audio, renders `1080×1920` MP4s, runs automated post-render QA, and publishes one episode per day to TikTok.
@@ -46,6 +65,9 @@ Defined in [`engine/themes.py`](engine/themes.py) and configurable per-project o
 | `pythonist_indigo` *(default)* | Deep night studio & warm ivory | `#D4943A` (Warm Gold) |
 | `emerald_parchment` | Forest slate & parchment | `#CFA04E` (Antique Gold) |
 | `obsidian_copper` | Charcoal obsidian & copper | `#D48453` (Burnished Copper) |
+| `noir_crimson` | Black velvet & power red | `#C8334A` (Crimson) |
+
+Every theme now fully recolors frames, borders, chips, diagrams and captions. Override per render with `--theme <name>`, or set `themeOverride` in `config.json` (also available in the dashboard Settings). Every reel also shows a thin accent **progress bar** at the top (`progressBar: false` to disable), and caption words get a subtle pop as they are spoken.
 
 ---
 
@@ -55,11 +77,17 @@ Defined in [`engine/themes.py`](engine/themes.py) and configurable per-project o
 viralreel/
 ├── .github/workflows/
 │   └── daily-tiktok.yml     # Daily 14:00 UTC TikTok publisher + manual dry-run trigger
-├── config.json              # Global brand, resolution, TTS, theme & directory settings
+├── setup.ps1                # One-command Windows installer
+├── requirements.txt         # Python dependencies
+├── config.json              # Global brand, resolution, TTS, theme & directory settings (paths relative to repo)
 ├── style-sheet.md           # 10/10 Full HD production standard & episode spec rules
 ├── posted.json              # Persistent queue state of published episode slugs
 ├── engine/
-│   ├── render.py            # CLI entry point, HyperFrames runner & post-render QA
+│   ├── render.py            # CLI entry point & post-render QA
+│   ├── config.py            # Config loading & repo-relative path resolution
+│   ├── toolchain.py         # FFmpeg / Node 22+ (PATH or fnm) / HyperFrames discovery
+│   ├── doctor.py            # `python -m engine.doctor` environment check
+│   ├── dashboard.py/.html   # `python -m engine.dashboard` local studio web app
 │   ├── audio.py             # Chatterbox/Edge-TTS, Seed-VC, SFX, ambient bed & -16 LUFS mix
 │   ├── composer.py          # HyperFrames HTML + GSAP timeline & word-sync caption builder
 │   ├── scenes.py            # Procedural SVG characters, studio rooms & animated diagrams
@@ -87,7 +115,9 @@ viralreel/
 
 - **Python 3.12+** (with `edge-tts`, `numpy`, `faster-whisper`, `chatterbox-tts` / PyTorch CUDA)
 - **FFmpeg & FFprobe** on `PATH`
-- **Node.js** (via `fnm`) + **HyperFrames CLI** (`hyperframes`)
+- **Node.js 22+** (via `fnm`; the engine finds it automatically even if your PATH node is older) + **HyperFrames CLI** (`hyperframes`)
+
+All of the above are installed by `setup.ps1`.
 
 ### CLI Usage
 
@@ -109,6 +139,12 @@ python -m engine.render --set-voice "Rawfootage/my-voice.m4a"
 
 # 6. Swap a cloned voice onto an already-rendered MP4 (no video re-render)
 python -m engine.render episodes/law-01-never-outshine-the-master/episode.json --remux-voice
+
+# 7. Re-render with a different look (reuses voice & timing)
+python -m engine.render episodes/law-01-never-outshine-the-master/episode.json --html-only --theme noir_crimson
+
+# 8. List all episodes with render / posted status
+python -m engine.render --list
 ```
 
 ---

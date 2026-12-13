@@ -421,7 +421,7 @@ def render_diagram_svg(diagram_type: str, theme: dict, svg_id: str) -> str:
             <line x1="168" y1="150" x2="208" y2="150" stroke="{acc}" stroke-width="2.6" stroke-dasharray="6 5"/>
             <line x1="351" y1="150" x2="391" y2="150" stroke="{acc}" stroke-width="2.6" stroke-dasharray="6 5"/>
             <circle cx="97" cy="150" r="16" stroke="{cream}" stroke-width="2.5"/>
-            <polygon points="280,130 298,166 262,166" stroke="{glow}" stroke-width="2.5" fill="rgba(212,148,58,0.18)"/>
+            <polygon points="280,130 298,166 262,166" stroke="{glow}" stroke-width="2.5" fill="rgba({theme.get('accent_rgb', '212, 148, 58')},0.18)"/>
             <rect x="448" y="135" width="30" height="30" rx="6" stroke="{cream}" stroke-width="2.5"/>
           </g>
         </svg>
@@ -435,7 +435,7 @@ def render_diagram_svg(diagram_type: str, theme: dict, svg_id: str) -> str:
           <g class="anim-diag-beam" transform-origin="280 106">
             <line x1="110" y1="116" x2="450" y2="96" stroke="{acc}" stroke-width="3.2" stroke-linecap="round"/>
             <path d="M110,116 L80,192 L140,192 Z" stroke="{cream}" stroke-width="2.4" fill="rgba(244,239,230,0.08)"/>
-            <path d="M450,96 L420,172 L480,172 Z" stroke="{glow}" stroke-width="2.6" fill="rgba(212,148,58,0.18)"/>
+            <path d="M450,96 L420,172 L480,172 Z" stroke="{glow}" stroke-width="2.6" fill="rgba({theme.get('accent_rgb', '212, 148, 58')},0.18)"/>
           </g>
           <circle cx="280" cy="106" r="10.5" fill="{glow}"/>
         </svg>
@@ -451,7 +451,7 @@ def render_diagram_svg(diagram_type: str, theme: dict, svg_id: str) -> str:
       </g>
       <circle cx="280" cy="170" r="90" stroke="{cream}" stroke-width="1.5" opacity="0.28"/>
       <circle cx="280" cy="170" r="50" fill="{dark}" stroke="{acc}" stroke-width="2.6"/>
-      <path d="M254,180 L260,156 L280,168 L300,156 L306,180 Z" stroke="{glow}" stroke-width="2.8" fill="rgba(212,148,58,0.18)" stroke-linejoin="round"/>
+      <path d="M254,180 L260,156 L280,168 L300,156 L306,180 Z" stroke="{glow}" stroke-width="2.8" fill="rgba({theme.get('accent_rgb', '212, 148, 58')},0.18)" stroke-linejoin="round"/>
       <line x1="160" y1="170" x2="222" y2="170" stroke="{acc}" stroke-width="2" stroke-dasharray="5 5"/>
       <line x1="338" y1="170" x2="400" y2="170" stroke="{acc}" stroke-width="2" stroke-dasharray="5 5"/>
     </svg>

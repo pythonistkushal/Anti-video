@@ -12,8 +12,9 @@
   "voicePitch": "+0Hz",
   "voiceCloneRef": "",
   "ambientMood": "tension",
-  "seedVcDir": "d:/viralreel/tools/seed-vc",
-  "episodesDir": "d:/viralreel/episodes",
-  "exportDir": "d:/viralreel/export",
-  "projectsDir": "d:/viralreel/projects"
+  "seedVcDir": "tools/seed-vc",
+  "episodesDir": "episodes",
+  "exportDir": "export",
+  "projectsDir": "projects",
+  "progressBar": true
 }
