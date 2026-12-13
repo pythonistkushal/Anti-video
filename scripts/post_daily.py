@@ -205,6 +205,34 @@ def build_caption(spec: dict) -> str:
     return "\n\n".join(parts)[:2200]
 
 
+def write_caption_kit(spec: dict, day: int, mode: str, dry_run: bool) -> Path:
+    """Write today's copy-paste caption kit (caption_today.md) and the Actions job summary.
+
+    Inbox-mode drafts arrive in TikTok WITHOUT a caption (the API does not accept one),
+    so the workflow posts this kit as a GitHub issue for copy-pasting on the phone.
+    """
+    tk = spec["tiktok"]
+    m = __import__("re").match(r"law-(\d+)", spec["slug"])
+    law = int(m.group(1)) if m else None
+    status = "DRY RUN - not sent to TikTok" if dry_run else (
+        "Video is waiting in your TikTok inbox: open TikTok -> notifications/drafts, then paste the caption below."
+        if mode != "direct" else "Posted directly to TikTok with this caption.")
+    md = (
+        f"## Day {day} - Law {law}: {tk.get('title', '').strip()}\n\n"
+        f"**{status}**\n\n"
+        f"### 1. Caption (copy everything in the box)\n\n```text\n{build_caption(spec)}\n```\n\n"
+        f"### 2. Pinned comment (post it, then pin it)\n\n```text\n{tk.get('pinnedComment', '').strip()}\n```\n\n"
+        f"Close this issue once the video is published.\n"
+    )
+    out = ROOT_DIR / "caption_today.md"
+    out.write_text(md, encoding="utf-8")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as fh:
+            fh.write(md)
+    return out
+
+
 def publish_episode(
     ep_dir: Path,
     spec: dict,
@@ -318,12 +346,17 @@ def main() -> None:
         if new_refresh and new_refresh != refresh_token:
             update_github_secret("TIKTOK_REFRESH_TOKEN", new_refresh)
 
+    mode = os.environ.get("TIKTOK_MODE", "direct").strip().lower()
+    day = len(posted_data.get("posted", [])) + 1
+    kit = write_caption_kit(spec, day, mode, args.dry_run)
+    print(f"[Caption] Copy-paste kit written to {kit.name}")
+
     result = publish_episode(
         ep_dir,
         spec,
         token=token,
         media_base_url=os.environ.get("MEDIA_BASE_URL", "").strip(),
-        mode=os.environ.get("TIKTOK_MODE", "direct").strip().lower(),
+        mode=mode,
         privacy_level=os.environ.get("TIKTOK_PRIVACY_LEVEL", "PUBLIC_TO_EVERYONE").strip(),
         dry_run=args.dry_run,
     )

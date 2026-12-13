@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-tiktok
@@ -102,6 +103,16 @@ jobs:
           else
             python scripts/post_daily.py
           fi
+
+      - name: Send today's caption as a GitHub issue (copy-paste on your phone)
+        if: steps.next.outputs.slug != '' && hashFiles('caption_today.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE=$(head -n1 caption_today.md | sed 's/^## //')
+          if [ "${{ inputs.dry_run }}" = "true" ]; then TITLE="[DRY RUN] $TITLE"; fi
+          gh issue create --title "TikTok caption: $TITLE" --body-file caption_today.md --assignee "${{ github.repository_owner }}" \
+            || gh issue create --title "TikTok caption: $TITLE" --body-file caption_today.md
 
       - name: Commit posted.json state
         if: ${{ steps.next.outputs.slug != '' && inputs.dry_run != true }}
