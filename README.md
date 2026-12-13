@@ -158,25 +158,19 @@ python -m engine.render --list
 
 ## 🤖 Daily TikTok Automation (GitHub Actions)
 
-1. **Host Rendered MP4s:** Attach your `episodes/*/*.mp4` files to a GitHub Release (e.g. tag `episodes-media`).
-2. **Generate OAuth Tokens:**
-   ```powershell
-   python scripts/get_tiktok_token.py
-   ```
-3. **Configure GitHub Repository Secrets** (*Settings → Secrets and variables → Actions*):
-   - `TIKTOK_CLIENT_KEY`
-   - `TIKTOK_CLIENT_SECRET`
-   - `TIKTOK_REFRESH_TOKEN`
-   - `TIKTOK_ACCESS_TOKEN`
-4. **Configure GitHub Repository Variables:**
-   - `MEDIA_BASE_URL` = `https://github.com/pythonistkushal/Anti-video/releases/download/episodes-media`
-   - `TIKTOK_MODE` = `direct` *(default)* or `inbox`
-   - `TIKTOK_PRIVACY_LEVEL` = `PUBLIC_TO_EVERYONE` *(default once Production app is approved)* or `SELF_ONLY`
-5. **Dry-Run Test:**
-   ```powershell
-   python scripts/post_daily.py --dry-run
-   ```
-   Or trigger **Actions → Daily TikTok Post → Run workflow** on GitHub.
+[`.github/workflows/daily-tiktok.yml`](.github/workflows/daily-tiktok.yml) runs every day at **14:00 UTC (19:45 Nepal time)** and does the whole job in the cloud - your PC can be off:
+
+1. Picks the next unposted episode from `posted.json` (`python scripts/post_daily.py --next`).
+2. Renders it fresh: **ElevenLabs "Brian"** narration while free credits last, then automatically the free **Edge-TTS Brian** voice (whole episode, never mixed), CPU Whisper captions, HyperFrames 1080×1920 video, QA check.
+3. Sends it to TikTok (**inbox** mode by default: the video arrives as a draft in your TikTok app - tap to publish), adds the required "Voice: ElevenLabs" credit when ElevenLabs was used, and commits `posted.json`.
+4. Keeps the MP4 as a downloadable workflow artifact for 14 days.
+
+**Repository secrets** (*Settings → Secrets and variables → Actions*): `ELEVENLABS_API_KEY`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`, `TIKTOK_ACCESS_TOKEN`, `GH_SECRETS_PAT` (lets the job save the rotated TikTok refresh token).
+**Optional variables:** `TIKTOK_MODE` (`inbox` default, `direct` once TikTok approves your app audit), `TIKTOK_PRIVACY_LEVEL`.
+
+**Test without posting:** *Actions → Daily TikTok Post → Run workflow* with *dry_run* ticked (renders the episode, skips TikTok). ElevenLabs audio is cached between runs, so the real post afterwards costs no extra credits.
+
+**Season 2** started 2026-12-13 from Law 1; Season 1 history is kept under `archived_season_1` in `posted.json`.
 
 ---
 

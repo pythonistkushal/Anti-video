@@ -294,10 +294,14 @@ def extract_word_timings(beat_wavs: dict[int, Path]) -> dict[int, list[list]]:
     """Extracts exact spoken word timestamps from beat WAVs via faster-whisper on GPU."""
     import gc
     import librosa
-    import torch
     from faster_whisper import WhisperModel
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    try:
+        import torch
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    except ImportError:  # CPU-only environments (e.g. GitHub Actions)
+        torch = None
+        device = "cpu"
     compute = "float16" if device == "cuda" else "int8"
     print(f"      Extracting word-level timestamps via faster-whisper ({device})...")
     model = WhisperModel("base.en", device=device, compute_type=compute)
@@ -312,7 +316,7 @@ def extract_word_timings(beat_wavs: dict[int, Path]) -> dict[int, list[list]]:
         out[idx] = words
     del model
     gc.collect()
-    if device == "cuda":
+    if device == "cuda" and torch is not None:
         torch.cuda.empty_cache()
     return out
 

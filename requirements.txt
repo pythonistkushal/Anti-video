@@ -8,5 +8,6 @@
 numpy>=1.26,<2.3
 edge-tts>=7.0
 faster-whisper>=1.1
+librosa>=0.10
 chatterbox-tts==0.1.7
 requests>=2.31

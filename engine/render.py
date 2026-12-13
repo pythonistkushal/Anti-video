@@ -116,6 +116,43 @@ def list_episodes(cfg: dict) -> None:
         print(f"{i:>3}  {status:<9} {has_mp4:<4} {ep.name}")
 
 
+def _use_edge_fallback(spec: dict, cfg: dict, reason: str) -> None:
+    voice = cfg.get("edgeFallbackVoice") or "en-US-BrianMultilingualNeural"
+    print(f"      ElevenLabs unavailable ({reason}) -> falling back to free Edge-TTS voice {voice}.")
+    spec["ttsEngine"] = "edge"
+    spec["voice"] = voice
+    spec["voiceRate"] = cfg.get("edgeFallbackRate") or "+8%"
+
+
+def build_audio_with_fallback(spec: dict, cfg: dict, proj_dir: Path, use_vc: bool) -> dict:
+    """Use ElevenLabs while credits last; switch the whole episode to free Edge-TTS otherwise.
+
+    The episode is never mixed: if credits run out mid-episode it is rebuilt entirely with Edge.
+    """
+    engine = (spec.get("ttsEngine") or cfg.get("ttsEngine", "chatterbox")).lower()
+    if engine == "elevenlabs":
+        from . import elevenlabs as el
+
+        needed = sum(len(b["tts"]) for sc in spec["scenes"] for b in sc["beats"])
+        if not el.api_key():
+            _use_edge_fallback(spec, cfg, "no API key")
+        else:
+            try:
+                sub = el.subscription()
+                remaining = (sub["limit"] or 0) - (sub["used"] or 0)
+                print(f"      ElevenLabs credits: {remaining} left this period, episode needs ~{needed}.")
+                if remaining < needed + 50:
+                    _use_edge_fallback(spec, cfg, f"only {remaining} credits left")
+            except el.ElevenLabsError as exc:
+                print(f"      Could not read ElevenLabs credits ({exc}); trying anyway.")
+        if spec.get("ttsEngine") == "elevenlabs":
+            try:
+                return asyncio.run(build_audio_and_timeline(spec, cfg, proj_dir, use_vc=use_vc))
+            except el.ElevenLabsError as exc:
+                _use_edge_fallback(spec, cfg, str(exc)[:160])
+    return asyncio.run(build_audio_and_timeline(spec, cfg, proj_dir, use_vc=use_vc))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Pythonist Modular Reel Engine")
     parser.add_argument("episode", nargs="?", help="Path to episode JSON file")
@@ -194,7 +231,7 @@ def main() -> None:
         manifest = json.loads(timeline_file.read_text(encoding="utf-8"))
     else:
         print(f"[1/4] Building audio & exact beat timeline for {slug}...")
-        manifest = asyncio.run(build_audio_and_timeline(spec, cfg, proj_dir, use_vc=not args.no_vc))
+        manifest = build_audio_with_fallback(spec, cfg, proj_dir, use_vc=not args.no_vc)
         print(f"      Mixed audio -> {manifest['audioPath']} ({manifest['totalDuration']}s)")
 
     print(f"[2/4] Generating HyperFrames composition...")

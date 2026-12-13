@@ -1,13 +1,15 @@
 name: Daily TikTok Post
 
+# Every day: render the next unposted episode in the cloud (ElevenLabs "Brian" voice
+# while free credits last, then free Edge-TTS Brian), QA it, and send it to TikTok.
 on:
   schedule:
-    # Runs once per day at 14:00 UTC (9:00 AM EST)
+    # 14:00 UTC daily (19:45 Nepal time, 9:00 AM EST)
     - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Preview next episode without posting to TikTok'
+        description: 'Render the next episode but do NOT post it to TikTok'
         required: false
         default: false
         type: boolean
@@ -15,9 +17,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-tiktok
+  cancel-in-progress: false
+
 jobs:
-  post-next-episode:
+  render-and-post:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,20 +33,69 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
 
-      - name: Install dependencies
-        run: pip install PyNaCl
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
-      - name: Post next unposted episode
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Python packages
+        run: pip install -r requirements-ci.txt
+
+      - name: Install HyperFrames + Chrome
+        run: |
+          npm install -g hyperframes@0.9.83
+          hyperframes browser ensure
+
+      - name: Restore model & voice caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            .cache/elevenlabs
+          key: reel-cache-${{ github.run_id }}
+          restore-keys: reel-cache-
+
+      - name: Pick next episode
+        id: next
+        run: |
+          SLUG=$(python scripts/post_daily.py --next)
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "Next episode: ${SLUG:-<none - queue finished>}"
+
+      - name: Render episode (ElevenLabs Brian -> Edge fallback)
+        if: steps.next.outputs.slug != ''
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          python -m engine.render "episodes/${{ steps.next.outputs.slug }}/episode.json" \
+            --tts elevenlabs --voice brian --no-vc
+
+      - name: Keep the rendered MP4 as a build artifact
+        if: steps.next.outputs.slug != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.next.outputs.slug }}
+          path: episodes/${{ steps.next.outputs.slug }}/${{ steps.next.outputs.slug }}.mp4
+          retention-days: 14
+
+      - name: Post to TikTok
+        if: steps.next.outputs.slug != ''
         env:
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
-          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
-          TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'direct' }}
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
           TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL || 'PUBLIC_TO_EVERYONE' }}
+          PYTHONIOENCODING: utf-8
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python scripts/post_daily.py --dry-run
@@ -48,12 +104,13 @@ jobs:
           fi
 
       - name: Commit posted.json state
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ steps.next.outputs.slug != '' && inputs.dry_run != true }}
         run: |
           if ! git diff --quiet posted.json; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add posted.json
             git commit -m "chore: mark daily TikTok episode as posted"
+            git pull --rebase
             git push
           fi

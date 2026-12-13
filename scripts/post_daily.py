@@ -182,11 +182,25 @@ def _upload_mp4_binary(upload_url: str, mp4_path: Path) -> None:
         raise RuntimeError(f"Upload HTTP {exc.code}: {err_body}") from exc
 
 
+def narration_engine(slug: str) -> str:
+    """Which TTS engine voiced the rendered episode (from its build timeline)."""
+    tl = ROOT_DIR / "projects" / slug / "timeline.json"
+    if tl.exists():
+        try:
+            return json.loads(tl.read_text(encoding="utf-8")).get("ttsEngine", "")
+        except (OSError, json.JSONDecodeError):
+            pass
+    return ""
+
+
 def build_caption(spec: dict) -> str:
     tk = spec["tiktok"]
     title = tk.get("title", "").strip()
     body = tk.get("body", "").strip()
     hashtags = tk.get("hashtags", "").strip()
+    if narration_engine(spec.get("slug", "")) == "elevenlabs":
+        # ElevenLabs free plan requires attribution
+        body = (body + "\n\nVoice: ElevenLabs (elevenlabs.io)").strip()
     parts = [p for p in (title, body, hashtags) if p]
     return "\n\n".join(parts)[:2200]
 
@@ -278,12 +292,16 @@ def publish_episode(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Post next unposted episode to TikTok")
     parser.add_argument("--dry-run", action="store_true", help="Preview next episode without posting")
+    parser.add_argument("--next", action="store_true", help="Print the next unposted episode slug and exit")
     args = parser.parse_args()
 
     posted_data = load_posted()
     posted_slugs = {item["slug"] for item in posted_data.get("posted", [])}
 
     nxt = find_next_episode(posted_slugs)
+    if args.next:
+        print(nxt[0].name if nxt else "")
+        return
     if nxt is None:
         print("[Queue] All episodes have already been posted!")
         return

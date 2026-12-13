@@ -30,6 +30,7 @@ DEFAULTS: dict = {
     "voiceCloneRef": "",
     "elevenVoice": "brian",
     "elevenModel": "eleven_multilingual_v2",
+    "edgeFallbackVoice": "en-US-BrianMultilingualNeural",
     "ambientMood": "tension",
     "progressBar": True,
     "seedVcDir": "tools/seed-vc",
