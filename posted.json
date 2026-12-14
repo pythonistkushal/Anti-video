@@ -1,7 +1,14 @@
 {
   "season": 2,
   "season_started": "2026-12-13",
-  "posted": [],
+  "posted": [
+    {
+      "slug": "law-01-never-outshine-the-master",
+      "publish_id": "v_inbox_file~v2.7719003029198096404",
+      "mode": "inbox",
+      "posted_at": "2026-12-14T03:57:41.055574+00:00"
+    }
+  ],
   "archived_season_1": [
     {
       "slug": "law-01-never-outshine-the-master",
